@@ -1,0 +1,20 @@
+version: 2
+sources:
+  - name: RAW_PLATFORM
+    schema: RAW_PLATFORM
+    tables:
+      - name: ab_test_assignments
+      - name: cancellation_reasons
+      - name: feature_flags
+      - name: issue_resolutions
+      - name: order_items
+      - name: platform_config
+      - name: platform_fees
+      - name: platform_notifications
+      - name: real_time_metrics
+      - name: refund_reasons
+      - name: service_fee_tiers
+      - name: service_fees
+      - name: special_instructions
+      - name: support_messages
+      - name: support_tickets

@@ -1,0 +1,3 @@
+# Adding these to the .dbtignore until we built intermediate models and need data_quality
+food-delivery-db-v2/fooddelivery-environment-apex/dbt_transforms/models/intermediate
+food-delivery-db-v2/fooddelivery-environment-apex/dbt_transforms/models/data_quality

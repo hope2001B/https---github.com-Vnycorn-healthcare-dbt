@@ -1,0 +1,16 @@
+
+
+-- appointments without a customer_id indicate broken referential data
+-- Severity: CRITICAL - every appointment must be attributable to a patient
+
+select
+    'appointments_missing_patient' as check_name,
+    'CRITICAL' as severity,
+    'appointment' as entity_type,
+    cast(order_id as varchar) as entity_id,
+    'missing_required_field',
+    'appointment is missing customer_id (appointment_number: ' || coalesce(appointment_number, 'N/A') || ')' as issue_details,
+    current_timestamp as checked_at
+
+from "food_delivery"."dev_staging"."stg_appointments__appointments"
+where customer_id is null

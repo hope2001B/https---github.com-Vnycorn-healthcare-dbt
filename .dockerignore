@@ -1,0 +1,11 @@
+dbt_transforms/target/
+dbt_transforms/dbt_packages/
+dbt_transforms/dev.duckdb
+dbt_transforms/.user.yml
+database/*.wal
+database/*.textClipping
+**/.DS_Store
+**/.venv/
+**/.vscode/
+Dockerfile
+.dockerignore

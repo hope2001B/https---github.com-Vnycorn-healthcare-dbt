@@ -1,0 +1,382 @@
+﻿15:59:19  Running with dbt=1.11.7
+15:59:20  Registered adapter: duckdb=1.10.1
+15:59:23  [WARNING]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 2 unused configuration paths:
+- seeds.healthcare_dw
+- snapshots.healthcare_dw
+15:59:24  Found 807 models, 99 data tests, 2 operations, 1 seed, 332 sources, 1011 macros
+15:59:25  
+15:59:25  Concurrency: 4 threads (target='dev')
+15:59:25  
+15:59:27  Starting dbt run for healthcare_dw
+15:59:27  1 of 1 START hook: healthcare_dw.on-run-start.0 ................................ [RUN]
+15:59:27  1 of 1 OK hook: healthcare_dw.on-run-start.0 ................................... [OK in 0.03s]
+15:59:27  
+15:59:27  3 of 99 START test is_empty_fct_duplicate_sources_ ............................. [RUN]
+15:59:27  4 of 99 START test is_empty_fct_exposure_parents_materializations_ ............. [RUN]
+15:59:27  2 of 99 START test is_empty_fct_direct_join_to_source_ ......................... [RUN]
+15:59:27  1 of 99 START test is_empty_fct_chained_views_dependencies_ .................... [RUN]
+15:59:28  1 of 99 PASS is_empty_fct_chained_views_dependencies_ .......................... [PASS in 0.60s]
+15:59:28  2 of 99 PASS is_empty_fct_direct_join_to_source_ ............................... [PASS in 0.61s]
+15:59:28  5 of 99 START test is_empty_fct_exposures_dependent_on_private_models_ ......... [RUN]
+15:59:28  6 of 99 START test is_empty_fct_hard_coded_references_ ......................... [RUN]
+15:59:28  3 of 99 WARN 19 is_empty_fct_duplicate_sources_ ................................ [WARN 19 in 0.67s]
+15:59:28  4 of 99 PASS is_empty_fct_exposure_parents_materializations_ ................... [PASS in 0.67s]
+15:59:28  7 of 99 START test is_empty_fct_marts_or_intermediate_dependent_on_source_ ..... [RUN]
+15:59:28  8 of 99 START test is_empty_fct_missing_primary_key_tests_ ..................... [RUN]
+15:59:28  5 of 99 PASS is_empty_fct_exposures_dependent_on_private_models_ ............... [PASS in 0.27s]
+15:59:28  6 of 99 PASS is_empty_fct_hard_coded_references_ ............................... [PASS in 0.28s]
+15:59:28  9 of 99 START test is_empty_fct_model_directories_ ............................. [RUN]
+15:59:28  10 of 99 START test is_empty_fct_model_fanout_ ................................. [RUN]
+15:59:28  7 of 99 PASS is_empty_fct_marts_or_intermediate_dependent_on_source_ ........... [PASS in 0.22s]
+15:59:28  8 of 99 WARN 739 is_empty_fct_missing_primary_key_tests_ ....................... [WARN 739 in 0.24s]
+15:59:28  11 of 99 START test is_empty_fct_model_naming_conventions_ ..................... [RUN]
+15:59:28  12 of 99 START test is_empty_fct_multiple_sources_joined_ ...................... [RUN]
+15:59:28  9 of 99 WARN 322 is_empty_fct_model_directories_ ............................... [WARN 322 in 0.19s]
+15:59:28  13 of 99 START test is_empty_fct_public_models_without_contract_ ............... [RUN]
+15:59:28  10 of 99 WARN 27 is_empty_fct_model_fanout_ .................................... [WARN 27 in 0.19s]
+15:59:28  11 of 99 WARN 225 is_empty_fct_model_naming_conventions_ ....................... [WARN 225 in 0.16s]
+15:59:28  14 of 99 START test is_empty_fct_rejoining_of_upstream_concepts_ ............... [RUN]
+15:59:28  12 of 99 PASS is_empty_fct_multiple_sources_joined_ ............................ [PASS in 0.15s]
+15:59:28  15 of 99 START test is_empty_fct_root_models_ .................................. [RUN]
+15:59:28  16 of 99 START test is_empty_fct_source_directories_ ........................... [RUN]
+15:59:28  13 of 99 PASS is_empty_fct_public_models_without_contract_ ..................... [PASS in 0.19s]
+15:59:28  17 of 99 START test is_empty_fct_source_fanout_ ................................ [RUN]
+15:59:28  14 of 99 PASS is_empty_fct_rejoining_of_upstream_concepts_ ..................... [PASS in 0.18s]
+15:59:28  15 of 99 WARN 272 is_empty_fct_root_models_ .................................... [WARN 272 in 0.20s]
+15:59:28  18 of 99 START test is_empty_fct_sources_without_freshness_ .................... [RUN]
+15:59:28  16 of 99 WARN 332 is_empty_fct_source_directories_ ............................. [WARN 332 in 0.16s]
+15:59:28  19 of 99 START test is_empty_fct_staging_dependent_on_marts_or_intermediate_ ... [RUN]
+15:59:28  20 of 99 START test is_empty_fct_staging_dependent_on_staging_ ................. [RUN]
+15:59:29  17 of 99 WARN 8 is_empty_fct_source_fanout_ .................................... [WARN 8 in 0.18s]
+15:59:29  21 of 99 START test is_empty_fct_test_directories_ ............................. [RUN]
+15:59:29  18 of 99 WARN 332 is_empty_fct_sources_without_freshness_ ...................... [WARN 332 in 0.21s]
+15:59:29  19 of 99 PASS is_empty_fct_staging_dependent_on_marts_or_intermediate_ ......... [PASS in 0.19s]
+15:59:29  20 of 99 PASS is_empty_fct_staging_dependent_on_staging_ ....................... [PASS in 0.19s]
+15:59:29  22 of 99 START test is_empty_fct_too_many_joins_ ............................... [RUN]
+15:59:29  23 of 99 START test is_empty_fct_undocumented_models_ .......................... [RUN]
+15:59:29  24 of 99 START test is_empty_fct_undocumented_public_models_ ................... [RUN]
+15:59:29  21 of 99 WARN 18 is_empty_fct_test_directories_ ................................ [WARN 18 in 0.23s]
+15:59:29  25 of 99 START test is_empty_fct_undocumented_source_tables_ ................... [RUN]
+15:59:29  22 of 99 PASS is_empty_fct_too_many_joins_ ..................................... [PASS in 0.25s]
+15:59:29  24 of 99 PASS is_empty_fct_undocumented_public_models_ ......................... [PASS in 0.24s]
+15:59:29  23 of 99 WARN 705 is_empty_fct_undocumented_models_ ............................ [WARN 705 in 0.27s]
+15:59:29  26 of 99 START test is_empty_fct_undocumented_sources_ ......................... [RUN]
+15:59:29  27 of 99 START test is_empty_fct_unused_sources_ ............................... [RUN]
+15:59:29  28 of 99 START test valid_documentation_coverage ............................... [RUN]
+15:59:29  25 of 99 WARN 332 is_empty_fct_undocumented_source_tables_ ..................... [WARN 332 in 0.28s]
+15:59:29  29 of 99 START test valid_test_coverage ........................................ [RUN]
+15:59:29  26 of 99 WARN 12 is_empty_fct_undocumented_sources_ ............................ [WARN 12 in 0.28s]
+15:59:29  27 of 99 WARN 18 is_empty_fct_unused_sources_ .................................. [WARN 18 in 0.28s]
+15:59:29  28 of 99 WARN 1 valid_documentation_coverage ................................... [WARN 1 in 0.26s]
+15:59:29  30 of 99 START test accepted_values_stg_patient__patients_account_status__active__inactive__suspended__deceased  [RUN]
+15:59:29  31 of 99 START test assert_claims_have_positive_total .......................... [RUN]
+15:59:29  32 of 99 START test assert_payments_amount_not_negative ........................ [RUN]
+15:59:30  29 of 99 WARN 1 valid_test_coverage ............................................ [WARN 1 in 0.36s]
+15:59:30  33 of 99 START test assert_procedures_have_positive_quantity ................... [RUN]
+15:59:30  30 of 99 PASS accepted_values_stg_patient__patients_account_status__active__inactive__suspended__deceased  [PASS in 0.58s]
+15:59:30  31 of 99 PASS assert_claims_have_positive_total ................................ [PASS in 0.58s]
+15:59:30  32 of 99 PASS assert_payments_amount_not_negative .............................. [PASS in 0.54s]
+15:59:30  34 of 99 START test assert_providers_have_valid_reimbursement_rate ............. [RUN]
+15:59:30  35 of 99 START test not_null_dim_date_date_sk .................................. [RUN]
+15:59:30  36 of 99 START test not_null_dim_hospital_restaurant_id ........................ [RUN]
+15:59:30  33 of 99 PASS assert_procedures_have_positive_quantity ......................... [PASS in 0.34s]
+15:59:30  37 of 99 START test not_null_dim_insurance_plan_promo_code_id .................. [RUN]
+15:59:30  34 of 99 PASS assert_providers_have_valid_reimbursement_rate ................... [PASS in 0.36s]
+15:59:30  38 of 99 START test not_null_dim_patient_customer_id ........................... [RUN]
+15:59:30  37 of 99 PASS not_null_dim_insurance_plan_promo_code_id ........................ [PASS in 0.34s]
+15:59:30  39 of 99 START test not_null_dim_patient_patient_sk ............................ [RUN]
+15:59:30  35 of 99 PASS not_null_dim_date_date_sk ........................................ [PASS in 0.53s]
+15:59:30  40 of 99 START test not_null_dim_provider_driver_id ............................ [RUN]
+15:59:30  36 of 99 PASS not_null_dim_hospital_restaurant_id .............................. [PASS in 0.56s]
+15:59:31  41 of 99 START test not_null_fct_claims_order_item_id .......................... [RUN]
+15:59:31  38 of 99 PASS not_null_dim_patient_customer_id ................................. [PASS in 0.27s]
+15:59:31  42 of 99 START test not_null_fct_patient_health_outcomes_customer_id ........... [RUN]
+15:59:31  39 of 99 PASS not_null_dim_patient_patient_sk .................................. [PASS in 0.26s]
+15:59:31  43 of 99 START test not_null_fct_provider_performance_driver_id ................ [RUN]
+15:59:31  40 of 99 PASS not_null_dim_provider_driver_id .................................. [PASS in 0.24s]
+15:59:31  44 of 99 START test not_null_stg_appointments__appointment_billing_events_event_id  [RUN]
+15:59:31  41 of 99 PASS not_null_fct_claims_order_item_id ................................ [PASS in 0.24s]
+15:59:31  45 of 99 START test not_null_stg_appointments__appointment_booking_events_event_id  [RUN]
+15:59:31  42 of 99 PASS not_null_fct_patient_health_outcomes_customer_id ................. [PASS in 0.24s]
+15:59:31  46 of 99 START test not_null_stg_appointments__appointment_checkin_events_event_id  [RUN]
+15:59:31  43 of 99 PASS not_null_fct_provider_performance_driver_id ...................... [PASS in 0.29s]
+15:59:31  47 of 99 START test not_null_stg_appointments__appointment_events_event_id ..... [RUN]
+15:59:31  44 of 99 PASS not_null_stg_appointments__appointment_billing_events_event_id ... [PASS in 0.37s]
+15:59:31  45 of 99 PASS not_null_stg_appointments__appointment_booking_events_event_id ... [PASS in 0.32s]
+15:59:31  48 of 99 START test not_null_stg_appointments__appointment_reschedule_events_event_id  [RUN]
+15:59:31  49 of 99 START test not_null_stg_appointments__appointment_status_events_event_id  [RUN]
+15:59:31  46 of 99 PASS not_null_stg_appointments__appointment_checkin_events_event_id ... [PASS in 0.36s]
+15:59:31  50 of 99 START test not_null_stg_appointments__appointments_appointment_id ..... [RUN]
+15:59:31  47 of 99 PASS not_null_stg_appointments__appointment_events_event_id ........... [PASS in 0.35s]
+15:59:31  51 of 99 START test not_null_stg_appointments__appointments_patient_id ......... [RUN]
+15:59:31  48 of 99 PASS not_null_stg_appointments__appointment_reschedule_events_event_id  [PASS in 0.33s]
+15:59:31  52 of 99 START test not_null_stg_claims__claims_billed_amount .................. [RUN]
+15:59:32  49 of 99 PASS not_null_stg_appointments__appointment_status_events_event_id .... [PASS in 0.37s]
+15:59:32  50 of 99 PASS not_null_stg_appointments__appointments_appointment_id ........... [PASS in 0.29s]
+15:59:32  53 of 99 START test not_null_stg_claims__claims_claim_status ................... [RUN]
+15:59:32  54 of 99 START test not_null_stg_claims__claims_order_id ....................... [RUN]
+15:59:32  54 of 99 PASS not_null_stg_claims__claims_order_id ............................. [PASS in 0.18s]
+15:59:32  55 of 99 START test not_null_stg_claims__claims_order_item_id .................. [RUN]
+15:59:32  55 of 99 PASS not_null_stg_claims__claims_order_item_id ........................ [PASS in 0.12s]
+15:59:32  56 of 99 START test not_null_stg_hospital__hospital_departments_restaurant_id .. [RUN]
+15:59:32  56 of 99 PASS not_null_stg_hospital__hospital_departments_restaurant_id ........ [PASS in 0.12s]
+15:59:32  57 of 99 START test not_null_stg_hospital__hospitals_is_active ................. [RUN]
+15:59:32  57 of 99 WARN 500 not_null_stg_hospital__hospitals_is_active ................... [WARN 500 in 0.12s]
+15:59:32  58 of 99 START test not_null_stg_hospital__hospitals_restaurant_id ............. [RUN]
+15:59:32  58 of 99 PASS not_null_stg_hospital__hospitals_restaurant_id ................... [PASS in 0.14s]
+15:59:32  59 of 99 START test not_null_stg_hospital__hospitals_restaurant_name ........... [RUN]
+15:59:32  59 of 99 PASS not_null_stg_hospital__hospitals_restaurant_name ................. [PASS in 0.12s]
+15:59:32  60 of 99 START test not_null_stg_patient__patients_account_status .............. [RUN]
+15:59:33  60 of 99 PASS not_null_stg_patient__patients_account_status .................... [PASS in 0.12s]
+15:59:33  61 of 99 START test not_null_stg_patient__patients_created_at .................. [RUN]
+15:59:33  61 of 99 PASS not_null_stg_patient__patients_created_at ........................ [PASS in 0.11s]
+15:59:33  62 of 99 START test not_null_stg_patient__patients_email ....................... [RUN]
+15:59:33  62 of 99 PASS not_null_stg_patient__patients_email ............................. [PASS in 0.13s]
+15:59:33  63 of 99 START test not_null_stg_patient__patients_patient_id .................. [RUN]
+15:59:33  63 of 99 PASS not_null_stg_patient__patients_patient_id ........................ [PASS in 0.12s]
+15:59:33  64 of 99 START test not_null_stg_patient__patients_updated_at .................. [RUN]
+15:59:33  64 of 99 PASS not_null_stg_patient__patients_updated_at ........................ [PASS in 0.16s]
+15:59:33  65 of 99 START test not_null_stg_platform__appointment_cancellation_reasons_is_active  [RUN]
+15:59:33  65 of 99 PASS not_null_stg_platform__appointment_cancellation_reasons_is_active  [PASS in 0.13s]
+15:59:33  66 of 99 START test not_null_stg_platform__appointment_cancellation_reasons_reason_code  [RUN]
+15:59:33  52 of 99 WARN 180235 not_null_stg_claims__claims_billed_amount ................. [WARN 180235 in 1.96s]
+15:59:33  67 of 99 START test not_null_stg_platform__appointment_cancellation_reasons_reason_id  [RUN]
+15:59:34  53 of 99 WARN 180235 not_null_stg_claims__claims_claim_status .................. [WARN 180235 in 1.97s]
+15:59:34  68 of 99 START test not_null_stg_platform__healthcare_service_fees_service_fee_id  [RUN]
+15:59:34  66 of 99 PASS not_null_stg_platform__appointment_cancellation_reasons_reason_code  [PASS in 0.36s]
+15:59:34  69 of 99 START test not_null_stg_platform__patient_support_tickets_customer_id . [RUN]
+15:59:34  67 of 99 PASS not_null_stg_platform__appointment_cancellation_reasons_reason_id  [PASS in 0.39s]
+15:59:34  70 of 99 START test not_null_stg_platform__patient_support_tickets_order_id .... [RUN]
+15:59:34  68 of 99 PASS not_null_stg_platform__healthcare_service_fees_service_fee_id .... [PASS in 0.33s]
+15:59:34  69 of 99 PASS not_null_stg_platform__patient_support_tickets_customer_id ....... [PASS in 0.27s]
+15:59:34  71 of 99 START test not_null_stg_platform__patient_support_tickets_ticket_id ... [RUN]
+15:59:34  72 of 99 START test not_null_stg_provider__providers_driver_id ................. [RUN]
+15:59:34  51 of 99 WARN 180235 not_null_stg_appointments__appointments_patient_id ........ [WARN 180235 in 2.72s]
+15:59:34  73 of 99 START test not_null_stg_provider__providers_email ..................... [RUN]
+15:59:34  70 of 99 PASS not_null_stg_platform__patient_support_tickets_order_id .......... [PASS in 0.29s]
+15:59:34  74 of 99 START test not_null_stg_provider__providers_status .................... [RUN]
+15:59:34  71 of 99 PASS not_null_stg_platform__patient_support_tickets_ticket_id ......... [PASS in 0.35s]
+15:59:34  72 of 99 PASS not_null_stg_provider__providers_driver_id ....................... [PASS in 0.35s]
+15:59:34  75 of 99 START test not_null_stg_referrals__referral_capacity_planning_plan_id . [RUN]
+15:59:34  76 of 99 START test not_null_stg_referrals__referral_demand_forecasts_forecast_id  [RUN]
+15:59:35  73 of 99 PASS not_null_stg_provider__providers_email ........................... [PASS in 0.41s]
+15:59:35  77 of 99 START test not_null_stg_referrals__referrals_customer_id .............. [RUN]
+15:59:35  74 of 99 WARN 800 not_null_stg_provider__providers_status ...................... [WARN 800 in 0.38s]
+15:59:35  78 of 99 START test not_null_stg_referrals__referrals_referral_date ............ [RUN]
+15:59:35  75 of 99 PASS not_null_stg_referrals__referral_capacity_planning_plan_id ....... [PASS in 0.38s]
+15:59:35  79 of 99 START test unique_dim_date_date_sk .................................... [RUN]
+15:59:35  76 of 99 PASS not_null_stg_referrals__referral_demand_forecasts_forecast_id .... [PASS in 0.39s]
+15:59:35  80 of 99 START test unique_dim_hospital_restaurant_id .......................... [RUN]
+15:59:35  78 of 99 PASS not_null_stg_referrals__referrals_referral_date .................. [PASS in 0.29s]
+15:59:35  81 of 99 START test unique_dim_insurance_plan_promo_code_id .................... [RUN]
+15:59:35  80 of 99 PASS unique_dim_hospital_restaurant_id ................................ [PASS in 0.19s]
+15:59:35  82 of 99 START test unique_dim_patient_customer_id ............................. [RUN]
+15:59:35  79 of 99 PASS unique_dim_date_date_sk .......................................... [PASS in 0.24s]
+15:59:35  83 of 99 START test unique_dim_patient_patient_sk .............................. [RUN]
+15:59:35  81 of 99 WARN 50 unique_dim_insurance_plan_promo_code_id ....................... [WARN 50 in 0.24s]
+15:59:35  82 of 99 PASS unique_dim_patient_customer_id ................................... [PASS in 0.18s]
+15:59:35  84 of 99 START test unique_dim_provider_driver_id .............................. [RUN]
+15:59:35  83 of 99 PASS unique_dim_patient_patient_sk .................................... [PASS in 0.16s]
+15:59:35  85 of 99 START test unique_fct_claims_order_item_id ............................ [RUN]
+15:59:35  86 of 99 START test unique_fct_patient_health_outcomes_customer_id ............. [RUN]
+15:59:35  84 of 99 PASS unique_dim_provider_driver_id .................................... [PASS in 0.18s]
+15:59:35  85 of 99 PASS unique_fct_claims_order_item_id .................................. [PASS in 0.17s]
+15:59:35  86 of 99 PASS unique_fct_patient_health_outcomes_customer_id ................... [PASS in 0.15s]
+15:59:35  87 of 99 START test unique_fct_provider_performance_driver_id .................. [RUN]
+15:59:35  88 of 99 START test unique_stg_appointments__appointment_billing_events_event_id  [RUN]
+15:59:35  89 of 99 START test unique_stg_appointments__appointment_booking_events_event_id  [RUN]
+15:59:36  87 of 99 PASS unique_fct_provider_performance_driver_id ........................ [PASS in 0.22s]
+15:59:36  88 of 99 PASS unique_stg_appointments__appointment_billing_events_event_id ..... [PASS in 0.23s]
+15:59:36  90 of 99 START test unique_stg_appointments__appointment_checkin_events_event_id  [RUN]
+15:59:36  89 of 99 PASS unique_stg_appointments__appointment_booking_events_event_id ..... [PASS in 0.23s]
+15:59:36  91 of 99 START test unique_stg_appointments__appointment_events_event_id ....... [RUN]
+15:59:36  92 of 99 START test unique_stg_appointments__appointment_reschedule_events_event_id  [RUN]
+15:59:36  77 of 99 WARN 174658 not_null_stg_referrals__referrals_customer_id ............. [WARN 174658 in 1.45s]
+15:59:36  93 of 99 START test unique_stg_appointments__appointment_status_events_event_id  [RUN]
+15:59:36  90 of 99 PASS unique_stg_appointments__appointment_checkin_events_event_id ..... [PASS in 0.53s]
+15:59:36  94 of 99 START test unique_stg_appointments__appointments_appointment_id ....... [RUN]
+15:59:36  92 of 99 PASS unique_stg_appointments__appointment_reschedule_events_event_id .. [PASS in 0.35s]
+15:59:36  95 of 99 START test unique_stg_patient__patients_patient_id .................... [RUN]
+15:59:36  91 of 99 PASS unique_stg_appointments__appointment_events_event_id ............. [PASS in 0.60s]
+15:59:36  96 of 99 START test unique_stg_platform__appointment_cancellation_reasons_reason_id  [RUN]
+15:59:36  93 of 99 PASS unique_stg_appointments__appointment_status_events_event_id ...... [PASS in 0.33s]
+15:59:36  97 of 99 START test unique_stg_platform__patient_support_tickets_ticket_id ..... [RUN]
+15:59:37  95 of 99 PASS unique_stg_patient__patients_patient_id .......................... [PASS in 0.34s]
+15:59:37  94 of 99 PASS unique_stg_appointments__appointments_appointment_id ............. [PASS in 0.41s]
+15:59:37  98 of 99 START test unique_stg_referrals__referral_capacity_planning_plan_id ... [RUN]
+15:59:37  96 of 99 PASS unique_stg_platform__appointment_cancellation_reasons_reason_id .. [PASS in 0.34s]
+15:59:37  99 of 99 START test unique_stg_referrals__referral_demand_forecasts_forecast_id  [RUN]
+15:59:37  97 of 99 WARN 89 unique_stg_platform__patient_support_tickets_ticket_id ........ [WARN 89 in 0.30s]
+15:59:37  98 of 99 PASS unique_stg_referrals__referral_capacity_planning_plan_id ......... [PASS in 0.20s]
+15:59:37  99 of 99 PASS unique_stg_referrals__referral_demand_forecasts_forecast_id ...... [PASS in 0.18s]
+15:59:37  
+15:59:37  Completed dbt run for healthcare_dw
+15:59:37  1 of 1 START hook: healthcare_dw.on-run-end.0 .................................. [RUN]
+15:59:37  1 of 1 OK hook: healthcare_dw.on-run-end.0 ..................................... [OK in 0.01s]
+15:59:37  
+15:59:37  Finished running 2 project hooks, 99 data tests in 0 hours 0 minutes and 12.32 seconds (12.32s).
+15:59:38  
+15:59:38  Completed with 24 warnings:
+15:59:38  
+15:59:38  Warning in test is_empty_fct_duplicate_sources_ (models\marts\dag\dag.yml)
+15:59:38  Got 19 results, configured to warn if != 0
+15:59:38  
+15:59:38    compiled code at target\compiled\dbt_project_evaluator\models\marts\dag\dag.yml\is_empty_fct_duplicate_sources_.sql
+15:59:38  
+15:59:38  Warning in test is_empty_fct_missing_primary_key_tests_ (models\marts\tests\testing.yml)
+15:59:38  Got 739 results, configured to warn if != 0
+15:59:38  
+15:59:38    compiled code at target\compiled\dbt_project_evaluator\models\marts\tests\testing.yml\is_empty_fct_missing_primary_key_tests_.sql
+15:59:38  
+15:59:38  Warning in test is_empty_fct_model_directories_ (models\marts\structure\structure.yml)
+15:59:38  Got 322 results, configured to warn if != 0
+15:59:38  
+15:59:38    compiled code at target\compiled\dbt_project_evaluator\models\marts\structure\structure.yml\is_empty_fct_model_directories_.sql
+15:59:38  
+15:59:38  Warning in test is_empty_fct_model_fanout_ (models\marts\dag\dag.yml)
+15:59:38  Got 27 results, configured to warn if != 0
+15:59:38  
+15:59:38    compiled code at target\compiled\dbt_project_evaluator\models\marts\dag\dag.yml\is_empty_fct_model_fanout_.sql
+15:59:38  
+15:59:38  Warning in test is_empty_fct_model_naming_conventions_ (models\marts\structure\structure.yml)
+15:59:38  Got 225 results, configured to warn if != 0
+15:59:38  
+15:59:38    compiled code at target\compiled\dbt_project_evaluator\models\marts\structure\structure.yml\is_empty_fct_model_naming_conventions_.sql
+15:59:38  
+15:59:38  Warning in test is_empty_fct_root_models_ (models\marts\dag\dag.yml)
+15:59:38  Got 272 results, configured to warn if != 0
+15:59:38  
+15:59:38    compiled code at target\compiled\dbt_project_evaluator\models\marts\dag\dag.yml\is_empty_fct_root_models_.sql
+15:59:38  
+15:59:38  Warning in test is_empty_fct_source_directories_ (models\marts\structure\structure.yml)
+15:59:38  Got 332 results, configured to warn if != 0
+15:59:38  
+15:59:38    compiled code at target\compiled\dbt_project_evaluator\models\marts\structure\structure.yml\is_empty_fct_source_directories_.sql
+15:59:38  
+15:59:38  Warning in test is_empty_fct_source_fanout_ (models\marts\dag\dag.yml)
+15:59:38  Got 8 results, configured to warn if != 0
+15:59:38  
+15:59:38    compiled code at target\compiled\dbt_project_evaluator\models\marts\dag\dag.yml\is_empty_fct_source_fanout_.sql
+15:59:38  
+15:59:38  Warning in test is_empty_fct_sources_without_freshness_ (models\marts\tests\testing.yml)
+15:59:38  Got 332 results, configured to warn if != 0
+15:59:38  
+15:59:38    compiled code at target\compiled\dbt_project_evaluator\models\marts\tests\testing.yml\is_empty_fct_sources_without_freshness_.sql
+15:59:38  
+15:59:38  Warning in test is_empty_fct_test_directories_ (models\marts\structure\structure.yml)
+15:59:38  Got 18 results, configured to warn if != 0
+15:59:38  
+15:59:38    compiled code at target\compiled\dbt_project_evaluator\models\marts\structure\structure.yml\is_empty_fct_test_directories_.sql
+15:59:38  
+15:59:38  Warning in test is_empty_fct_undocumented_models_ (models\marts\documentation\documentation.yml)
+15:59:38  Got 705 results, configured to warn if != 0
+15:59:38  
+15:59:38    compiled code at target\compiled\dbt_project_evaluator\models\marts\documentation\documentation.yml\is_empty_fct_undocumented_models_.sql
+15:59:38  
+15:59:38  Warning in test is_empty_fct_undocumented_source_tables_ (models\marts\documentation\documentation.yml)
+15:59:38  Got 332 results, configured to warn if != 0
+15:59:38  
+15:59:38    compiled code at target\compiled\dbt_project_evaluator\models\marts\documentation\documentation.yml\is_empty_fct_undocumented_source_tables_.sql
+15:59:38  
+15:59:38  Warning in test is_empty_fct_undocumented_sources_ (models\marts\documentation\documentation.yml)
+15:59:38  Got 12 results, configured to warn if != 0
+15:59:38  
+15:59:38    compiled code at target\compiled\dbt_project_evaluator\models\marts\documentation\documentation.yml\is_empty_fct_undocumented_sources_.sql
+15:59:38  
+15:59:38  Warning in test is_empty_fct_unused_sources_ (models\marts\dag\dag.yml)
+15:59:38  Got 18 results, configured to warn if != 0
+15:59:38  
+15:59:38    compiled code at target\compiled\dbt_project_evaluator\models\marts\dag\dag.yml\is_empty_fct_unused_sources_.sql
+15:59:38  
+15:59:38  Warning in test valid_documentation_coverage (models\marts\documentation\documentation.yml)
+15:59:38  Got 1 result, configured to warn if != 0
+15:59:38  
+15:59:38    compiled code at target\compiled\dbt_project_evaluator\models\marts\documentation\documentation.yml\valid_documentation_coverage.sql
+15:59:38  
+15:59:38  Warning in test valid_test_coverage (models\marts\tests\testing.yml)
+15:59:38  Got 1 result, configured to warn if != 0
+15:59:38  
+15:59:38    compiled code at target\compiled\dbt_project_evaluator\models\marts\tests\testing.yml\valid_test_coverage.sql
+15:59:38  
+15:59:38  Warning in test not_null_stg_hospital__hospitals_is_active (models\staging\hospital\_hospital_models.yml)
+15:59:38  Got 500 results, configured to warn if != 0
+15:59:38  
+15:59:38    compiled code at target\compiled\healthcare_dw\models\staging\hospital\_hospital_models.yml\not_null_stg_hospital__hospitals_is_active.sql
+15:59:38  
+15:59:38    See test failures:
+  ---------------------------------------------------------------------------------------------
+  select * from "food_delivery"."dev_test_results"."not_null_stg_hospital__hospitals_is_active"
+  ---------------------------------------------------------------------------------------------
+15:59:38  
+15:59:38  Warning in test not_null_stg_claims__claims_billed_amount (models\staging\claims\_claims_models.yml)
+15:59:38  Got 180235 results, configured to warn if != 0
+15:59:38  
+15:59:38    compiled code at target\compiled\healthcare_dw\models\staging\claims\_claims_models.yml\not_null_stg_claims__claims_billed_amount.sql
+15:59:38  
+15:59:38    See test failures:
+  --------------------------------------------------------------------------------------------
+  select * from "food_delivery"."dev_test_results"."not_null_stg_claims__claims_billed_amount"
+  --------------------------------------------------------------------------------------------
+15:59:38  
+15:59:38  Warning in test not_null_stg_claims__claims_claim_status (models\staging\claims\_claims_models.yml)
+15:59:38  Got 180235 results, configured to warn if != 0
+15:59:38  
+15:59:38    compiled code at target\compiled\healthcare_dw\models\staging\claims\_claims_models.yml\not_null_stg_claims__claims_claim_status.sql
+15:59:38  
+15:59:38    See test failures:
+  -------------------------------------------------------------------------------------------
+  select * from "food_delivery"."dev_test_results"."not_null_stg_claims__claims_claim_status"
+  -------------------------------------------------------------------------------------------
+15:59:38  
+15:59:38  Warning in test not_null_stg_appointments__appointments_patient_id (models\staging\appointments\_appointments_models.yml)
+15:59:38  Got 180235 results, configured to warn if != 0
+15:59:38  
+15:59:38    compiled code at target\compiled\healthcare_dw\models\staging\appointments\_appointments_models.yml\not_null_stg_appointments__appointments_patient_id.sql
+15:59:38  
+15:59:38    See test failures:
+  -----------------------------------------------------------------------------------------------------
+  select * from "food_delivery"."dev_test_results"."not_null_stg_appointments__appointments_patient_id"
+  -----------------------------------------------------------------------------------------------------
+15:59:38  
+15:59:38  Warning in test not_null_stg_provider__providers_status (models\staging\provider\_provider_models.yml)
+15:59:38  Got 800 results, configured to warn if != 0
+15:59:38  
+15:59:38    compiled code at target\compiled\healthcare_dw\models\staging\provider\_provider_models.yml\not_null_stg_provider__providers_status.sql
+15:59:38  
+15:59:38    See test failures:
+  ------------------------------------------------------------------------------------------
+  select * from "food_delivery"."dev_test_results"."not_null_stg_provider__providers_status"
+  ------------------------------------------------------------------------------------------
+15:59:38  
+15:59:38  Warning in test unique_dim_insurance_plan_promo_code_id (models\marts\core\_marts_core.yml)
+15:59:38  Got 50 results, configured to warn if != 0
+15:59:38  
+15:59:38    compiled code at target\compiled\healthcare_dw\models\marts\core\_marts_core.yml\unique_dim_insurance_plan_promo_code_id.sql
+15:59:38  
+15:59:38    See test failures:
+  ------------------------------------------------------------------------------------------
+  select * from "food_delivery"."dev_test_results"."unique_dim_insurance_plan_promo_code_id"
+  ------------------------------------------------------------------------------------------
+15:59:38  
+15:59:38  Warning in test not_null_stg_referrals__referrals_customer_id (models\staging\referrals\_referrals_models.yml)
+15:59:38  Got 174658 results, configured to warn if != 0
+15:59:38  
+15:59:38    compiled code at target\compiled\healthcare_dw\models\staging\referrals\_referrals_models.yml\not_null_stg_referrals__referrals_customer_id.sql
+15:59:38  
+15:59:38    See test failures:
+  ------------------------------------------------------------------------------------------------
+  select * from "food_delivery"."dev_test_results"."not_null_stg_referrals__referrals_customer_id"
+  ------------------------------------------------------------------------------------------------
+15:59:38  
+15:59:38  Warning in test unique_stg_platform__patient_support_tickets_ticket_id (models\staging\platform\_platform_models.yml)
+15:59:38  Got 89 results, configured to warn if != 0
+15:59:38  
+15:59:38    compiled code at target\compiled\healthcare_dw\models\staging\platform\_platform_models.yml\unique_stg_platform__patient_support_tickets_ticket_id.sql
+15:59:38  
+15:59:38    See test failures:
+  ---------------------------------------------------------------------------------------------------------
+  select * from "food_delivery"."dev_test_results"."unique_stg_platform__patient_support_tickets_ticket_id"
+  ---------------------------------------------------------------------------------------------------------
+15:59:38  
+15:59:38  Done. PASS=77 WARN=24 ERROR=0 SKIP=0 NO-OP=0 TOTAL=101

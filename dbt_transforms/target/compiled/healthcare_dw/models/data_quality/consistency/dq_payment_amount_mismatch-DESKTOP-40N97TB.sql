@@ -1,0 +1,25 @@
+
+
+-- Payment amount should match the appointment total_amount
+-- Severity: CRITICAL - payment-appointment amount discrepancies cause financial issues
+
+select
+    'payment_amount_mismatch' as check_name,
+    'CRITICAL' as severity,
+    'payment' as entity_type,
+    cast(p.order_item_id as varchar) as entity_id,
+    'amount_mismatch',
+    'Payment amount (' || cast(p.billed_amount as varchar)
+        || ') does not match appointment total_amount ('
+        || cast(o.total_amount as varchar)
+        || '). Difference: ' || cast(p.billed_amount - o.total_amount as varchar)
+    as issue_details,
+    current_timestamp as checked_at
+
+from "food_delivery"."dev_staging"."stg_claims__claims" p
+inner join "food_delivery"."dev_staging"."stg_appointments__appointments" o
+    on p.order_id = o.order_id
+where p.billed_amount is not null
+  and o.total_amount is not null
+  and null::varchar = 'completed'
+  and abs(p.billed_amount - o.total_amount) > 0.01

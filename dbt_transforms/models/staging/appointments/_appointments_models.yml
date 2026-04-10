@@ -1,0 +1,79 @@
+version: 2
+
+models:
+  - name: stg_appointments__appointments
+    description: Core appointment records with status and scheduling details
+    columns:
+      - name: appointment_id
+        description: Primary key for appointments
+        tests:
+          - unique
+          - not_null
+      - name: patient_id
+        description: Foreign key to patients
+        tests:
+          - not_null
+      - name: driver_id
+        description: Foreign key to providers  # fixed: was RAW_DRIVER_id (doesn't exist)
+      - name: restaurant_id
+        description: Foreign key to hospitals  # fixed: was RAW_RESTAURANT_id
+      - name: status
+        description: scheduled, confirmed, completed, cancelled, no_show
+      - name: appointment_type
+        description: consultation, follow_up, emergency, routine, specialist
+      - name: encounter_type
+        description: Type of encounter
+
+  - name: stg_appointments__appointment_events
+    description: Appointment lifecycle event records
+    columns:
+      - name: event_id
+        description: Primary key for appointment events
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_appointments__appointment_booking_events
+    description: Appointment booking event records
+    columns:
+      - name: event_id
+        description: Primary key for booking events
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_appointments__appointment_checkin_events
+    description: Patient check-in event records
+    columns:
+      - name: event_id
+        description: Primary key for check-in events
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_appointments__appointment_status_events
+    description: Appointment status change event records
+    columns:
+      - name: event_id
+        description: Primary key for status events
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_appointments__appointment_reschedule_events
+    description: Appointment reschedule event records
+    columns:
+      - name: event_id
+        description: Primary key for reschedule events
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_appointments__appointment_billing_events
+    description: Appointment billing event records
+    columns:
+      - name: event_id
+        description: Primary key for billing events
+        tests:
+          - unique
+          - not_null

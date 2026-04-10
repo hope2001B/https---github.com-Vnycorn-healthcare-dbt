@@ -1,0 +1,25 @@
+FROM python:3.11-slim
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends git \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install dbt-duckdb and FastAPI
+RUN pip install --no-cache-dir dbt-duckdb fastapi uvicorn
+
+# Set up app directory
+WORKDIR /app
+
+# Copy only the patient-related dbt transforms
+COPY dbt_transforms/ /app/dbt_transforms/
+COPY database/ /app/database/
+
+# Install dbt packages
+WORKDIR /app/dbt_transforms
+RUN dbt deps
+
+# Default working directory
+WORKDIR /app/dbt_transforms
+
+# Run FastAPI service on port 8001
+CMD ["uvicorn", "api.patient_service:app", "--host", "0.0.0.0", "--port", "8001"]

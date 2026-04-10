@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_referrals__referrals
+    description: Core patient referral records
+    columns:
+      - name: referral_date
+        description: Primary key / date of referral  # fixed: referral_id doesn't exist
+        tests:
+          - not_null
+      - name: customer_id
+        description: Foreign key to patients  # fixed: was patient_id (doesn't exist)
+        tests:
+          - not_null
+      - name: referral_type
+        description: specialist, hospital, lab, imaging
+      - name: referral_status
+        description: pending, accepted, completed, expired
+      - name: referred_hospital_id
+        description: Foreign key to referred hospital
+
+  - name: stg_referrals__referral_capacity_planning
+    description: Referral capacity planning records
+    columns:
+      - name: plan_id
+        description: Primary key for capacity planning  # fixed: was capacity_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_referrals__referral_demand_forecasts
+    description: Referral demand forecast records
+    columns:
+      - name: forecast_id
+        description: Primary key for demand forecasts
+        tests:
+          - unique
+          - not_null

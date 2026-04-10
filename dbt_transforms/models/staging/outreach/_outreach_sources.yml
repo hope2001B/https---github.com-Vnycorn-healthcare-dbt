@@ -1,0 +1,39 @@
+version: 2
+sources:
+  - name: raw_outreach
+    schema: RAW_MARKETING
+    tables:
+      - name: ad_campaigns
+      - name: ad_campaigns_hist
+      - name: ad_conversions
+      - name: ad_creatives
+      - name: ad_creatives_hist
+      - name: ad_groups
+      - name: ad_groups_hist
+      - name: ad_impressions
+      - name: audience_segments
+      - name: audience_segments_hist
+      - name: audience_targeting
+      - name: campaign_clicks
+        identifier: ad_clicks
+      - name: channel_attribution
+      - name: channel_attribution_hist
+      - name: conversion_events
+      - name: email_campaigns
+      - name: email_campaigns_hist
+      - name: email_clicks
+      - name: email_opens
+      - name: email_sends
+      - name: outreach_campaigns
+        identifier: ad_campaigns
+      - name: outreach_channels
+        identifier: marketing_channels
+      - name: promo_applied_events
+      - name: push_notifications
+      - name: push_notifications_hist
+      - name: push_opens
+      - name: push_sends
+      - name: sms_campaigns
+      - name: sms_campaigns_hist
+      - name: sms_responses
+      - name: sms_sends

@@ -1,0 +1,22 @@
+
+with source as (
+    select * from "food_delivery"."RAW_CUSTOMER"."customer_addresses"
+),
+renamed as (
+    select
+        address_id,
+        customer_id,
+        null::varchar           as address_type,
+        street_address          as event_data,
+        null::varchar           as language_preference,
+        null::varchar           as city,
+        null::varchar           as state,
+        null::varchar           as postal_code,
+        null::varchar           as country,
+        is_default              as is_primary,
+        null::boolean           as is_active,
+        created_at,
+        updated_at
+    from source
+)
+select * from renamed

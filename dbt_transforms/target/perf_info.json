@@ -1,0 +1,102 @@
+{
+    "path_count": 1189,
+    "parsed_path_count": 1189,
+    "static_analysis_path_count": 807,
+    "static_analysis_parsed_path_count": 469,
+    "is_partial_parse_enabled": false,
+    "is_static_analysis_enabled": true,
+    "read_files_elapsed": 0.6077373999869451,
+    "load_macros_elapsed": 2.529619399996591,
+    "parse_project_elapsed": 8.821812399997725,
+    "patch_sources_elapsed": 0.3052132000011625,
+    "process_manifest_elapsed": 0.37317669999902137,
+    "load_all_elapsed": 13.057436499992036,
+    "projects": [
+        {
+            "project_name": "healthcare_dw",
+            "elapsed": 7.420213899997179,
+            "parsers": [
+                {
+                    "parser": "model",
+                    "elapsed": 6.185984299998381,
+                    "parsed_path_count": 759
+                },
+                {
+                    "parser": "test",
+                    "elapsed": 0.16609759999846574,
+                    "parsed_path_count": 4
+                },
+                {
+                    "parser": "test",
+                    "elapsed": 0.8541184999921825,
+                    "parsed_path_count": 21
+                }
+            ],
+            "parsed_path_count": 784
+        },
+        {
+            "project_name": "dbt_duckdb",
+            "elapsed": 0.012041499983752146,
+            "parsers": [],
+            "parsed_path_count": 0
+        },
+        {
+            "project_name": "dbt",
+            "elapsed": 0.007324200007133186,
+            "parsers": [
+                {
+                    "parser": "doc",
+                    "elapsed": 0.00029790001281071454,
+                    "parsed_path_count": 1
+                }
+            ],
+            "parsed_path_count": 1
+        },
+        {
+            "project_name": "codegen",
+            "elapsed": 0.008972100011305884,
+            "parsers": [],
+            "parsed_path_count": 0
+        },
+        {
+            "project_name": "dbt_date",
+            "elapsed": 0.006760399992344901,
+            "parsers": [],
+            "parsed_path_count": 0
+        },
+        {
+            "project_name": "dbt_expectations",
+            "elapsed": 0.008307499985676259,
+            "parsers": [],
+            "parsed_path_count": 0
+        },
+        {
+            "project_name": "dbt_project_evaluator",
+            "elapsed": 1.3435139999928651,
+            "parsers": [
+                {
+                    "parser": "model",
+                    "elapsed": 0.8201907000038773,
+                    "parsed_path_count": 48
+                },
+                {
+                    "parser": "seed",
+                    "elapsed": 0.22518950000812765,
+                    "parsed_path_count": 1
+                },
+                {
+                    "parser": "test",
+                    "elapsed": 0.29137969999283087,
+                    "parsed_path_count": 8
+                }
+            ],
+            "parsed_path_count": 57
+        },
+        {
+            "project_name": "dbt_utils",
+            "elapsed": 0.010716900011175312,
+            "parsers": [],
+            "parsed_path_count": 0
+        }
+    ]
+}

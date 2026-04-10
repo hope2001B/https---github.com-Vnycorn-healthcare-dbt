@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_hospital__hospitals
+    description: Staged hospital/facility profiles
+    columns:
+      - name: restaurant_id
+        description: Primary key for hospitals    # kept: this is the actual PK column name
+        tests:
+          - not_null
+
+      - name: restaurant_name
+        description: Hospital/facility display name
+        tests:
+          - not_null
+
+      - name: is_active
+        description: Whether hospital is currently active  # fixed: was status (doesn't exist)
+        tests:
+          - not_null
+
+      # removed: commission_rate (doesn't exist in stg_hospital__hospitals)
+
+  - name: stg_hospital__hospital_departments
+    description: Staged hospital department records
+    columns:
+      - name: restaurant_id
+        description: Primary key for departments  # fixed: was menu_item_id (doesn't exist)
+        tests:
+          - not_null

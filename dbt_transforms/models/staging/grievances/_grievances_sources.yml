@@ -1,0 +1,38 @@
+version: 2
+sources:
+  - name: raw_grievances
+    schema: RAW_SUPPORT
+    tables:
+      - name: agent_assignments
+      - name: agent_assignments_hist
+      - name: agent_performance
+      - name: agent_performance_hist
+      - name: approval_workflows
+      - name: compensation_approvals
+      - name: compensation_approvals_hist
+      - name: compensation_requests
+      - name: compensation_requests_hist
+      - name: compensation_types
+      - name: complaint_categories
+      - name: complaint_subcategories
+      - name: csat_surveys
+      - name: csat_surveys_hist
+      - name: customer_satisfaction
+      - name: escalation_reasons
+      - name: escalations
+      - name: escalations_hist
+      - name: grievance_tickets
+        identifier: support_tickets
+      - name: grievance_tickets_hist
+        identifier: support_tickets_hist
+      - name: resolution_outcomes
+      - name: resolution_types
+      - name: resolutions
+      - name: resolutions_hist
+      - name: response_sent_events
+      - name: ticket_attachments
+      - name: ticket_categories
+      - name: ticket_messages
+      - name: ticket_messages_hist
+      - name: ticket_priorities
+      - name: ticket_status

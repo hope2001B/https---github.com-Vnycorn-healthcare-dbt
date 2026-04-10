@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: int_appointments__appointment_lifecycle
+    description: Appointment lifecycle with booking metrics
+  - name: int_appointments__by_channel
+    description: Appointments by booking channel
+  - name: int_appointments__by_time_period
+    description: Appointments by time period
+  - name: int_appointments__cancellation_analysis
+    description: Appointment cancellation analysis
+  - name: int_appointments__cohort_analysis
+    description: Appointment cohort analysis
+  - name: int_appointments__daily_summary
+    description: Daily appointment summary
+  - name: int_appointments__hourly_summary
+    description: Hourly appointment summary
+  - name: int_appointments__geographic_analysis
+    description: Appointment geographic analysis
+  - name: int_appointments__enriched
+    description: Enriched appointment records
+  - name: int_appointments__ab_test_analysis
+    description: Appointment AB test analysis
+  - name: int_appointments__complaint_analysis
+    description: Appointment complaint analysis
+  - name: int_appointments__conversion_funnel
+    description: Appointment conversion funnel
+  - name: int_appointments__device_analysis
+    description: Appointment device analysis
+  - name: int_appointments__weekday_patterns
+    description: Appointment weekday patterns

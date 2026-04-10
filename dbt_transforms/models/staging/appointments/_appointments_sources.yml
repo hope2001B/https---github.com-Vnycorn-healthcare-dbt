@@ -1,0 +1,27 @@
+version: 2
+sources:
+  - name: raw_appointments
+    schema: RAW_ORDERS
+    tables:
+      - name: appointments
+        identifier: order_events
+      - name: appointment_billing_events
+        identifier: payment_attempt_events
+      - name: appointment_booking_events
+        identifier: checkout_events
+      - name: appointment_checkin_events
+        identifier: cart_events
+      - name: appointment_confirmation_events
+        identifier: checkout_started_events
+      - name: appointment_events
+        identifier: order_events
+      - name: appointment_events_hist
+        identifier: order_events_hist
+      - name: appointment_modification_events
+        identifier: order_modification_events
+      - name: appointment_portal_view_events
+        identifier: order_view_events
+      - name: appointment_queue_events
+        identifier: add_to_cart_events
+      - name: appointment_status_events
+        identifier: status_update_events

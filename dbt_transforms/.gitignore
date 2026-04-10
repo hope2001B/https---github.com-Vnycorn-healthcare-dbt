@@ -1,0 +1,8 @@
+.user.yml
+food-delivery-db-v2/fooddelivery-environment-apex/dbt_transforms/target/
+.venv/
+.vscode/
+dbt.exe
+.python-version
+food-delivery-db-v2/realistic_delivery_database/
+food-delivery-db-v2/fooddelivery-environment-apex/verification_reports/

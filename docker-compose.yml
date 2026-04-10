@@ -1,0 +1,104 @@
+version: "3.9"
+
+services:
+
+  # ── API Gateway ──────────────────────────────────────────────
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.gateway
+    ports:
+      - "8000:8000"
+    depends_on:
+      - patient-service
+      - provider-service
+      - encounter-service
+      - claims-service
+      - facility-service
+    networks:
+      - healthcare-network
+    restart: always
+
+  # ── Patient Service ──────────────────────────────────────────
+  patient-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.patient
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./database:/app/database
+    environment:
+      - SERVICE_NAME=patient
+      - DBT_PROFILES_DIR=/app/dbt_transforms
+    networks:
+      - healthcare-network
+    restart: always
+
+  # ── Provider Service ─────────────────────────────────────────
+  provider-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.provider
+    ports:
+      - "8002:8002"
+    volumes:
+      - ./database:/app/database
+    environment:
+      - SERVICE_NAME=provider
+      - DBT_PROFILES_DIR=/app/dbt_transforms
+    networks:
+      - healthcare-network
+    restart: always
+
+  # ── Encounter Service ────────────────────────────────────────
+  encounter-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.encounter
+    ports:
+      - "8003:8003"
+    volumes:
+      - ./database:/app/database
+    environment:
+      - SERVICE_NAME=encounter
+      - DBT_PROFILES_DIR=/app/dbt_transforms
+    networks:
+      - healthcare-network
+    restart: always
+
+  # ── Claims Service ───────────────────────────────────────────
+  claims-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.claims
+    ports:
+      - "8004:8004"
+    volumes:
+      - ./database:/app/database
+    environment:
+      - SERVICE_NAME=claims
+      - DBT_PROFILES_DIR=/app/dbt_transforms
+    networks:
+      - healthcare-network
+    restart: always
+
+  # ── Facility Service ─────────────────────────────────────────
+  facility-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.facility
+    ports:
+      - "8005:8005"
+    volumes:
+      - ./database:/app/database
+    environment:
+      - SERVICE_NAME=facility
+      - DBT_PROFILES_DIR=/app/dbt_transforms
+    networks:
+      - healthcare-network
+    restart: always
+
+networks:
+  healthcare-network:
+    driver: bridge

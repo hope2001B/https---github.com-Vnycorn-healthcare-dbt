@@ -1,0 +1,19 @@
+{{
+    config(
+        materialized='view',
+        tags=['provider', 'staging', 'history']
+    )
+}}
+
+with source as (
+    select * from {{ source('raw_provider', 'providers_hist') }}
+)
+
+select * from source
+
+
+
+
+
+
+

@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_provider__providers
+    description: Staged driver profiles
+    columns:
+      - name: driver_id
+        description: Primary key for drivers
+        tests:
+          - not_null
+
+      - name: email
+        description: Driver email address
+        tests:
+          - not_null
+
+      - name: status
+        description: Current driver status
+        tests:
+          - not_null
+

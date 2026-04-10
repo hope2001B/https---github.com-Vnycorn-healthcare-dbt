@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_platform__appointment_cancellation_reasons
+    description: Staged appointment cancellation reason lookup table
+    columns:
+      - name: reason_id
+        description: Primary key for cancellation reasons  # fixed: was order_id
+        tests:
+          - unique
+          - not_null
+
+      - name: reason_code
+        description: Short code for the reason
+        tests:
+          - not_null
+
+      - name: is_active
+        description: Whether this reason is currently active  # fixed: was status
+        tests:
+          - not_null
+
+      - name: reason_text
+        description: Full description of cancellation reason
+
+      # removed: customer_id, restaurant_id, total_amount (don't exist in this table)
+
+  - name: stg_platform__patient_support_tickets
+    description: Staged patient support ticket records
+    columns:
+      - name: ticket_id
+        description: Primary key for support tickets  # fixed: was order_item_id
+        tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: Foreign key to appointments
+        tests:
+          - not_null
+
+      - name: customer_id
+        description: Foreign key to patients
+        tests:
+          - not_null
+
+      # removed: quantity, unit_price (don't exist in support tickets)
+      # removed: relationships test on order_id to cancellation_reasons (wrong ref)
+
+  - name: stg_platform__healthcare_service_fees
+    description: Staged healthcare service fee records
+    columns:
+      - name: service_fee_id
+        description: Primary key for service fees  # fixed: was delivery_id
+        tests:
+          - not_null

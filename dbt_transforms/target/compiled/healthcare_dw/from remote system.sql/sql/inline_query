@@ -1,0 +1,1 @@
+select * from RAW_ANALYTICS.app_events limit 1

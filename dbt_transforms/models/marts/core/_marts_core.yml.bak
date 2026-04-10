@@ -1,0 +1,114 @@
+version: 2
+
+models:
+  - name: dim_patient
+    description: Patient dimension with demographic, medical and insurance attributes
+    columns:
+      - name: patient_sk
+        description: Surrogate key
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: Natural key (patient identifier)
+        tests:
+          - unique
+          - not_null
+      - name: age_group
+        description: Pediatric, young_adult, adult, senior
+
+  - name: dim_provider
+    description: Provider dimension with specialty, ratings and availability
+    columns:
+      - name: driver_id
+        description: Primary key (provider identifier)
+        tests:
+          - unique
+          - not_null
+      - name: specialty
+        description: Medical specialty e.g. cardiology, pediatrics
+      - name: provider_type
+        description: Provider type classification
+
+  - name: dim_hospital
+    description: Hospital dimension with departments, services and capacity
+    columns:
+      - name: restaurant_id
+        description: Primary key (hospital/facility identifier)
+        tests:
+          - unique
+          - not_null
+      - name: restaurant_type
+        description: Facility type classification
+
+  - name: dim_date
+    description: Date dimension with fiscal periods and healthcare specific flags
+    columns:
+      - name: date_sk
+        description: Primary key - surrogate key for date        # fixed: was date_key
+        tests:
+          - unique
+          - not_null
+      - name: date_day
+        description: Calendar date
+
+  - name: dim_insurance_plan
+    description: Insurance plan dimension with coverage and benefit details
+    columns:
+      - name: promo_code_id
+        description: Primary key                                 # fixed: was plan_id
+        tests:
+          - unique
+          - not_null
+      - name: coverage_level
+        description: individual, family
+
+  - name: fct_appointments
+    description: Central fact table for all patient appointments
+    columns:
+      - name: appointment_id
+        description: Primary key
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: Foreign key to patients
+      - name: driver_id
+        description: Foreign key to providers
+      - name: restaurant_id
+        description: Foreign key to facilities
+      - name: encounter_status
+        description: scheduled, confirmed, completed, cancelled
+
+  - name: fct_claims
+    description: Insurance claims fact table with financial metrics
+    columns:
+      - name: order_item_id
+        description: Primary key                                 # fixed: was claim_id
+        tests:
+          - unique
+          - not_null
+      - name: billed_amount
+        description: Total amount billed by provider
+      - name: claim_status
+        description: submitted, pending, approved, denied
+
+  - name: fct_patient_health_outcomes
+    description: Patient health outcomes and engagement metrics
+    columns:
+      - name: customer_id
+        description: Primary key (patient identifier)            # fixed: was patient_id
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_provider_performance
+    description: Provider performance metrics and ratings
+    columns:
+      - name: driver_id
+        description: Primary key (provider identifier)           # fixed: was provider_id
+        tests:
+          - unique
+          - not_null
+      - name: average_rating
+        description: Average patient rating

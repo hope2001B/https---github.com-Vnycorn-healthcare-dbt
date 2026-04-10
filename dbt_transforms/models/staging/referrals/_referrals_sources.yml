@@ -1,0 +1,11 @@
+version: 2
+sources:
+  - name: raw_referrals
+    schema: RAW_LOGISTICS
+    tables:
+      - name: capacity_planning
+      - name: capacity_planning_hist
+      - name: demand_forecasts
+      - name: demand_forecasts_hist
+      - name: referrals
+        identifier: deliveries

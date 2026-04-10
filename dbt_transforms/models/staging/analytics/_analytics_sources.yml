@@ -1,0 +1,47 @@
+version: 2
+sources:
+  - name: RAW_ANALYTICS
+    schema: RAW_ANALYTICS
+    tables:
+      - name: api_call_events
+      - name: app_events
+      - name: app_events_hist
+      - name: attribution_events
+      - name: attribution_events_hist
+      - name: attribution_models
+      - name: click_events
+      - name: click_streams
+      - name: conversion_funnels
+      - name: conversion_funnels_hist
+      - name: cross_domain_events
+      - name: event_properties
+      - name: event_types
+      - name: experiment_results
+      - name: experiment_results_hist
+      - name: experiment_variants
+      - name: experiments
+      - name: experiments_hist
+      - name: feature_flags
+      - name: feature_flags_hist
+      - name: filter_usage
+      - name: flag_assignments
+      - name: funnel_completions
+      - name: funnel_steps
+      - name: journey_touchpoints
+      - name: page_views
+      - name: page_views_hist
+      - name: pipeline_runs
+      - name: screen_views
+      - name: search_filters
+      - name: search_queries
+      - name: search_queries_hist
+      - name: search_rankings
+      - name: search_rankings_hist
+      - name: search_results
+      - name: session_data
+      - name: session_data_hist
+      - name: session_events
+      - name: tap_events
+      - name: user_journeys
+      - name: user_journeys_hist
+      - name: view_durations

@@ -1,0 +1,287 @@
+# Healthcare Data Warehouse - DBT Project Configuration
+# This project transforms raw healthcare platform data into analytics-ready models
+name: 'healthcare_dw'
+version: '1.0.0'
+config-version: 2
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'healthcare_dw'
+
+# These configurations specify where dbt should look for different types of files.
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+asset-paths: ["assets"]
+
+# Configuring how dbt should clean files
+clean-targets:
+  - "target"
+  - "dbt_packages"
+  - "logs"
+
+# Model configurations
+models:
+  healthcare_dw:
+    # Staging models - raw data with light transformations
+    staging:
+      +materialized: view
+      +schema: staging
+      +tags:
+        - "staging"
+      patient:
+        +tags:
+          - "patient"
+          - "core"
+      provider:
+        +tags:
+          - "provider"
+          - "clinical"
+      appointments:
+        +tags:
+          - "appointments"
+          - "clinical"
+      hospital:
+        +tags:
+          - "hospital"
+          - "facility"
+      claims:
+        +tags:
+          - "claims"
+          - "finance"
+      insurance_plans:
+        +tags:
+          - "insurance"
+          - "finance"
+      referrals:
+        +tags:
+          - "referrals"
+          - "clinical"
+      grievances:
+        +tags:
+          - "grievances"
+          - "operations"
+      outreach:
+        +tags:
+          - "outreach"
+          - "marketing"
+      analytics:
+        +tags:
+          - "analytics"
+          - "reporting"
+      platform:
+        +tags:
+          - "platform"
+          - "core"
+
+    # Intermediate models - business logic transformations
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+      +tags:
+        - "intermediate"
+      patients:
+        +tags:
+          - "patients"
+          - "core"
+      providers:
+        +tags:
+          - "providers"
+          - "clinical"
+      appointments:
+        +tags:
+          - "appointments"
+          - "clinical"
+      hospitals:
+        +tags:
+          - "hospitals"
+          - "facility"
+      claims:
+        +tags:
+          - "claims"
+          - "finance"
+      billing:
+        +tags:
+          - "billing"
+          - "finance"
+      referrals:
+        +tags:
+          - "referrals"
+          - "clinical"
+      grievances:
+        +tags:
+          - "grievances"
+          - "operations"
+      outreach:
+        +tags:
+          - "outreach"
+          - "marketing"
+      insurance_pricing:
+        +tags:
+          - "insurance"
+          - "finance"
+      aggregations:
+        +tags:
+          - "aggregations"
+          - "reporting"
+
+    # Mart models - final analytical models
+    marts:
+      +materialized: table
+      +schema: marts
+      +tags:
+        - "marts"
+        - "analytics"
+      core:
+        +tags:
+          - "core"
+          - "dimensions"
+          - "facts"
+      billing:
+        +tags:
+          - "billing"
+          - "finance"
+          - "claims"
+      operations:
+        +tags:
+          - "operations"
+          - "performance"
+          - "sla"
+      patient:
+        +tags:
+          - "patient"
+          - "outcomes"
+      outreach:
+        +tags:
+          - "outreach"
+          - "campaigns"
+      kpis:
+        +materialized: table
+        +tags:
+          - "kpis"
+          - "executive"
+          - "dashboards"
+      leaderboards:
+        +tags:
+          - "leaderboards"
+          - "performance"
+      scorecards:
+        +tags:
+          - "scorecards"
+          - "performance"
+
+# Seed configurations
+seeds:
+  healthcare_dw:
+    +schema: seeds
+    +quote_columns: false
+
+# Snapshot configurations
+snapshots:
+  healthcare_dw:
+    +target_schema: snapshots
+    +strategy: timestamp
+    +updated_at: updated_at
+
+# Test configurations
+tests:
+  healthcare_dw:
+    +severity: warn
+    +store_failures: true
+    +schema: test_results
+
+# Variables for healthcare business logic thresholds
+vars:
+  # Patient segmentation thresholds
+  patient_engagement_segments:
+    high_risk_condition_count: 3
+    medium_risk_condition_count: 1
+    churned_days_inactive: 365
+    at_risk_days_inactive: 180
+
+  # Appointment time thresholds (in minutes)
+  appointment_wait_thresholds:
+    fast_wait_max: 15
+    normal_wait_max: 30
+    slow_wait_max: 60
+    # Above slow_wait_max is considered delayed
+
+  # Provider rating thresholds
+  provider_rating_thresholds:
+    top_rated_min: 4.5
+    highly_rated_min: 4.0
+    average_min: 3.0
+    needs_improvement_max: 3.0
+
+  # Hospital rating thresholds
+  hospital_rating_thresholds:
+    excellent_min: 4.7
+    good_min: 4.5
+    average_min: 4.0
+    needs_improvement_max: 4.0
+
+  # Claim value tiers (in dollars)
+  claim_value_tiers:
+    high_value_min: 10000.00
+    medium_value_min: 5000.00
+    low_value_min: 1000.00
+    # Below low_value_min is considered small claim
+
+  # SLA thresholds
+  sla_thresholds:
+    claim_adjudication_days: 30
+    referral_response_days: 7
+    grievance_resolution_days: 14
+    appointment_booking_days: 3
+    emergency_response_minutes: 15
+
+  # Financial thresholds
+  financial_thresholds:
+    refund_approval_limit: 500.00
+    fraud_alert_threshold: 5000.00
+    high_deductible_threshold: 3000.00
+
+  # Geographic settings
+  geo_settings:
+    earth_radius_km: 6371
+    max_referral_radius_km: 50
+    rural_distance_threshold_km: 30
+
+  # Time windows for analysis
+  analysis_windows:
+    cohort_analysis_months: 12
+    rolling_average_days: 28
+    peak_hours_start: 8
+    peak_hours_end: 17
+    after_hours_start: 17
+    after_hours_end: 8
+
+  # Patient lifetime value parameters
+  plv_parameters:
+    average_patient_lifespan_months: 36
+    discount_rate: 0.10
+    gross_margin_pct: 0.30
+
+  # Data quality thresholds
+  data_quality:
+    max_null_pct: 0.05
+    max_duplicate_pct: 0.01
+    min_freshness_hours: 24
+
+# Query configurations
+query-comment:
+  comment: "dbt run by {{ target.user }} on {{ target.name }}"
+  append: true
+
+# On-run hooks
+on-run-start:
+  - "{{ log('Starting dbt run for healthcare_dw', info=True) }}"
+on-run-end:
+  - "{{ log('Completed dbt run for healthcare_dw', info=True) }}"
+
+# Dispatch configuration for package overrides
+dispatch:
+  - macro_namespace: dbt_utils
+    search_order: ['healthcare_dw', 'dbt_utils']

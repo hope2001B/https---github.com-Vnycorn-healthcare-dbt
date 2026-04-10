@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_claims__claims
+    description: Staged insurance claims records
+    columns:
+      - name: order_item_id
+        description: Primary key for claims       # fixed: was payment_id (doesn't exist)
+        tests:
+          - not_null
+
+      - name: order_id
+        description: Foreign key to orders
+        tests:
+          - not_null
+
+      - name: billed_amount
+        description: Total billed amount          # fixed: was amount (doesn't exist)
+        tests:
+          - not_null
+
+      - name: claim_status
+        description: Claim status                 # fixed: was status (doesn't exist)
+        tests:
+          - not_null

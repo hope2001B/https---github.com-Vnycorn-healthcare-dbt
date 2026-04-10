@@ -1,0 +1,7 @@
+
+
+with source as (
+    select * from "food_delivery"."RAW_RESTAURANT"."restaurant_hours_hist"
+)
+
+select * from source

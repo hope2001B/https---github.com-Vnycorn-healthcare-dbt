@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: int_referrals__enriched
+    description: Enriched referral records with patient and provider details
+  - name: int_referrals__performance_metrics
+    description: Referral performance metrics
+  - name: int_referrals__time_analysis
+    description: Referral time analysis
+  - name: int_referrals__daily_summary
+    description: Daily referral summary
+  - name: int_referrals__hourly_summary
+    description: Hourly referral summary
+  - name: int_referrals__issues
+    description: Referral issues tracking
+  - name: int_referrals__ratings
+    description: Referral ratings and satisfaction
+  - name: int_referrals__communication
+    description: Referral communication records
+  - name: int_referrals__sla_analysis
+    description: Referral SLA analysis
+  - name: int_referrals__care_handoff_analysis
+    description: Care handoff analysis for referrals
+  - name: int_referrals__patient_experience
+    description: Patient experience metrics for referrals
+  - name: int_referrals__provider_reassignments
+    description: Provider reassignment tracking
+  - name: int_referrals__referral_attempts
+    description: Referral attempt records
+  - name: int_referrals__referral_peak_analysis
+    description: Peak period referral analysis
+  - name: int_referrals__referral_wait_times
+    description: Referral wait time analysis
+  - name: int_referrals__scheduled_referrals
+    description: Scheduled referral records

@@ -1,0 +1,55 @@
+version: 2
+sources:
+  - name: raw_patients
+    schema: RAW_CUSTOMER
+    tables:
+      - name: patients
+        identifier: customers
+  - name: raw_patient
+    schema: RAW_CUSTOMER
+    tables:
+      - name: customer_addresses
+      - name: customer_addresses_hist
+      - name: customer_browse_history
+      - name: customer_communications
+      - name: customer_complaints
+      - name: customer_devices
+      - name: customer_dietary_restrictions
+      - name: customer_email_preferences
+      - name: customer_feedback
+      - name: customer_gift_cards
+      - name: customer_loyalty
+      - name: customer_loyalty_hist
+      - name: customer_loyalty_transactions
+      - name: customer_notification_preferences
+      - name: customer_notifications
+      - name: customer_payment_methods
+      - name: customer_payment_methods_hist
+      - name: customer_preferences
+      - name: customer_ratings_given
+      - name: customer_referral_rewards
+      - name: customer_reviews_written
+      - name: customer_saved_orders
+      - name: customer_search_history
+      - name: customer_segment_history
+      - name: customer_segment_membership
+      - name: customer_segments
+      - name: customer_sessions
+      - name: customer_subscriptions
+      - name: customer_subscriptions_hist
+      - name: customers_hist
+      - name: patient_cart_history
+        identifier: customer_cart_history
+      - name: patient_credits
+        identifier: customer_credits
+      - name: patient_lifetime_value
+        identifier: customer_lifetime_value
+      - name: patient_referrals
+        identifier: customer_referrals
+      - name: patient_support_history
+        identifier: customer_support_tickets
+      - name: patient_support_tickets
+        identifier: customer_support_tickets
+      - name: patient_wishlist
+        identifier: customer_wishlist
+      - name: subscription_history

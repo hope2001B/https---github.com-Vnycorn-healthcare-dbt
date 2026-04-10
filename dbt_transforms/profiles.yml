@@ -1,0 +1,75 @@
+# Healthcare Data Warehouse - DBT Profiles Configuration
+# This file configures database connections for different environments
+healthcare_dw:
+  target: dev
+  outputs:
+    # Development environment - local DuckDB database
+    dev:
+      type: duckdb
+      path: ../database/food_delivery.duckdb
+      schema: dev
+      threads: 4
+      extensions:
+        - httpfs
+        - parquet
+        - json
+      settings:
+        memory_limit: '4GB'
+        threads: 4
+
+    # Test environment - separate test database
+    test:
+      type: duckdb
+      path: ../database/healthcare_test.duckdb
+      schema: test
+      threads: 2
+      extensions:
+        - httpfs
+        - parquet
+        - json
+      settings:
+        memory_limit: '2GB'
+        threads: 2
+
+    # CI environment - ephemeral in-memory database
+    ci:
+      type: duckdb
+      path: ':memory:'
+      schema: ci
+      threads: 2
+      extensions:
+        - httpfs
+        - parquet
+        - json
+
+    # Production environment - production DuckDB database
+    prod:
+      type: duckdb
+      path: ../database/healthcare_prod.duckdb
+      schema: main
+      threads: 8
+      extensions:
+        - httpfs
+        - parquet
+        - json
+        - spatial
+      settings:
+        memory_limit: '16GB'
+        threads: 8
+        preserve_insertion_order: false
+
+    # Analytics environment - read-replica for BI tools
+    analytics:
+      type: duckdb
+      path: ../database/healthcare_analytics.duckdb
+      schema: analytics
+      threads: 4
+      extensions:
+        - httpfs
+        - parquet
+        - json
+        - spatial
+      settings:
+        memory_limit: '8GB'
+        threads: 4
+        access_mode: 'read_only'

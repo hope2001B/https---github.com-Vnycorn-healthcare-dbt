@@ -1,0 +1,56 @@
+version: 2
+sources:
+  - name: raw_claims
+    schema: RAW_PAYMENTS
+    tables:
+      - name: billing_accounts
+      - name: billing_history
+      - name: chargeback_reasons
+      - name: chargebacks
+      - name: chargebacks_hist
+      - name: claim_adjustments
+        identifier: payment_adjustments
+      - name: claim_attempts
+        identifier: payment_attempts
+      - name: claim_disputes
+        identifier: payment_disputes
+      - name: claim_failures
+        identifier: payment_failures
+      - name: claim_fees
+        identifier: payment_fees
+      - name: claim_limits
+        identifier: payment_limits
+      - name: claim_method_types
+        identifier: payment_method_types
+      - name: claim_methods
+        identifier: payment_methods
+      - name: claim_providers
+        identifier: payment_providers
+      - name: claim_refunds
+        identifier: payment_refunds
+      - name: claim_settlements
+        identifier: payment_settlements
+      - name: claims
+        identifier: payments
+      - name: dispute_resolutions
+      - name: encounter_payment_splits
+        identifier: order_payment_splits
+      - name: fee_structures
+      - name: fraud_alerts
+      - name: fraud_reviews
+      - name: fraud_rules
+      - name: gift_card_balances
+      - name: gift_card_transactions
+      - name: invoice_line_items
+      - name: invoices
+      - name: limit_overrides
+      - name: payments_hist
+      - name: payout_events
+      - name: provider_transactions
+      - name: refund_initiated_events
+      - name: refund_reasons
+      - name: refunds_hist
+      - name: settlement_batches
+      - name: transaction_attempts
+      - name: wallet_balances
+      - name: wallet_transactions

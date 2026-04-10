@@ -1,0 +1,46 @@
+version: 2
+sources:
+  - name: raw_insurance_plans
+    schema: RAW_PROMOTIONS
+    tables:
+      - name: bundle_deals
+      - name: bundle_deals_hist
+      - name: campaign_performance
+      - name: campaign_targets
+      - name: campaigns
+      - name: campaigns_hist
+      - name: combo_offers
+      - name: discount_tiers
+      - name: discount_types
+      - name: discounts
+      - name: discounts_hist
+      - name: first_encounter_deals
+        identifier: first_order_deals
+      - name: flash_sales
+      - name: flash_sales_hist
+      - name: free_encounter_service_areas
+        identifier: free_delivery_zones
+      - name: free_encounter_thresholds
+        identifier: free_delivery_thresholds
+      - name: limited_time_offers
+      - name: loyalty_rewards
+      - name: loyalty_rewards_hist
+      - name: new_user_insurance_plans
+        identifier: new_user_promotions
+      - name: promo_code_restrictions
+      - name: promo_code_usage
+      - name: promo_codes
+      - name: promo_codes_hist
+      - name: promo_stacking_rules
+      - name: referral_codes
+      - name: referral_completions
+      - name: referral_programs
+      - name: referral_programs_hist
+      - name: reward_catalog
+      - name: reward_catalog_hist
+      - name: reward_tiers
+      - name: surge_history
+      - name: surge_pricing
+      - name: surge_pricing_hist
+      - name: surge_service_areas
+        identifier: surge_zones

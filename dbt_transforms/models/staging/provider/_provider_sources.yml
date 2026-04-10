@@ -1,0 +1,121 @@
+version: 2
+sources:
+  - name: raw_provider
+    schema: RAW_DRIVER
+    tables:
+      - name: incentive_programs
+        identifier: incentive_programs
+      - name: incentive_tiers
+        identifier: incentive_tiers
+      - name: provider_achievements
+        identifier: driver_achievements
+      - name: provider_adjustments
+        identifier: driver_adjustments
+      - name: provider_applications
+        identifier: driver_applications
+      - name: provider_assignments
+        identifier: driver_assignments
+      - name: provider_availability
+        identifier: driver_availability
+      - name: provider_background_checks
+        identifier: driver_background_checks
+      - name: provider_bonuses
+        identifier: driver_bonuses
+      - name: provider_certifications
+        identifier: driver_certifications
+      - name: provider_certifications_earned
+        identifier: driver_achievements
+      - name: provider_communications
+        identifier: driver_communications
+      - name: provider_compensation
+        identifier: driver_earnings
+      - name: provider_compensation_hist
+        identifier: driver_earnings_hist
+      - name: provider_compliance_violations
+        identifier: driver_violations
+      - name: provider_deductions
+        identifier: driver_deductions
+      - name: provider_documents
+        identifier: driver_documents
+      - name: provider_documents_hist
+        identifier: driver_documents_hist
+      - name: provider_earnings
+        identifier: driver_earnings
+      - name: provider_earnings_hist
+        identifier: driver_earnings_hist
+      - name: provider_equipment
+        identifier: driver_equipment
+      - name: provider_goals
+        identifier: driver_goals
+      - name: provider_incentives
+        identifier: driver_incentives
+      - name: provider_incidents
+        identifier: driver_incidents
+      - name: provider_licenses
+        identifier: driver_licenses
+      - name: provider_license_suspensions
+        identifier: driver_suspensions
+      - name: provider_locations
+        identifier: driver_locations
+      - name: provider_medical_equipment
+        identifier: driver_equipment
+      - name: provider_notifications
+        identifier: driver_notifications
+      - name: provider_patient_assignments
+        identifier: driver_assignments
+      - name: provider_patient_referrals
+        identifier: driver_referrals
+      - name: provider_payouts
+        identifier: driver_payouts
+      - name: provider_performance
+        identifier: driver_performance
+      - name: provider_performance_bonuses
+        identifier: driver_bonuses
+      - name: provider_performance_hist
+        identifier: driver_performance_hist
+      - name: provider_practice_locations
+        identifier: driver_locations
+      - name: provider_preferences
+        identifier: driver_preferences
+      - name: provider_profiles
+        identifier: driver_applications
+      - name: provider_ratings
+        identifier: driver_ratings
+      - name: provider_referral_incentives
+        identifier: driver_referral_rewards
+      - name: provider_referral_rewards
+        identifier: driver_referral_rewards
+      - name: provider_referrals
+        identifier: driver_referrals
+      - name: provider_reviews
+        identifier: driver_reviews
+      - name: provider_salary_adjustments
+        identifier: driver_adjustments
+      - name: provider_salary_deductions
+        identifier: driver_deductions
+      - name: provider_salary_payouts
+        identifier: driver_payouts
+      - name: provider_schedules
+        identifier: driver_shifts
+      - name: provider_shifts
+        identifier: driver_shifts
+      - name: provider_status_hist
+        identifier: driver_status_hist
+      - name: provider_support_tickets
+        identifier: driver_support_tickets
+      - name: provider_suspensions
+        identifier: driver_suspensions
+      - name: provider_training
+        identifier: driver_training
+      - name: provider_violations
+        identifier: driver_violations
+      - name: provider_work_schedules
+        identifier: driver_shifts
+      - name: providers
+        identifier: drivers
+      - name: providers_hist
+        identifier: drivers_hist
+      - name: vehicle_inspections
+        identifier: vehicle_inspections
+      - name: vehicle_types
+        identifier: vehicle_types

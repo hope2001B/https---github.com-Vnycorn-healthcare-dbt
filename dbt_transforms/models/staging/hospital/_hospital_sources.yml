@@ -1,0 +1,57 @@
+version: 2
+sources:
+  - name: raw_hospital
+    schema: RAW_RESTAURANT
+    tables:
+      - name: hospital_certifications
+        identifier: restaurant_certifications
+      - name: hospital_commission_history
+        identifier: restaurant_commission_history
+      - name: hospital_commissions
+        identifier: restaurant_commissions
+      - name: hospital_contacts
+        identifier: restaurant_contacts
+      - name: hospital_cuisines
+        identifier: restaurant_cuisines
+      - name: hospital_devices
+        identifier: restaurant_devices
+      - name: hospital_discounts
+        identifier: restaurant_discounts
+      - name: hospital_documents
+        identifier: restaurant_documents
+      - name: hospital_features
+        identifier: restaurant_features
+      - name: hospital_health_scores
+        identifier: restaurant_health_scores
+      - name: hospital_holidays
+        identifier: restaurant_holidays
+      - name: hospital_hours
+        identifier: restaurant_hours
+      - name: hospital_hours_hist
+        identifier: restaurant_hours_hist
+      - name: hospital_locations
+        identifier: restaurant_locations
+      - name: hospital_owners
+        identifier: restaurant_owners
+      - name: hospital_payouts
+        identifier: restaurant_payouts
+      - name: hospital_performance
+        identifier: restaurant_performance
+      - name: hospital_performance_hist
+        identifier: restaurant_performance_hist
+      - name: hospital_promotions
+        identifier: restaurant_promotions
+      - name: hospital_ratings
+        identifier: restaurant_ratings
+      - name: hospital_responses
+        identifier: restaurant_responses
+      - name: hospital_reviews
+        identifier: restaurant_reviews
+      - name: hospital_tiers
+        identifier: restaurant_tiers
+      - name: hospitals
+        identifier: restaurants
+      - name: menu_categories
+        identifier: menu_categories
+      - name: restaurants_hist
+        identifier: restaurants_hist

@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_patient__patients
+    description: Staged patient profiles with demographic and account information
+    columns:
+      - name: patient_id
+        description: Primary key for patients
+        tests:
+          - not_null
+          - unique
+
+      - name: email
+        description: Patient email address
+        tests:
+          - not_null
+
+      - name: account_status
+        description: Current patient account status (active, inactive, suspended)
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                column_name: account_status
+                values: ['active', 'inactive', 'suspended', 'deceased']
+
+      - name: created_at
+        description: Timestamp when patient record was created
+        tests:
+          - not_null
+
+      - name: updated_at
+        description: Timestamp when patient record was last updated
+        tests:
+          - not_null
+
+      # removed: insurance_status (doesn't exist — actual col is account_status)
+      # removed: primary_provider_id (doesn't exist in stg_patient__patients)
+      # removed: date_of_birth, gender (verify these exist before adding back)

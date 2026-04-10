@@ -1,0 +1,27 @@
+# Food Delivery Data Warehouse - DBT Package Dependencies
+# These packages extend dbt's functionality with reusable macros and models
+
+packages:
+  # dbt-utils: Essential utility macros for common SQL patterns
+  - package: dbt-labs/dbt_utils
+    version: [">=1.1.0", "<2.0.0"]
+
+  # dbt-expectations: Data quality testing framework
+  - package: metaplane/dbt_expectations
+    version: [">=0.10.0", "<0.12.0"]
+
+  # dbt-date: Date and time utility functions
+  - package: godatadriven/dbt_date
+    version: [">=0.10.0", "<0.11.0"]
+
+  # dbt-project-evaluator: Project best practices validation
+  - package: dbt-labs/dbt_project_evaluator
+    version: [">=0.8.0", "<1.0.0"]
+
+  # Codegen: Automatic model and source generation
+  - package: dbt-labs/codegen
+    version: [">=0.12.0", "<1.0.0"]
+
+  # Metrics: dbt metrics layer (if using semantic layer)
+  # - package: dbt-labs/metrics
+  #   version: [">=0.5.0", "<1.0.0"]
