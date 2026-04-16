@@ -4,13 +4,13 @@
     
 
     create  table
-      "food_delivery"."dev"."fct_missing_primary_key_tests__dbt_tmp"
+      "healthcare"."dev"."fct_missing_primary_key_tests__dbt_tmp"
   
     as (
       with
 
 tests as (
-    select * from "food_delivery"."dev"."int_model_test_summary"
+    select * from "healthcare"."dev"."int_model_test_summary"
     where resource_type in
     (
         'model'

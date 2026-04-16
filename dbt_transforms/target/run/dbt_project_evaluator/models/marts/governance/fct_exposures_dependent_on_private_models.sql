@@ -4,13 +4,13 @@
     
 
     create  table
-      "food_delivery"."dev"."fct_exposures_dependent_on_private_models__dbt_tmp"
+      "healthcare"."dev"."fct_exposures_dependent_on_private_models__dbt_tmp"
   
     as (
       with 
 
 direct_exposure_relationships as (
-    select * from "food_delivery"."dev"."int_all_dag_relationships"
+    select * from "healthcare"."dev"."int_all_dag_relationships"
     where 
         distance = 1
         and child_resource_type = 'exposure'

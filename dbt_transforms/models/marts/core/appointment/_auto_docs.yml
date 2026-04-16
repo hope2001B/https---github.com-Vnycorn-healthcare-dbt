@@ -1,0 +1,72 @@
+version: 2
+models:
+- name: fct_appointments
+  description: 'TODO: Description for fct_appointments'
+  columns:
+  - name: encounter_sk
+    tests:
+    - not_null
+    - unique
+- name: fct_appointment_cancellations
+  description: 'TODO: Description for fct_appointment_cancellations'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_appointment_fees
+  description: 'TODO: Description for fct_appointment_fees'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_appointment_procedures
+  description: 'TODO: Description for fct_appointment_procedures'
+  columns:
+  - name: encounter_item_sk
+    tests:
+    - not_null
+    - unique
+- name: fct_appointment_status_history
+  description: 'TODO: Description for fct_appointment_status_history'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_billing_transactions
+  description: 'TODO: Description for fct_billing_transactions'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_claim_refunds
+  description: 'TODO: Description for fct_claim_refunds'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_insurance_benefits_applied
+  description: 'TODO: Description for fct_insurance_benefits_applied'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_insurance_subscriptions
+  description: 'TODO: Description for fct_insurance_subscriptions'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_patient_copayments
+  description: 'TODO: Description for fct_patient_copayments'
+  columns:
+  - name: tip_sk
+    tests:
+    - not_null
+    - unique

@@ -1,0 +1,134 @@
+version: 2
+models:
+- name: agg_claim_payments_daily
+  description: 'TODO: Description for agg_claim_payments_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_claim_refunds_daily
+  description: 'TODO: Description for agg_claim_refunds_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_claim_refunds_monthly
+  description: 'TODO: Description for agg_claim_refunds_monthly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_healthcare_fees_daily
+  description: 'TODO: Description for agg_healthcare_fees_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_healthcare_financial_summary_daily
+  description: 'TODO: Description for agg_healthcare_financial_summary_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_healthcare_revenue_daily
+  description: 'TODO: Description for agg_healthcare_revenue_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_healthcare_revenue_monthly
+  description: 'TODO: Description for agg_healthcare_revenue_monthly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_healthcare_revenue_quarterly
+  description: 'TODO: Description for agg_healthcare_revenue_quarterly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_healthcare_revenue_weekly
+  description: 'TODO: Description for agg_healthcare_revenue_weekly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_healthcare_tax_summary_monthly
+  description: 'TODO: Description for agg_healthcare_tax_summary_monthly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_patient_lifetime_value_cohort
+  description: 'TODO: Description for agg_patient_lifetime_value_cohort'
+  columns:
+  - name: cohort_ltv_sk
+    tests:
+    - not_null
+    - unique
+- name: agg_revenue_by_claim_payment_method
+  description: 'TODO: Description for agg_revenue_by_claim_payment_method'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_revenue_by_insurance_channel
+  description: 'TODO: Description for agg_revenue_by_insurance_channel'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: dim_billing_currency
+  description: 'TODO: Description for dim_billing_currency'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: dim_claim_refund_reason
+  description: 'TODO: Description for dim_claim_refund_reason'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: dim_healthcare_fee_type
+  description: 'TODO: Description for dim_healthcare_fee_type'
+  columns:
+  - name: fee_type_sk
+    tests:
+    - not_null
+- name: fct_claim_payment_fees
+  description: 'TODO: Description for fct_claim_payment_fees'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_healthcare_platform_fees
+  description: 'TODO: Description for fct_healthcare_platform_fees'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_healthcare_revenue
+  description: 'TODO: Description for fct_healthcare_revenue'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique

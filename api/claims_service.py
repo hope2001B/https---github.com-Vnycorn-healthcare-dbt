@@ -5,8 +5,8 @@ app = FastAPI(title="Claims Service")
 
 def run_dbt(select: str):
     result = subprocess.run(
-        ["dbt", "run", "--select", select],
-        capture_output=True, text=True, cwd="/app/dbt_transforms"
+        ["dbt", "run", "--select", select, "--project-dir", "dbt_transforms", "--profiles-dir", "dbt_transforms"],
+        capture_output=True, text=True
     )
     return result.returncode == 0, result.stdout, result.stderr
 
@@ -45,7 +45,7 @@ async def run_marts():
 @app.post("/test")
 async def run_tests():
     result = subprocess.run(
-        ["dbt", "test", "--select", "staging.claims intermediate.claims marts.claims"],
-        capture_output=True, text=True, cwd="/app/dbt_transforms"
+        ["dbt", "test", "--select", "staging.claims intermediate.claims marts.claims", "--project-dir", "dbt_transforms", "--profiles-dir", "dbt_transforms"],
+        capture_output=True, text=True
     )
     return {"status": "success" if result.returncode == 0 else "failed", "output": result.stdout}

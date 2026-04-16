@@ -4,13 +4,13 @@
     
 
     create  table
-      "food_delivery"."dev"."fct_too_many_joins__dbt_tmp"
+      "healthcare"."dev"."fct_too_many_joins__dbt_tmp"
   
     as (
       with all_dag_relationships as (
     select
         *
-    from "food_delivery"."dev"."int_all_dag_relationships"
+    from "healthcare"."dev"."int_all_dag_relationships"
     where not child_is_excluded
     and child_resource_type = 'model'
 ),

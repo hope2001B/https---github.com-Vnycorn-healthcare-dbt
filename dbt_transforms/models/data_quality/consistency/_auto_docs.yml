@@ -1,0 +1,58 @@
+version: 2
+models:
+- name: dq_cancellation_after_delivery
+  description: 'TODO: Description for dq_cancellation_after_delivery'
+- name: dq_cancelled_orders_with_delivery
+  description: 'TODO: Description for dq_cancelled_orders_with_delivery'
+- name: dq_claim_subtotal_mismatch
+  description: 'TODO: Description for dq_claim_subtotal_mismatch'
+- name: dq_commission_rate_mismatch
+  description: 'TODO: Description for dq_commission_rate_mismatch'
+- name: dq_customer_order_orphans
+  description: 'TODO: Description for dq_customer_order_orphans'
+- name: dq_delivery_distance_vs_coordinates
+  description: 'TODO: Description for dq_delivery_distance_vs_coordinates'
+- name: dq_delivery_time_order
+  description: 'TODO: Description for dq_delivery_time_order'
+- name: dq_driver_delivery_orphans
+  description: 'TODO: Description for dq_driver_delivery_orphans'
+- name: dq_driver_earnings_mismatch
+  description: 'TODO: Description for dq_driver_earnings_mismatch'
+- name: dq_driver_zone_conflicts
+  description: 'TODO: Description for dq_driver_zone_conflicts'
+- name: dq_duplicate_deliveries_per_order
+  description: 'TODO: Description for dq_duplicate_deliveries_per_order'
+- name: dq_hospital_services_integrity
+  description: 'TODO: Description for dq_hospital_services_integrity'
+- name: dq_multiple_active_payments
+  description: 'TODO: Description for dq_multiple_active_payments'
+- name: dq_negative_amounts
+  description: 'TODO: Description for dq_negative_amounts'
+- name: dq_order_amount_mismatch
+  description: 'TODO: Description for dq_order_amount_mismatch'
+- name: dq_order_created_updated_sequence
+  description: 'TODO: Description for dq_order_created_updated_sequence'
+- name: dq_order_delivery_status_mismatch
+  description: 'TODO: Description for dq_order_delivery_status_mismatch'
+- name: dq_order_item_total_mismatch
+  description: 'TODO: Description for dq_order_item_total_mismatch'
+- name: dq_order_rating_without_delivery
+  description: 'TODO: Description for dq_order_rating_without_delivery'
+- name: dq_order_status_sequence
+  description: 'TODO: Description for dq_order_status_sequence'
+- name: dq_orphaned_appointment_items
+  description: 'TODO: Description for dq_orphaned_appointment_items'
+- name: dq_payment_amount_mismatch
+  description: 'TODO: Description for dq_payment_amount_mismatch'
+- name: dq_payment_refund_consistency
+  description: 'TODO: Description for dq_payment_refund_consistency'
+- name: dq_refund_exceeds_order
+  description: 'TODO: Description for dq_refund_exceeds_order'
+- name: dq_restaurant_order_orphans
+  description: 'TODO: Description for dq_restaurant_order_orphans'
+- name: dq_scheduled_order_times
+  description: 'TODO: Description for dq_scheduled_order_times'
+- name: dq_shift_time_overlap
+  description: 'TODO: Description for dq_shift_time_overlap'
+- name: dq_tip_exceeds_order
+  description: 'TODO: Description for dq_tip_exceeds_order'

@@ -1,7 +1,7 @@
 with 
 
 direct_exposure_relationships as (
-    select * from "food_delivery"."dev"."int_all_dag_relationships"
+    select * from "healthcare"."dev"."int_all_dag_relationships"
     where 
         distance = 1
         and child_resource_type = 'exposure'

@@ -1,0 +1,66 @@
+version: 2
+models:
+- name: stg_grievances__approval_workflows
+  description: 'TODO: Description for stg_grievances__approval_workflows'
+- name: stg_grievances__complaint_categories
+  description: 'TODO: Description for stg_grievances__complaint_categories'
+- name: stg_grievances__complaint_subcategories
+  description: 'TODO: Description for stg_grievances__complaint_subcategories'
+- name: stg_grievances__escalations
+  description: 'TODO: Description for stg_grievances__escalations'
+- name: stg_grievances__escalations_hist
+  description: 'TODO: Description for stg_grievances__escalations_hist'
+- name: stg_grievances__escalation_reasons
+  description: 'TODO: Description for stg_grievances__escalation_reasons'
+- name: stg_grievances__grievances
+  description: 'TODO: Description for stg_grievances__grievances'
+- name: stg_grievances__grievance_compensation_approvals
+  description: 'TODO: Description for stg_grievances__grievance_compensation_approvals'
+- name: stg_grievances__grievance_compensation_approvals_hist
+  description: 'TODO: Description for stg_grievances__grievance_compensation_approvals_hist'
+- name: stg_grievances__grievance_compensation_requests
+  description: 'TODO: Description for stg_grievances__grievance_compensation_requests'
+- name: stg_grievances__grievance_compensation_requests_hist
+  description: 'TODO: Description for stg_grievances__grievance_compensation_requests_hist'
+- name: stg_grievances__grievance_compensation_types
+  description: 'TODO: Description for stg_grievances__grievance_compensation_types'
+- name: stg_grievances__grievance_tickets
+  description: 'TODO: Description for stg_grievances__grievance_tickets'
+- name: stg_grievances__grievance_tickets_hist
+  description: 'TODO: Description for stg_grievances__grievance_tickets_hist'
+- name: stg_grievances__patient_satisfaction
+  description: 'TODO: Description for stg_grievances__patient_satisfaction'
+- name: stg_grievances__patient_satisfaction_surveys
+  description: 'TODO: Description for stg_grievances__patient_satisfaction_surveys'
+- name: stg_grievances__patient_satisfaction_surveys_hist
+  description: 'TODO: Description for stg_grievances__patient_satisfaction_surveys_hist'
+- name: stg_grievances__resolutions
+  description: 'TODO: Description for stg_grievances__resolutions'
+- name: stg_grievances__resolutions_hist
+  description: 'TODO: Description for stg_grievances__resolutions_hist'
+- name: stg_grievances__resolution_outcomes
+  description: 'TODO: Description for stg_grievances__resolution_outcomes'
+- name: stg_grievances__resolution_types
+  description: 'TODO: Description for stg_grievances__resolution_types'
+- name: stg_grievances__response_sent_events
+  description: 'TODO: Description for stg_grievances__response_sent_events'
+- name: stg_grievances__staff_assignments
+  description: 'TODO: Description for stg_grievances__staff_assignments'
+- name: stg_grievances__staff_assignments_hist
+  description: 'TODO: Description for stg_grievances__staff_assignments_hist'
+- name: stg_grievances__staff_performance
+  description: 'TODO: Description for stg_grievances__staff_performance'
+- name: stg_grievances__staff_performance_hist
+  description: 'TODO: Description for stg_grievances__staff_performance_hist'
+- name: stg_grievances__ticket_attachments
+  description: 'TODO: Description for stg_grievances__ticket_attachments'
+- name: stg_grievances__ticket_categories
+  description: 'TODO: Description for stg_grievances__ticket_categories'
+- name: stg_grievances__ticket_messages
+  description: 'TODO: Description for stg_grievances__ticket_messages'
+- name: stg_grievances__ticket_messages_hist
+  description: 'TODO: Description for stg_grievances__ticket_messages_hist'
+- name: stg_grievances__ticket_priorities
+  description: 'TODO: Description for stg_grievances__ticket_priorities'
+- name: stg_grievances__ticket_status
+  description: 'TODO: Description for stg_grievances__ticket_status'

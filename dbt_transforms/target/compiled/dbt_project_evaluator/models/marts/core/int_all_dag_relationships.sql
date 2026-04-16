@@ -4,7 +4,7 @@
 with recursive direct_relationships as (
     select
         *
-    from "food_delivery"."dev"."int_direct_relationships"
+    from "healthcare"."dev"."int_direct_relationships"
     where resource_type <> 'test'
 ),
 

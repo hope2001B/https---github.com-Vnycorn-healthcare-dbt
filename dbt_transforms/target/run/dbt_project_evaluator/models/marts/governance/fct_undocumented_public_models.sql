@@ -4,13 +4,13 @@
     
 
     create  table
-      "food_delivery"."dev"."fct_undocumented_public_models__dbt_tmp"
+      "healthcare"."dev"."fct_undocumented_public_models__dbt_tmp"
   
     as (
       with 
 
 all_resources as (
-    select * from "food_delivery"."dev"."int_all_graph_resources"
+    select * from "healthcare"."dev"."int_all_graph_resources"
     where not is_excluded
 ),
 

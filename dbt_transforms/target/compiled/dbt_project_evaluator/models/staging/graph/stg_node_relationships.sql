@@ -1,7 +1,7 @@
 with 
 
 _base_node_relationships as (
-    select * from "food_delivery"."dev"."base_node_relationships"
+    select * from "healthcare"."dev"."base_node_relationships"
 ),
 
 final as (

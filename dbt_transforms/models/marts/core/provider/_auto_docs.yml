@@ -1,0 +1,51 @@
+version: 2
+models:
+- name: dim_provider_core
+  description: 'TODO: Description for dim_provider_core'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_provider_compensation
+  description: 'TODO: Description for fct_provider_compensation'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_provider_incentives
+  description: 'TODO: Description for fct_provider_incentives'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_provider_locations
+  description: 'TODO: Description for fct_provider_locations'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_provider_ratings
+  description: 'TODO: Description for fct_provider_ratings'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_provider_schedules
+  description: 'TODO: Description for fct_provider_schedules'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_referrals
+  description: 'TODO: Description for fct_referrals'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique

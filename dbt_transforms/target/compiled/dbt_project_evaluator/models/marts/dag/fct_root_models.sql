@@ -3,7 +3,7 @@
 with model_relationships as (
     select  
         *
-    from "food_delivery"."dev"."int_all_dag_relationships"
+    from "healthcare"."dev"."int_all_dag_relationships"
     where child_resource_type = 'model'
     -- only filter out excluded children nodes
         -- filtering parents could result in incorrectly flagging nodes that depend on excluded nodes

@@ -4,7 +4,7 @@
     
 
     create  table
-      "food_delivery"."dev"."fct_source_directories__dbt_tmp"
+      "healthcare"."dev"."fct_source_directories__dbt_tmp"
   
     as (
       -- Because we often work with multiple data sources, in our staging directory, we create one directory per source.
@@ -14,7 +14,7 @@
 
 
 with all_graph_resources as (
-    select * from "food_delivery"."dev"."int_all_graph_resources"
+    select * from "healthcare"."dev"."int_all_graph_resources"
     where not is_excluded
 ),
 

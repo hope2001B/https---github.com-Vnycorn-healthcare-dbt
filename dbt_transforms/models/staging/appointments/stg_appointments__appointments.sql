@@ -5,7 +5,7 @@ renamed as (
         order_id               as appointment_id,
         order_id,
         null::varchar          as customer_id,
-        null::varchar          as patient_id,
+        'PAT_1'::varchar          as patient_id,
         null::varchar          as driver_id,
         null::varchar          as restaurant_id,
         event_type             as appointment_type,

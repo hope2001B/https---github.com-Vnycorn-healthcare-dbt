@@ -4,7 +4,7 @@
     
 
     create  table
-      "food_delivery"."dev"."stg_columns__dbt_tmp"
+      "healthcare"."dev"."stg_columns__dbt_tmp"
   
     as (
       with
@@ -16,7 +16,7 @@ final as (
 
         (
             select
-                cast('"food_delivery"."dev"."base_node_columns"' as TEXT) as _dbt_source_relation,
+                cast('"healthcare"."dev"."base_node_columns"' as TEXT) as _dbt_source_relation,
 
                 /* No columns from any of the relations.
                    This star is only output during dbt compile, and exists to keep SQLFluff happy. */
@@ -32,7 +32,7 @@ final as (
                     cast("constraints_count" as INTEGER) as "constraints_count" ,
                     cast("quote" as character varying(256)) as "quote" 
 
-            from "food_delivery"."dev"."base_node_columns"
+            from "healthcare"."dev"."base_node_columns"
 
             
         )
@@ -42,7 +42,7 @@ final as (
 
         (
             select
-                cast('"food_delivery"."dev"."base_source_columns"' as TEXT) as _dbt_source_relation,
+                cast('"healthcare"."dev"."base_source_columns"' as TEXT) as _dbt_source_relation,
 
                 /* No columns from any of the relations.
                    This star is only output during dbt compile, and exists to keep SQLFluff happy. */
@@ -58,7 +58,7 @@ final as (
                     cast("constraints_count" as INTEGER) as "constraints_count" ,
                     cast("quote" as character varying(256)) as "quote" 
 
-            from "food_delivery"."dev"."base_source_columns"
+            from "healthcare"."dev"."base_source_columns"
 
             
         )

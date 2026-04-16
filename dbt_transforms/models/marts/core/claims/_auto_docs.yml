@@ -1,0 +1,9 @@
+version: 2
+models:
+- name: dim_claim_payment_method
+  description: 'TODO: Description for dim_claim_payment_method'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique

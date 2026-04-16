@@ -1,0 +1,82 @@
+version: 2
+models:
+- name: stg_patient__patients_hist
+  description: 'TODO: Description for stg_patient__patients_hist'
+- name: stg_patient__patient_account_credits
+  description: 'TODO: Description for stg_patient__patient_account_credits'
+- name: stg_patient__patient_addresses
+  description: 'TODO: Description for stg_patient__patient_addresses'
+- name: stg_patient__patient_addresses_hist
+  description: 'TODO: Description for stg_patient__patient_addresses_hist'
+- name: stg_patient__patient_appointment_history
+  description: 'TODO: Description for stg_patient__patient_appointment_history'
+- name: stg_patient__patient_care_program
+  description: 'TODO: Description for stg_patient__patient_care_program'
+- name: stg_patient__patient_care_program_hist
+  description: 'TODO: Description for stg_patient__patient_care_program_hist'
+- name: stg_patient__patient_care_program_tiers
+  description: 'TODO: Description for stg_patient__patient_care_program_tiers'
+- name: stg_patient__patient_care_program_transactions
+  description: 'TODO: Description for stg_patient__patient_care_program_transactions'
+- name: stg_patient__patient_care_referrals
+  description: 'TODO: Description for stg_patient__patient_care_referrals'
+- name: stg_patient__patient_care_wishlist
+  description: 'TODO: Description for stg_patient__patient_care_wishlist'
+- name: stg_patient__patient_communications
+  description: 'TODO: Description for stg_patient__patient_communications'
+- name: stg_patient__patient_communication_preferences
+  description: 'TODO: Description for stg_patient__patient_communication_preferences'
+- name: stg_patient__patient_complaints
+  description: 'TODO: Description for stg_patient__patient_complaints'
+- name: stg_patient__patient_devices
+  description: 'TODO: Description for stg_patient__patient_devices'
+- name: stg_patient__patient_feedback
+  description: 'TODO: Description for stg_patient__patient_feedback'
+- name: stg_patient__patient_grievance_history
+  description: 'TODO: Description for stg_patient__patient_grievance_history'
+- name: stg_patient__patient_grievance_tickets
+  description: 'TODO: Description for stg_patient__patient_grievance_tickets'
+- name: stg_patient__patient_health_cards
+  description: 'TODO: Description for stg_patient__patient_health_cards'
+- name: stg_patient__patient_health_outcomes
+  description: 'TODO: Description for stg_patient__patient_health_outcomes'
+- name: stg_patient__patient_insurance_subscriptions
+  description: 'TODO: Description for stg_patient__patient_insurance_subscriptions'
+- name: stg_patient__patient_insurance_subscriptions_hist
+  description: 'TODO: Description for stg_patient__patient_insurance_subscriptions_hist'
+- name: stg_patient__patient_insurance_subscription_history
+  description: 'TODO: Description for stg_patient__patient_insurance_subscription_history'
+- name: stg_patient__patient_logins
+  description: 'TODO: Description for stg_patient__patient_logins'
+- name: stg_patient__patient_medical_conditions
+  description: 'TODO: Description for stg_patient__patient_medical_conditions'
+- name: stg_patient__patient_medical_search_history
+  description: 'TODO: Description for stg_patient__patient_medical_search_history'
+- name: stg_patient__patient_notifications
+  description: 'TODO: Description for stg_patient__patient_notifications'
+- name: stg_patient__patient_notification_preferences
+  description: 'TODO: Description for stg_patient__patient_notification_preferences'
+- name: stg_patient__patient_payment_methods
+  description: 'TODO: Description for stg_patient__patient_payment_methods'
+- name: stg_patient__patient_payment_methods_hist
+  description: 'TODO: Description for stg_patient__patient_payment_methods_hist'
+- name: stg_patient__patient_preferences
+  description: 'TODO: Description for stg_patient__patient_preferences'
+- name: stg_patient__patient_preferred_providers
+  description: 'TODO: Description for stg_patient__patient_preferred_providers'
+- name: stg_patient__patient_provider_ratings
+  description: 'TODO: Description for stg_patient__patient_provider_ratings'
+- name: stg_patient__patient_provider_reviews
+  description: 'TODO: Description for stg_patient__patient_provider_reviews'
+- name: stg_patient__patient_referral_incentives
+  description: 'TODO: Description for stg_patient__patient_referral_incentives'
+- name: stg_patient__patient_risk_segments
+  description: 'TODO: Description for stg_patient__patient_risk_segments'
+- name: stg_patient__patient_risk_segment_history
+  description: 'TODO: Description for stg_patient__patient_risk_segment_history'
+- name: stg_patient__patient_risk_segment_membership
+  description: 'TODO: Description for stg_patient__patient_risk_segment_membership'
+- name: stg_patient__patient_saved_appointments
+  description: 'TODO: Description for stg_patient__patient_saved_appointments'
+- name: stg_patient__patient_visit_history
+  description: 'TODO: Description for stg_patient__patient_visit_history'

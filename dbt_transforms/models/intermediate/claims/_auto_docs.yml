@@ -1,0 +1,24 @@
+version: 2
+models:
+- name: int_claims__claims_processing
+  description: 'TODO: Description for int_claims__claims_processing'
+- name: int_claims__claim_denial_tracking
+  description: 'TODO: Description for int_claims__claim_denial_tracking'
+- name: int_claims__claim_submission_method_analysis
+  description: 'TODO: Description for int_claims__claim_submission_method_analysis'
+- name: int_claims__claim_transaction_summary
+  description: 'TODO: Description for int_claims__claim_transaction_summary'
+- name: int_claims__failure_analysis
+  description: 'TODO: Description for int_claims__failure_analysis'
+- name: int_claims__fee_analysis
+  description: 'TODO: Description for int_claims__fee_analysis'
+- name: int_claims__fraud_signals
+  description: 'TODO: Description for int_claims__fraud_signals'
+- name: int_claims__patient_account_activity
+  description: 'TODO: Description for int_claims__patient_account_activity'
+- name: int_claims__provider_billing_performance
+  description: 'TODO: Description for int_claims__provider_billing_performance'
+- name: int_claims__refund_tracking
+  description: 'TODO: Description for int_claims__refund_tracking'
+- name: int_claims__settlement_tracking
+  description: 'TODO: Description for int_claims__settlement_tracking'

@@ -2,7 +2,7 @@
 with direct_relationships as (
     select  
         *
-    from "food_delivery"."dev"."int_all_dag_relationships"
+    from "healthcare"."dev"."int_all_dag_relationships"
     where distance = 1
     and not parent_is_excluded
     and not child_is_excluded

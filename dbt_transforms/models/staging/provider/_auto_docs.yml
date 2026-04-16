@@ -1,0 +1,86 @@
+version: 2
+models:
+- name: stg_provider__providers_hist
+  description: 'TODO: Description for stg_provider__providers_hist'
+- name: stg_provider__provider_applications
+  description: 'TODO: Description for stg_provider__provider_applications'
+- name: stg_provider__provider_availability
+  description: 'TODO: Description for stg_provider__provider_availability'
+- name: stg_provider__provider_background_checks
+  description: 'TODO: Description for stg_provider__provider_background_checks'
+- name: stg_provider__provider_certifications
+  description: 'TODO: Description for stg_provider__provider_certifications'
+- name: stg_provider__provider_certifications_earned
+  description: 'TODO: Description for stg_provider__provider_certifications_earned'
+- name: stg_provider__provider_communications
+  description: 'TODO: Description for stg_provider__provider_communications'
+- name: stg_provider__provider_compensation
+  description: 'TODO: Description for stg_provider__provider_compensation'
+- name: stg_provider__provider_compensation_breakdown
+  description: 'TODO: Description for stg_provider__provider_compensation_breakdown'
+- name: stg_provider__provider_compensation_hist
+  description: 'TODO: Description for stg_provider__provider_compensation_hist'
+- name: stg_provider__provider_compliance_violations
+  description: 'TODO: Description for stg_provider__provider_compliance_violations'
+- name: stg_provider__provider_documents
+  description: 'TODO: Description for stg_provider__provider_documents'
+- name: stg_provider__provider_documents_hist
+  description: 'TODO: Description for stg_provider__provider_documents_hist'
+- name: stg_provider__provider_goals
+  description: 'TODO: Description for stg_provider__provider_goals'
+- name: stg_provider__provider_incentives
+  description: 'TODO: Description for stg_provider__provider_incentives'
+- name: stg_provider__provider_incentive_programs
+  description: 'TODO: Description for stg_provider__provider_incentive_programs'
+- name: stg_provider__provider_incentive_tiers
+  description: 'TODO: Description for stg_provider__provider_incentive_tiers'
+- name: stg_provider__provider_incidents
+  description: 'TODO: Description for stg_provider__provider_incidents'
+- name: stg_provider__provider_licenses
+  description: 'TODO: Description for stg_provider__provider_licenses'
+- name: stg_provider__provider_license_suspensions
+  description: 'TODO: Description for stg_provider__provider_license_suspensions'
+- name: stg_provider__provider_medical_equipment
+  description: 'TODO: Description for stg_provider__provider_medical_equipment'
+- name: stg_provider__provider_notifications
+  description: 'TODO: Description for stg_provider__provider_notifications'
+- name: stg_provider__provider_patient_assignments
+  description: 'TODO: Description for stg_provider__provider_patient_assignments'
+- name: stg_provider__provider_patient_referrals
+  description: 'TODO: Description for stg_provider__provider_patient_referrals'
+- name: stg_provider__provider_performance
+  description: 'TODO: Description for stg_provider__provider_performance'
+- name: stg_provider__provider_performance_bonuses
+  description: 'TODO: Description for stg_provider__provider_performance_bonuses'
+- name: stg_provider__provider_performance_hist
+  description: 'TODO: Description for stg_provider__provider_performance_hist'
+- name: stg_provider__provider_practice_locations
+  description: 'TODO: Description for stg_provider__provider_practice_locations'
+- name: stg_provider__provider_preferences
+  description: 'TODO: Description for stg_provider__provider_preferences'
+- name: stg_provider__provider_profiles
+  description: 'TODO: Description for stg_provider__provider_profiles'
+- name: stg_provider__provider_ratings
+  description: 'TODO: Description for stg_provider__provider_ratings'
+- name: stg_provider__provider_referral_incentives
+  description: 'TODO: Description for stg_provider__provider_referral_incentives'
+- name: stg_provider__provider_reviews
+  description: 'TODO: Description for stg_provider__provider_reviews'
+- name: stg_provider__provider_salary_adjustments
+  description: 'TODO: Description for stg_provider__provider_salary_adjustments'
+- name: stg_provider__provider_salary_deductions
+  description: 'TODO: Description for stg_provider__provider_salary_deductions'
+- name: stg_provider__provider_salary_payouts
+  description: 'TODO: Description for stg_provider__provider_salary_payouts'
+- name: stg_provider__provider_schedules
+  description: 'TODO: Description for stg_provider__provider_schedules'
+- name: stg_provider__provider_status_hist
+  description: 'TODO: Description for stg_provider__provider_status_hist'
+- name: stg_provider__provider_support_tickets
+  description: 'TODO: Description for stg_provider__provider_support_tickets'
+- name: stg_provider__provider_training
+  description: 'TODO: Description for stg_provider__provider_training'
+- name: stg_provider__provider_work_schedules
+  description: 'TODO: Description for stg_provider__provider_work_schedules'
+- name: stg_provider__vehicle_types
+  description: 'TODO: Description for stg_provider__vehicle_types'

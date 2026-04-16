@@ -1,0 +1,13 @@
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+        select *
+        from "healthcare"."dev_test_results"."unique_dim_provider_driver_id"
+    
+      
+    ) dbt_internal_test

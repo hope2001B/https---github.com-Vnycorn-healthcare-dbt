@@ -4,7 +4,7 @@
     
 
     create  table
-      "food_delivery"."dev"."stg_exposures__dbt_tmp"
+      "healthcare"."dev"."stg_exposures__dbt_tmp"
   
     as (
       

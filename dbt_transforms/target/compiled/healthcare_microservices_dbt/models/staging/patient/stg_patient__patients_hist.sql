@@ -1,0 +1,23 @@
+
+with source as (select * from "healthcare"."RAW_CUSTOMER"."customers_hist"),
+renamed as (
+    select
+        null::varchar as history_id,
+        null::varchar as customer_id,
+        null::varchar as changed_fields,
+        event_data,
+        null::varchar as new_value,
+        null::varchar as change_reason,
+        null::varchar as changed_by,
+        first_name, last_name,
+        null::date as date_of_birth,
+        null::varchar as gender,
+        email, phone,
+        null::varchar as primary_insurance_id,
+        null::varchar as secondary_insurance_id,
+        null::boolean as is_active,
+        null::timestamp as valid_from,
+        null::timestamp as valid_to,
+        null::timestamp as created_at
+    from source)
+select * from renamed

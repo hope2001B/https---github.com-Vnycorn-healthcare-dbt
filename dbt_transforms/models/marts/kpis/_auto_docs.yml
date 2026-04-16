@@ -1,0 +1,42 @@
+version: 2
+models:
+- name: kpi_appointment_completion_rate
+  description: 'TODO: Description for kpi_appointment_completion_rate'
+  columns:
+  - name: month
+    tests:
+    - not_null
+    - unique
+- name: kpi_claim_denial_rate
+  description: 'TODO: Description for kpi_claim_denial_rate'
+  columns:
+  - name: month
+    tests:
+    - unique
+- name: kpi_grievance_resolution_time
+  description: 'TODO: Description for kpi_grievance_resolution_time'
+  columns:
+  - name: month
+    tests:
+    - unique
+- name: kpi_patient_retention
+  description: 'TODO: Description for kpi_patient_retention'
+  columns:
+  - name: month
+    tests:
+    - not_null
+    - unique
+- name: kpi_patient_satisfaction
+  description: 'TODO: Description for kpi_patient_satisfaction'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: kpi_provider_utilization
+  description: 'TODO: Description for kpi_provider_utilization'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique

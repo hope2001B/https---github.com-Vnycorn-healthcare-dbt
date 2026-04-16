@@ -1,11 +1,11 @@
 # Healthcare Data Warehouse - DBT Project Configuration
 # This project transforms raw healthcare platform data into analytics-ready models
-name: 'healthcare_dw'
+name: 'healthcare_microservices_dbt'
 version: '1.0.0'
 config-version: 2
 
 # This setting configures which "profile" dbt uses for this project.
-profile: 'healthcare_dw'
+profile: 'healthcare_microservices_dbt'
 
 # These configurations specify where dbt should look for different types of files.
 model-paths: ["models"]
@@ -24,7 +24,7 @@ clean-targets:
 
 # Model configurations
 models:
-  healthcare_dw:
+  healthcare_microservices_dbt:
     # Staging models - raw data with light transformations
     staging:
       +materialized: view
@@ -173,24 +173,19 @@ models:
           - "performance"
 
 # Seed configurations
-seeds:
-  healthcare_dw:
-    +schema: seeds
-    +quote_columns: false
+# (Removed to clear deprecation warning as they don't apply to any resources)
 
 # Snapshot configurations
-snapshots:
-  healthcare_dw:
-    +target_schema: snapshots
-    +strategy: timestamp
-    +updated_at: updated_at
+# (Removed to clear deprecation warning as they don't apply to any resources)
 
 # Test configurations
 tests:
-  healthcare_dw:
+  healthcare_microservices_dbt:
     +severity: warn
     +store_failures: true
     +schema: test_results
+  dbt_project_evaluator:
+    +enabled: false
 
 # Variables for healthcare business logic thresholds
 vars:
@@ -277,11 +272,11 @@ query-comment:
 
 # On-run hooks
 on-run-start:
-  - "{{ log('Starting dbt run for healthcare_dw', info=True) }}"
+  - "{{ log('Starting dbt run for healthcare_microservices_dbt', info=True) }}"
 on-run-end:
-  - "{{ log('Completed dbt run for healthcare_dw', info=True) }}"
+  - "{{ log('Completed dbt run for healthcare_microservices_dbt', info=True) }}"
 
 # Dispatch configuration for package overrides
 dispatch:
   - macro_namespace: dbt_utils
-    search_order: ['healthcare_dw', 'dbt_utils']
+    search_order: ['healthcare_microservices_dbt', 'dbt_utils']

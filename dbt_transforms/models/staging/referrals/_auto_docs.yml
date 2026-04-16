@@ -1,0 +1,6 @@
+version: 2
+models:
+- name: stg_referrals__referral_capacity_planning_hist
+  description: 'TODO: Description for stg_referrals__referral_capacity_planning_hist'
+- name: stg_referrals__referral_demand_forecasts_hist
+  description: 'TODO: Description for stg_referrals__referral_demand_forecasts_hist'

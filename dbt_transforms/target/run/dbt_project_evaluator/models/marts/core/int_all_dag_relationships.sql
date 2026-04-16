@@ -1,13 +1,13 @@
 
   
-  create view "food_delivery"."dev"."int_all_dag_relationships__dbt_tmp" as (
+  create view "healthcare"."dev"."int_all_dag_relationships__dbt_tmp" as (
     -- creates a cte called all_relationships that will either use "with recursive" or loops depending on the DW
 
 
 with recursive direct_relationships as (
     select
         *
-    from "food_delivery"."dev"."int_direct_relationships"
+    from "healthcare"."dev"."int_direct_relationships"
     where resource_type <> 'test'
 ),
 

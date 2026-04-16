@@ -4,7 +4,7 @@
     
 
     create  table
-      "food_delivery"."dev"."fct_staging_dependent_on_marts_or_intermediate__dbt_tmp"
+      "healthcare"."dev"."fct_staging_dependent_on_marts_or_intermediate__dbt_tmp"
   
     as (
       -- cases where a staging model depends on a marts/intermediate model
@@ -12,7 +12,7 @@
 with direct_model_relationships as (
     select  
         *
-    from "food_delivery"."dev"."int_all_dag_relationships"
+    from "healthcare"."dev"."int_all_dag_relationships"
     where distance = 1
     and parent_resource_type = 'model'
     and child_resource_type = 'model'

@@ -1,15 +1,16 @@
 from fastapi import FastAPI, Request, HTTPException
 import httpx
+import os
 
-app = FastAPI(title="Healthcare DBT API Gateway")
+app = FastAPI(title="Healthcare Microservices DBT API Gateway")
 
-# Service registry
+# Service registry - uses environment variables if available (for Docker), otherwise falls back to localhost
 SERVICES = {
-    "patients":   "http://patient-service:8001",
-    "providers":  "http://provider-service:8002",
-    "encounters": "http://encounter-service:8003",
-    "claims":     "http://claims-service:8004",
-    "facilities": "http://facility-service:8005",
+    "patients":   os.environ.get("PATIENT_SERVICE_URL",   "http://127.0.0.1:8001"),
+    "providers":  os.environ.get("PROVIDER_SERVICE_URL",  "http://127.0.0.1:8002"),
+    "encounters": os.environ.get("ENCOUNTER_SERVICE_URL", "http://127.0.0.1:8003"),
+    "claims":     os.environ.get("CLAIMS_SERVICE_URL",    "http://127.0.0.1:8004"),
+    "facilities": os.environ.get("FACILITY_SERVICE_URL",  "http://127.0.0.1:8005"),
 }
 
 @app.get("/health")

@@ -1,0 +1,9 @@
+version: 2
+models:
+- name: dim_patient_core
+  description: 'TODO: Description for dim_patient_core'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique

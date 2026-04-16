@@ -62,7 +62,7 @@ models:
 
   - name: dim_insurance_plan
     columns:
-      - name: promo_code_id
+      - name: insurance_plan_sk
         tests:
           - not_null
           - unique

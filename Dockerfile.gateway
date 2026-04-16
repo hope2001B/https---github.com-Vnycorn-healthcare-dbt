@@ -4,6 +4,6 @@ RUN pip install --no-cache-dir fastapi uvicorn httpx
 
 WORKDIR /app
 
-COPY api/gateway.py /app/gateway.py
+COPY api/ /app/api/
 
-CMD ["uvicorn", "gateway:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "api.gateway:app", "--host", "0.0.0.0", "--port", "8000"]

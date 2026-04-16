@@ -1,0 +1,6 @@
+version: 2
+models:
+- name: int_patients__health_outcomes
+  description: 'TODO: Description for int_patients__health_outcomes'
+- name: int_patients__patient_profile
+  description: 'TODO: Description for int_patients__patient_profile'

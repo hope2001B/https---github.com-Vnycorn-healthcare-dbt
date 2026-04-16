@@ -1,0 +1,12 @@
+version: 2
+models:
+- name: int_hospitals__bed_capacity_patterns
+  description: 'TODO: Description for int_hospitals__bed_capacity_patterns'
+- name: int_hospitals__enriched
+  description: 'TODO: Description for int_hospitals__enriched'
+- name: int_hospitals__hospital_operations
+  description: 'TODO: Description for int_hospitals__hospital_operations'
+- name: int_hospitals__patient_rating_analysis
+  description: 'TODO: Description for int_hospitals__patient_rating_analysis'
+- name: int_hospitals__patient_segments
+  description: 'TODO: Description for int_hospitals__patient_segments'

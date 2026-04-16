@@ -4,7 +4,7 @@
     
 
     create  table
-      "food_delivery"."dev"."fct_direct_join_to_source__dbt_tmp"
+      "healthcare"."dev"."fct_direct_join_to_source__dbt_tmp"
   
     as (
       -- this model finds cases where a model has a reference to both a model and a source
@@ -12,7 +12,7 @@
 with direct_model_relationships as (
     select  
         *
-    from "food_delivery"."dev"."int_all_dag_relationships"
+    from "healthcare"."dev"."int_all_dag_relationships"
     where child_resource_type = 'model'
     and distance = 1
     and not parent_is_excluded

@@ -14,7 +14,7 @@ healthcare-dbt/
 │   ├── claims_service.py         # Claims microservice
 │   └── facility_service.py       # Hospital/facility microservice
 ├── database/
-│   └── food_delivery.duckdb      # Reference DuckDB database
+│   └── healthcare.duckdb      # Reference DuckDB database
 ├── dbt_transforms/
 │   └── models/
 │       ├── staging/              # Raw data views

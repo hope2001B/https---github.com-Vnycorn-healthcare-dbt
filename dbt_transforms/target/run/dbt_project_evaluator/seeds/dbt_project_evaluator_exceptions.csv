@@ -1,0 +1,11 @@
+
+    
+    
+    truncate table "healthcare"."dev"."dbt_project_evaluator_exceptions";
+    -- dbt seed --
+    
+          COPY "healthcare"."dev"."dbt_project_evaluator_exceptions" FROM 'dbt_transforms\dbt_packages\dbt_project_evaluator\seeds\dbt_project_evaluator_exceptions.csv' (FORMAT CSV, HEADER TRUE, DELIMITER ',')
+        
+
+;
+  

@@ -1,0 +1,20 @@
+version: 2
+models:
+- name: int_providers__availability_patterns
+  description: 'TODO: Description for int_providers__availability_patterns'
+- name: int_providers__delivery_metrics
+  description: 'TODO: Description for int_providers__delivery_metrics'
+- name: int_providers__earnings_analysis
+  description: 'TODO: Description for int_providers__earnings_analysis'
+- name: int_providers__enriched
+  description: 'TODO: Description for int_providers__enriched'
+- name: int_providers__provider_profile
+  description: 'TODO: Description for int_providers__provider_profile'
+- name: int_providers__rating_metrics
+  description: 'TODO: Description for int_providers__rating_metrics'
+- name: int_providers__retention_risk
+  description: 'TODO: Description for int_providers__retention_risk'
+- name: int_providers__shift_patterns
+  description: 'TODO: Description for int_providers__shift_patterns'
+- name: int_providers__zone_affinity
+  description: 'TODO: Description for int_providers__zone_affinity'

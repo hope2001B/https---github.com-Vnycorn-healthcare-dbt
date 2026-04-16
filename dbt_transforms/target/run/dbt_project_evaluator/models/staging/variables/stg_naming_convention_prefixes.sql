@@ -1,6 +1,6 @@
 
   
-  create view "food_delivery"."dev"."stg_naming_convention_prefixes__dbt_tmp" as (
+  create view "healthcare"."dev"."stg_naming_convention_prefixes__dbt_tmp" as (
     
 
 

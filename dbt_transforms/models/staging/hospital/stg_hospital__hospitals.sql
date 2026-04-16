@@ -35,7 +35,7 @@ renamed as (
         null::boolean as has_maternity,
         null::boolean as has_telehealth,
 
-        null::boolean as is_active,
+        true::boolean as is_active,
         null::boolean as is_accepting_patients,
 
         created_at,

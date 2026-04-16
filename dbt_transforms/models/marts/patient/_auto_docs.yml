@@ -1,0 +1,44 @@
+version: 2
+models:
+- name: dim_care_program_tier
+  description: 'TODO: Description for dim_care_program_tier'
+  columns:
+  - name: loyalty_tier_sk
+    tests:
+    - not_null
+    - unique
+- name: dim_patient_risk_segment
+  description: 'TODO: Description for dim_patient_risk_segment'
+  columns:
+  - name: segment_sk
+    tests:
+    - not_null
+    - unique
+- name: fct_patient_appointments
+  description: 'TODO: Description for fct_patient_appointments'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_patient_care_program
+  description: 'TODO: Description for fct_patient_care_program'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_patient_care_referrals
+  description: 'TODO: Description for fct_patient_care_referrals'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_patient_portal_sessions
+  description: 'TODO: Description for fct_patient_portal_sessions'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique

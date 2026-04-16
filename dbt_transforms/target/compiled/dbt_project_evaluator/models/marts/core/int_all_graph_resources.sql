@@ -9,7 +9,7 @@ with unioned as (
 
         (
             select
-                cast('"food_delivery"."dev"."stg_nodes"' as TEXT) as _dbt_source_relation,
+                cast('"healthcare"."dev"."stg_nodes"' as TEXT) as _dbt_source_relation,
 
                 /* No columns from any of the relations.
                    This star is only output during dbt compile, and exists to keep SQLFluff happy. */
@@ -66,7 +66,7 @@ with unioned as (
                     cast(null as character varying(256)) as "loader" ,
                     cast(null as character varying(256)) as "identifier" 
 
-            from "food_delivery"."dev"."stg_nodes"
+            from "healthcare"."dev"."stg_nodes"
 
             
         )
@@ -76,7 +76,7 @@ with unioned as (
 
         (
             select
-                cast('"food_delivery"."dev"."stg_exposures"' as TEXT) as _dbt_source_relation,
+                cast('"healthcare"."dev"."stg_exposures"' as TEXT) as _dbt_source_relation,
 
                 /* No columns from any of the relations.
                    This star is only output during dbt compile, and exists to keep SQLFluff happy. */
@@ -133,7 +133,7 @@ with unioned as (
                     cast(null as character varying(256)) as "loader" ,
                     cast(null as character varying(256)) as "identifier" 
 
-            from "food_delivery"."dev"."stg_exposures"
+            from "healthcare"."dev"."stg_exposures"
 
             
         )
@@ -143,7 +143,7 @@ with unioned as (
 
         (
             select
-                cast('"food_delivery"."dev"."stg_metrics"' as TEXT) as _dbt_source_relation,
+                cast('"healthcare"."dev"."stg_metrics"' as TEXT) as _dbt_source_relation,
 
                 /* No columns from any of the relations.
                    This star is only output during dbt compile, and exists to keep SQLFluff happy. */
@@ -200,7 +200,7 @@ with unioned as (
                     cast(null as character varying(256)) as "loader" ,
                     cast(null as character varying(256)) as "identifier" 
 
-            from "food_delivery"."dev"."stg_metrics"
+            from "healthcare"."dev"."stg_metrics"
 
             
         )
@@ -210,7 +210,7 @@ with unioned as (
 
         (
             select
-                cast('"food_delivery"."dev"."stg_sources"' as TEXT) as _dbt_source_relation,
+                cast('"healthcare"."dev"."stg_sources"' as TEXT) as _dbt_source_relation,
 
                 /* No columns from any of the relations.
                    This star is only output during dbt compile, and exists to keep SQLFluff happy. */
@@ -267,7 +267,7 @@ with unioned as (
                     cast("loader" as character varying(256)) as "loader" ,
                     cast("identifier" as character varying(256)) as "identifier" 
 
-            from "food_delivery"."dev"."stg_sources"
+            from "healthcare"."dev"."stg_sources"
 
             
         )
@@ -277,11 +277,11 @@ with unioned as (
 ),
 
 naming_convention_prefixes as (
-    select * from "food_delivery"."dev"."stg_naming_convention_prefixes"
+    select * from "healthcare"."dev"."stg_naming_convention_prefixes"
 ), 
 
 naming_convention_folders as (
-    select * from "food_delivery"."dev"."stg_naming_convention_folders"
+    select * from "healthcare"."dev"."stg_naming_convention_folders"
 ), 
 
 unioned_with_calc as (
@@ -365,9 +365,9 @@ joined as (
     ) as position_folder,  
         nullif(unioned_with_calc.column_name, '') as column_name,
         
-        unioned_with_calc.macro_dependencies like '%macro.dbt.test_unique%' and unioned_with_calc.resource_type = 'test' as is_test_unique,  
-        
         unioned_with_calc.macro_dependencies like '%macro.dbt_utils.test_unique_combination_of_columns%' and unioned_with_calc.resource_type = 'test' as is_test_unique_combination_of_columns,  
+        
+        unioned_with_calc.macro_dependencies like '%macro.dbt.test_unique%' and unioned_with_calc.resource_type = 'test' as is_test_unique,  
         
         unioned_with_calc.macro_dependencies like '%macro.dbt.test_not_null%' and unioned_with_calc.resource_type = 'test' as is_test_not_null,  
         

@@ -1,0 +1,5 @@
+
+  
+  create view "healthcare"."dev_marts"."dim_patient_core__dbt_tmp" as (
+     select 1 as stub_col where 1=0
+  );

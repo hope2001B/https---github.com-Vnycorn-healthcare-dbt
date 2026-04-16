@@ -1,0 +1,12 @@
+version: 2
+models:
+- name: stg_appointments__appointment_confirmation_events
+  description: 'TODO: Description for stg_appointments__appointment_confirmation_events'
+- name: stg_appointments__appointment_events_hist
+  description: 'TODO: Description for stg_appointments__appointment_events_hist'
+- name: stg_appointments__appointment_modification_events
+  description: 'TODO: Description for stg_appointments__appointment_modification_events'
+- name: stg_appointments__appointment_portal_view_events
+  description: 'TODO: Description for stg_appointments__appointment_portal_view_events'
+- name: stg_appointments__appointment_queue_events
+  description: 'TODO: Description for stg_appointments__appointment_queue_events'

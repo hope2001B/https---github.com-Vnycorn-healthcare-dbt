@@ -1,0 +1,161 @@
+version: 2
+models:
+- name: leaderboard_facilities_monthly
+  description: 'TODO: Description for leaderboard_facilities_monthly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: leaderboard_facilities_weekly
+  description: 'TODO: Description for leaderboard_facilities_weekly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: leaderboard_fastest_providers
+  description: 'TODO: Description for leaderboard_fastest_providers'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: leaderboard_highest_rated_facilities
+  description: 'TODO: Description for leaderboard_highest_rated_facilities'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: leaderboard_highest_rated_providers
+  description: 'TODO: Description for leaderboard_highest_rated_providers'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: leaderboard_insurance_plans_monthly
+  description: 'TODO: Description for leaderboard_insurance_plans_monthly'
+  columns:
+  - name: promo_channel
+    tests:
+    - not_null
+    - unique
+- name: leaderboard_insurance_plans_weekly
+  description: 'TODO: Description for leaderboard_insurance_plans_weekly'
+  columns:
+  - name: promo_channel
+    tests:
+    - not_null
+    - unique
+- name: leaderboard_most_requested_procedures
+  description: 'TODO: Description for leaderboard_most_requested_procedures'
+  columns:
+  - name: menu_item_id
+    tests:
+    - not_null
+    - unique
+- name: leaderboard_outreach_campaigns_monthly
+  description: 'TODO: Description for leaderboard_outreach_campaigns_monthly'
+  columns:
+  - name: campaign_id
+    tests:
+    - not_null
+- name: leaderboard_outreach_campaigns_weekly
+  description: 'TODO: Description for leaderboard_outreach_campaigns_weekly'
+  columns:
+  - name: campaign_id
+    tests:
+    - not_null
+- name: leaderboard_patients_monthly
+  description: 'TODO: Description for leaderboard_patients_monthly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: leaderboard_patients_weekly
+  description: 'TODO: Description for leaderboard_patients_weekly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: leaderboard_procedures_monthly
+  description: 'TODO: Description for leaderboard_procedures_monthly'
+  columns:
+  - name: menu_item_id
+    tests:
+    - not_null
+    - unique
+- name: leaderboard_procedures_weekly
+  description: 'TODO: Description for leaderboard_procedures_weekly'
+  columns:
+  - name: menu_item_id
+    tests:
+    - not_null
+    - unique
+- name: leaderboard_providers_monthly
+  description: 'TODO: Description for leaderboard_providers_monthly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: leaderboard_providers_weekly
+  description: 'TODO: Description for leaderboard_providers_weekly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: leaderboard_regions_monthly
+  description: 'TODO: Description for leaderboard_regions_monthly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: leaderboard_regions_weekly
+  description: 'TODO: Description for leaderboard_regions_weekly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: leaderboard_service_areas_monthly
+  description: 'TODO: Description for leaderboard_service_areas_monthly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: leaderboard_service_areas_weekly
+  description: 'TODO: Description for leaderboard_service_areas_weekly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: leaderboard_specialties_monthly
+  description: 'TODO: Description for leaderboard_specialties_monthly'
+  columns:
+  - name: specialty_type
+    tests:
+    - not_null
+    - unique
+- name: leaderboard_specialties_weekly
+  description: 'TODO: Description for leaderboard_specialties_weekly'
+  columns:
+  - name: specialty_type
+    tests:
+    - not_null
+    - unique
+- name: leaderboard_top_referring_providers
+  description: 'TODO: Description for leaderboard_top_referring_providers'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique

@@ -1,7 +1,7 @@
 with 
 
 _base_metric_relationships as (
-    select * from "food_delivery"."dev"."base_metric_relationships"
+    select * from "healthcare"."dev"."base_metric_relationships"
 ),
 
 final as (

@@ -4,13 +4,13 @@
     
 
     create  table
-      "food_delivery"."dev"."fct_hard_coded_references__dbt_tmp"
+      "healthcare"."dev"."fct_hard_coded_references__dbt_tmp"
   
     as (
       -- this model finds cases where a model has hard coded references
 
 with models as (
-    select * from "food_delivery"."dev"."int_all_graph_resources"
+    select * from "healthcare"."dev"."int_all_graph_resources"
     where resource_type = 'model'
     and not is_excluded
 ),

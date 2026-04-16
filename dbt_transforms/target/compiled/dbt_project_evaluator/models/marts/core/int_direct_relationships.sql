@@ -15,7 +15,7 @@ all_graph_resources as (
         access, 
         source_name,
         is_excluded
-    from "food_delivery"."dev"."int_all_graph_resources"
+    from "healthcare"."dev"."int_all_graph_resources"
 ),
 
 direct_model_relationships as (
@@ -23,7 +23,7 @@ direct_model_relationships as (
         resource_id,
         direct_parent_id,
         is_primary_relationship
-    from "food_delivery"."dev"."stg_node_relationships"
+    from "healthcare"."dev"."stg_node_relationships"
 ),
 
 direct_exposure_relationships as (
@@ -31,7 +31,7 @@ direct_exposure_relationships as (
         resource_id,
         direct_parent_id,
         is_primary_relationship
-    from "food_delivery"."dev"."stg_exposure_relationships"
+    from "healthcare"."dev"."stg_exposure_relationships"
 ),
 
 direct_metrics_relationships as (
@@ -39,7 +39,7 @@ direct_metrics_relationships as (
         resource_id,
         direct_parent_id,
         is_primary_relationship
-    from "food_delivery"."dev"."stg_metric_relationships"
+    from "healthcare"."dev"."stg_metric_relationships"
 ),
 
 -- for all resources in the graph, find their direct parent

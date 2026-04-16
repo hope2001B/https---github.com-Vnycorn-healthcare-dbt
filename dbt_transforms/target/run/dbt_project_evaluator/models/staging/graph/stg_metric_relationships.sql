@@ -4,13 +4,13 @@
     
 
     create  table
-      "food_delivery"."dev"."stg_metric_relationships__dbt_tmp"
+      "healthcare"."dev"."stg_metric_relationships__dbt_tmp"
   
     as (
       with 
 
 _base_metric_relationships as (
-    select * from "food_delivery"."dev"."base_metric_relationships"
+    select * from "healthcare"."dev"."base_metric_relationships"
 ),
 
 final as (

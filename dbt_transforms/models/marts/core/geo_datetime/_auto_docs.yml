@@ -1,0 +1,23 @@
+version: 2
+models:
+- name: dim_coverage_zone
+  description: 'TODO: Description for dim_coverage_zone'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: dim_geography
+  description: 'TODO: Description for dim_geography'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: dim_time
+  description: 'TODO: Description for dim_time'
+  columns:
+  - name: time_sk
+    tests:
+    - not_null
+    - unique

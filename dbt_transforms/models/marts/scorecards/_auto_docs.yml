@@ -1,0 +1,156 @@
+version: 2
+models:
+- name: scorecard_appointment_fulfillment
+  description: 'TODO: Description for scorecard_appointment_fulfillment'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: scorecard_billing_daily
+  description: 'TODO: Description for scorecard_billing_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: scorecard_billing_weekly
+  description: 'TODO: Description for scorecard_billing_weekly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: scorecard_coverage_zone_efficiency
+  description: 'TODO: Description for scorecard_coverage_zone_efficiency'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: scorecard_grievances_daily
+  description: 'TODO: Description for scorecard_grievances_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: scorecard_grievances_weekly
+  description: 'TODO: Description for scorecard_grievances_weekly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: scorecard_growth_monthly
+  description: 'TODO: Description for scorecard_growth_monthly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: scorecard_growth_weekly
+  description: 'TODO: Description for scorecard_growth_weekly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: scorecard_hospital_monthly
+  description: 'TODO: Description for scorecard_hospital_monthly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: scorecard_hospital_quality
+  description: 'TODO: Description for scorecard_hospital_quality'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: scorecard_hospital_weekly
+  description: 'TODO: Description for scorecard_hospital_weekly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: scorecard_operations_daily
+  description: 'TODO: Description for scorecard_operations_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: scorecard_operations_weekly
+  description: 'TODO: Description for scorecard_operations_weekly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: scorecard_outreach_weekly
+  description: 'TODO: Description for scorecard_outreach_weekly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: scorecard_patient_by_risk_segment
+  description: 'TODO: Description for scorecard_patient_by_risk_segment'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: scorecard_patient_health
+  description: 'TODO: Description for scorecard_patient_health'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: scorecard_patient_satisfaction
+  description: 'TODO: Description for scorecard_patient_satisfaction'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: scorecard_platform_daily
+  description: 'TODO: Description for scorecard_platform_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: scorecard_provider_monthly
+  description: 'TODO: Description for scorecard_provider_monthly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: scorecard_provider_performance
+  description: 'TODO: Description for scorecard_provider_performance'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: scorecard_provider_weekly
+  description: 'TODO: Description for scorecard_provider_weekly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: scorecard_referral_quality
+  description: 'TODO: Description for scorecard_referral_quality'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique

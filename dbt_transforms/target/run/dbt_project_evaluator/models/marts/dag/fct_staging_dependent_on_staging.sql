@@ -4,14 +4,14 @@
     
 
     create  table
-      "food_delivery"."dev"."fct_staging_dependent_on_staging__dbt_tmp"
+      "healthcare"."dev"."fct_staging_dependent_on_staging__dbt_tmp"
   
     as (
       -- check for cases where models in the staging layer are dependent on each other
 with direct_model_relationships as (
     select  
         *
-    from "food_delivery"."dev"."int_all_dag_relationships"
+    from "healthcare"."dev"."int_all_dag_relationships"
     where parent_resource_type in ('model', 'snapshot')
     and child_resource_type in ('model', 'snapshot')
     and not parent_is_excluded

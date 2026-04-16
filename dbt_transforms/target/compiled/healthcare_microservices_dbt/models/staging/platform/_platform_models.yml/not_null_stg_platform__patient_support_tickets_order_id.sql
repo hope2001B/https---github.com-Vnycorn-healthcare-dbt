@@ -1,0 +1,11 @@
+
+    
+    
+
+
+
+select *
+from "healthcare"."dev_staging"."stg_platform__patient_support_tickets"
+where order_id is null
+
+

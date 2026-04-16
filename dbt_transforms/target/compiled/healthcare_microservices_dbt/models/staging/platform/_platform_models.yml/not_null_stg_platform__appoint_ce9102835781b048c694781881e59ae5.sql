@@ -1,0 +1,11 @@
+
+    
+    
+
+
+
+select *
+from "healthcare"."dev_staging"."stg_platform__appointment_cancellation_reasons"
+where reason_code is null
+
+

@@ -1,0 +1,44 @@
+version: 2
+models:
+- name: dq_cancellations_missing_reason
+  description: 'TODO: Description for dq_cancellations_missing_reason'
+- name: dq_commissions_missing_rate
+  description: 'TODO: Description for dq_commissions_missing_rate'
+- name: dq_customers_missing_contact
+  description: 'TODO: Description for dq_customers_missing_contact'
+- name: dq_customers_missing_name
+  description: 'TODO: Description for dq_customers_missing_name'
+- name: dq_deliveries_missing_coordinates
+  description: 'TODO: Description for dq_deliveries_missing_coordinates'
+- name: dq_deliveries_missing_driver
+  description: 'TODO: Description for dq_deliveries_missing_driver'
+- name: dq_deliveries_missing_times
+  description: 'TODO: Description for dq_deliveries_missing_times'
+- name: dq_drivers_missing_contact
+  description: 'TODO: Description for dq_drivers_missing_contact'
+- name: dq_eta_missing_predictions
+  description: 'TODO: Description for dq_eta_missing_predictions'
+- name: dq_orders_missing_amounts
+  description: 'TODO: Description for dq_orders_missing_amounts'
+- name: dq_orders_missing_customer
+  description: 'TODO: Description for dq_orders_missing_customer'
+- name: dq_orders_missing_restaurant
+  description: 'TODO: Description for dq_orders_missing_restaurant'
+- name: dq_order_items_missing_price
+  description: 'TODO: Description for dq_order_items_missing_price'
+- name: dq_patient__completeness
+  description: 'TODO: Description for dq_patient__completeness'
+- name: dq_payments_missing_order
+  description: 'TODO: Description for dq_payments_missing_order'
+- name: dq_ratings_missing_score
+  description: 'TODO: Description for dq_ratings_missing_score'
+- name: dq_refunds_missing_amount
+  description: 'TODO: Description for dq_refunds_missing_amount'
+- name: dq_restaurants_missing_details
+  description: 'TODO: Description for dq_restaurants_missing_details'
+- name: dq_shifts_missing_times
+  description: 'TODO: Description for dq_shifts_missing_times'
+- name: dq_tickets_missing_category
+  description: 'TODO: Description for dq_tickets_missing_category'
+- name: dq_tips_missing_amount
+  description: 'TODO: Description for dq_tips_missing_amount'

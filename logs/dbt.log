@@ -13,3 +13,78 @@ Runtime Error
 [0m21:19:39.870660 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000227654EDA70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000227643FA8D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002276435BAC0>]}
 [0m21:19:39.871078 [debug] [MainThread]: Flushing usage events
 [0m21:19:43.573953 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m18:26:47.462795 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B30F60D400>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B31195BED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B31195BB10>]}
+
+
+============================== 18:26:47.471139 | 0d816620-bc8a-4b2a-a630-be7771a87801 ==============================
+[0m18:26:47.471139 [info ] [MainThread]: Running with dbt=1.11.7
+[0m18:26:47.472021 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': '.', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt run --profiles-dir .', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m18:26:47.472569 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\Users\DELL\OneDrive\Documents\healthcare-dbt-new\healthcare-dbt\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m18:26:47.473596 [debug] [MainThread]: Command `dbt run` failed at 18:26:47.473446 after 0.21 seconds
+[0m18:26:47.474049 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B311975A70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B31087A8D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B3107DBAC0>]}
+[0m18:26:47.474473 [debug] [MainThread]: Flushing usage events
+[0m18:26:49.902579 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m18:27:08.516412 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FD707CD400>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FD72B0BED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FD72B0BB10>]}
+
+
+============================== 18:27:08.521694 | c1d1ac24-d3d2-460a-9681-0b28405cdad9 ==============================
+[0m18:27:08.521694 [info ] [MainThread]: Running with dbt=1.11.7
+[0m18:27:08.522702 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'indirect_selection': 'eager', 'invocation_command': 'dbt run --profiles-dir .', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m18:27:08.523563 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\Users\DELL\OneDrive\Documents\healthcare-dbt-new\healthcare-dbt\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m18:27:08.525053 [debug] [MainThread]: Command `dbt run` failed at 18:27:08.524830 after 0.15 seconds
+[0m18:27:08.525703 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FD72B25A70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FD71A2A8D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FD7198BAC0>]}
+[0m18:27:08.526335 [debug] [MainThread]: Flushing usage events
+[0m18:27:10.182213 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m18:29:41.526461 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000170D8A8D400>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000170DADCFED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000170DADCFB10>]}
+
+
+============================== 18:29:41.535627 | 7af9267c-5ec6-413b-8707-93d0e335bf8e ==============================
+[0m18:29:41.535627 [info ] [MainThread]: Running with dbt=1.11.7
+[0m18:29:41.537281 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'indirect_selection': 'eager', 'use_colors': 'True', 'invocation_command': 'dbt test --profiles-dir .', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m18:29:41.538533 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\Users\DELL\OneDrive\Documents\healthcare-dbt-new\healthcare-dbt\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m18:29:41.540196 [debug] [MainThread]: Command `dbt test` failed at 18:29:41.539943 after 0.31 seconds
+[0m18:29:41.540844 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000170DADE5A70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000170D9CEA8D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000170D9C4BAC0>]}
+[0m18:29:41.541471 [debug] [MainThread]: Flushing usage events
+[0m18:29:43.343709 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m20:20:16.028400 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025C9832D400>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025C9A67FED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025C9A67FB10>]}
+
+
+============================== 20:20:16.041398 | 204c86be-8e68-4575-a2d9-ee83b62d23f7 ==============================
+[0m20:20:16.041398 [info ] [MainThread]: Running with dbt=1.11.7
+[0m20:20:16.042916 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'indirect_selection': 'eager', 'invocation_command': 'dbt test --profiles-dir .', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m20:20:16.043971 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\Users\DELL\OneDrive\Documents\healthcare-dbt-new\healthcare-dbt\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m20:20:16.046243 [debug] [MainThread]: Command `dbt test` failed at 20:20:16.045898 after 0.30 seconds
+[0m20:20:16.047505 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025C9A691A70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025C9959A8D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000025C994FBAC0>]}
+[0m20:20:16.048728 [debug] [MainThread]: Flushing usage events
+[0m20:20:19.606922 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m20:23:10.457187 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002AF7FE4D400>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002AF031EFED0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002AF031EFB10>]}
+
+
+============================== 20:23:10.463575 | bbbadabc-e9b8-46bc-94f6-f8366dc28ce0 ==============================
+[0m20:23:10.463575 [info ] [MainThread]: Running with dbt=1.11.7
+[0m20:23:10.464881 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': '.', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt test --profiles-dir .', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m20:23:10.465570 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\Users\DELL\OneDrive\Documents\healthcare-dbt-new\healthcare-dbt\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m20:23:10.466814 [debug] [MainThread]: Command `dbt test` failed at 20:23:10.466630 after 0.23 seconds
+[0m20:23:10.467296 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002AF03205A70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002AF0210A8D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002AF0206BAC0>]}
+[0m20:23:10.467804 [debug] [MainThread]: Flushing usage events
+[0m20:23:14.196594 [debug] [MainThread]: An error was encountered while trying to flush usage events

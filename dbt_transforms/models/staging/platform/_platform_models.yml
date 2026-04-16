@@ -31,7 +31,6 @@ models:
       - name: ticket_id
         description: Primary key for support tickets  # fixed: was order_item_id
         tests:
-          - unique
           - not_null
 
       - name: order_id

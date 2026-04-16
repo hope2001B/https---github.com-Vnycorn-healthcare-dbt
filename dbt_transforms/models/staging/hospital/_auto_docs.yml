@@ -1,0 +1,50 @@
+version: 2
+models:
+- name: stg_hospital__hospitals_hist
+  description: 'TODO: Description for stg_hospital__hospitals_hist'
+- name: stg_hospital__hospital_accreditation_tiers
+  description: 'TODO: Description for stg_hospital__hospital_accreditation_tiers'
+- name: stg_hospital__hospital_administration
+  description: 'TODO: Description for stg_hospital__hospital_administration'
+- name: stg_hospital__hospital_billing_rates
+  description: 'TODO: Description for stg_hospital__hospital_billing_rates'
+- name: stg_hospital__hospital_billing_rates_hist
+  description: 'TODO: Description for stg_hospital__hospital_billing_rates_hist'
+- name: stg_hospital__hospital_certifications
+  description: 'TODO: Description for stg_hospital__hospital_certifications'
+- name: stg_hospital__hospital_contacts
+  description: 'TODO: Description for stg_hospital__hospital_contacts'
+- name: stg_hospital__hospital_devices
+  description: 'TODO: Description for stg_hospital__hospital_devices'
+- name: stg_hospital__hospital_documents
+  description: 'TODO: Description for stg_hospital__hospital_documents'
+- name: stg_hospital__hospital_features
+  description: 'TODO: Description for stg_hospital__hospital_features'
+- name: stg_hospital__hospital_fee_waivers
+  description: 'TODO: Description for stg_hospital__hospital_fee_waivers'
+- name: stg_hospital__hospital_health_scores
+  description: 'TODO: Description for stg_hospital__hospital_health_scores'
+- name: stg_hospital__hospital_holidays
+  description: 'TODO: Description for stg_hospital__hospital_holidays'
+- name: stg_hospital__hospital_hours
+  description: 'TODO: Description for stg_hospital__hospital_hours'
+- name: stg_hospital__hospital_hours_hist
+  description: 'TODO: Description for stg_hospital__hospital_hours_hist'
+- name: stg_hospital__hospital_locations
+  description: 'TODO: Description for stg_hospital__hospital_locations'
+- name: stg_hospital__hospital_outreach_programs
+  description: 'TODO: Description for stg_hospital__hospital_outreach_programs'
+- name: stg_hospital__hospital_patient_responses
+  description: 'TODO: Description for stg_hospital__hospital_patient_responses'
+- name: stg_hospital__hospital_payments
+  description: 'TODO: Description for stg_hospital__hospital_payments'
+- name: stg_hospital__hospital_performance
+  description: 'TODO: Description for stg_hospital__hospital_performance'
+- name: stg_hospital__hospital_performance_hist
+  description: 'TODO: Description for stg_hospital__hospital_performance_hist'
+- name: stg_hospital__hospital_ratings
+  description: 'TODO: Description for stg_hospital__hospital_ratings'
+- name: stg_hospital__hospital_reviews
+  description: 'TODO: Description for stg_hospital__hospital_reviews'
+- name: stg_hospital__hospital_specialties
+  description: 'TODO: Description for stg_hospital__hospital_specialties'

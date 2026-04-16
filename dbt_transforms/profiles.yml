@@ -1,12 +1,12 @@
 # Healthcare Data Warehouse - DBT Profiles Configuration
 # This file configures database connections for different environments
-healthcare_dw:
+healthcare_microservices_dbt:
   target: dev
   outputs:
     # Development environment - local DuckDB database
     dev:
       type: duckdb
-      path: ../database/food_delivery.duckdb
+      path: database/healthcare.duckdb
       schema: dev
       threads: 4
       extensions:
@@ -20,7 +20,7 @@ healthcare_dw:
     # Test environment - separate test database
     test:
       type: duckdb
-      path: ../database/healthcare_test.duckdb
+      path: database/healthcare_test.duckdb
       schema: test
       threads: 2
       extensions:
@@ -45,7 +45,7 @@ healthcare_dw:
     # Production environment - production DuckDB database
     prod:
       type: duckdb
-      path: ../database/healthcare_prod.duckdb
+      path: database/healthcare_prod.duckdb
       schema: main
       threads: 8
       extensions:
@@ -61,7 +61,7 @@ healthcare_dw:
     # Analytics environment - read-replica for BI tools
     analytics:
       type: duckdb
-      path: ../database/healthcare_analytics.duckdb
+      path: database/healthcare_analytics.duckdb
       schema: analytics
       threads: 4
       extensions:

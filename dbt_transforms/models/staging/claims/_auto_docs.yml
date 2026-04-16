@@ -1,0 +1,78 @@
+version: 2
+models:
+- name: stg_claims__billing_accounts
+  description: 'TODO: Description for stg_claims__billing_accounts'
+- name: stg_claims__billing_fee_structures
+  description: 'TODO: Description for stg_claims__billing_fee_structures'
+- name: stg_claims__billing_history
+  description: 'TODO: Description for stg_claims__billing_history'
+- name: stg_claims__claims_hist
+  description: 'TODO: Description for stg_claims__claims_hist'
+- name: stg_claims__claim_adjustments
+  description: 'TODO: Description for stg_claims__claim_adjustments'
+- name: stg_claims__claim_denials
+  description: 'TODO: Description for stg_claims__claim_denials'
+- name: stg_claims__claim_denials_hist
+  description: 'TODO: Description for stg_claims__claim_denials_hist'
+- name: stg_claims__claim_denial_reasons
+  description: 'TODO: Description for stg_claims__claim_denial_reasons'
+- name: stg_claims__claim_disputes
+  description: 'TODO: Description for stg_claims__claim_disputes'
+- name: stg_claims__claim_dispute_resolutions
+  description: 'TODO: Description for stg_claims__claim_dispute_resolutions'
+- name: stg_claims__claim_fraud_alerts
+  description: 'TODO: Description for stg_claims__claim_fraud_alerts'
+- name: stg_claims__claim_fraud_reviews
+  description: 'TODO: Description for stg_claims__claim_fraud_reviews'
+- name: stg_claims__claim_fraud_rules
+  description: 'TODO: Description for stg_claims__claim_fraud_rules'
+- name: stg_claims__claim_line_items
+  description: 'TODO: Description for stg_claims__claim_line_items'
+- name: stg_claims__claim_payment_splits
+  description: 'TODO: Description for stg_claims__claim_payment_splits'
+- name: stg_claims__claim_processing_failures
+  description: 'TODO: Description for stg_claims__claim_processing_failures'
+- name: stg_claims__claim_processing_fees
+  description: 'TODO: Description for stg_claims__claim_processing_fees'
+- name: stg_claims__claim_provider_assignments
+  description: 'TODO: Description for stg_claims__claim_provider_assignments'
+- name: stg_claims__claim_refunds
+  description: 'TODO: Description for stg_claims__claim_refunds'
+- name: stg_claims__claim_settlements
+  description: 'TODO: Description for stg_claims__claim_settlements'
+- name: stg_claims__claim_submission_attempts
+  description: 'TODO: Description for stg_claims__claim_submission_attempts'
+- name: stg_claims__claim_submission_methods
+  description: 'TODO: Description for stg_claims__claim_submission_methods'
+- name: stg_claims__claim_submission_types
+  description: 'TODO: Description for stg_claims__claim_submission_types'
+- name: stg_claims__claim_transaction_attempts
+  description: 'TODO: Description for stg_claims__claim_transaction_attempts'
+- name: stg_claims__coverage_limits
+  description: 'TODO: Description for stg_claims__coverage_limits'
+- name: stg_claims__coverage_limit_overrides
+  description: 'TODO: Description for stg_claims__coverage_limit_overrides'
+- name: stg_claims__invoices
+  description: 'TODO: Description for stg_claims__invoices'
+- name: stg_claims__invoice_line_items
+  description: 'TODO: Description for stg_claims__invoice_line_items'
+- name: stg_claims__patient_account_balances
+  description: 'TODO: Description for stg_claims__patient_account_balances'
+- name: stg_claims__patient_account_transactions
+  description: 'TODO: Description for stg_claims__patient_account_transactions'
+- name: stg_claims__patient_wallet_balances
+  description: 'TODO: Description for stg_claims__patient_wallet_balances'
+- name: stg_claims__patient_wallet_transactions
+  description: 'TODO: Description for stg_claims__patient_wallet_transactions'
+- name: stg_claims__payment_events
+  description: 'TODO: Description for stg_claims__payment_events'
+- name: stg_claims__provider_payment_transactions
+  description: 'TODO: Description for stg_claims__provider_payment_transactions'
+- name: stg_claims__refunds_hist
+  description: 'TODO: Description for stg_claims__refunds_hist'
+- name: stg_claims__refund_initiated_events
+  description: 'TODO: Description for stg_claims__refund_initiated_events'
+- name: stg_claims__refund_reasons
+  description: 'TODO: Description for stg_claims__refund_reasons'
+- name: stg_claims__settlement_batches
+  description: 'TODO: Description for stg_claims__settlement_batches'

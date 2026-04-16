@@ -1,0 +1,40 @@
+version: 2
+models:
+- name: int_outreach__attribution_analysis
+  description: 'TODO: Description for int_outreach__attribution_analysis'
+- name: int_outreach__campaign_daily
+  description: 'TODO: Description for int_outreach__campaign_daily'
+- name: int_outreach__campaign_performance
+  description: 'TODO: Description for int_outreach__campaign_performance'
+- name: int_outreach__campaign_roi
+  description: 'TODO: Description for int_outreach__campaign_roi'
+- name: int_outreach__channel_performance
+  description: 'TODO: Description for int_outreach__channel_performance'
+- name: int_outreach__coverage_discount_analysis
+  description: 'TODO: Description for int_outreach__coverage_discount_analysis'
+- name: int_outreach__creative_performance
+  description: 'TODO: Description for int_outreach__creative_performance'
+- name: int_outreach__email_performance
+  description: 'TODO: Description for int_outreach__email_performance'
+- name: int_outreach__funnel_analysis
+  description: 'TODO: Description for int_outreach__funnel_analysis'
+- name: int_outreach__health_campaign_effectiveness
+  description: 'TODO: Description for int_outreach__health_campaign_effectiveness'
+- name: int_outreach__patient_acquisition
+  description: 'TODO: Description for int_outreach__patient_acquisition'
+- name: int_outreach__patient_audience_segments
+  description: 'TODO: Description for int_outreach__patient_audience_segments'
+- name: int_outreach__patient_lifetime_value_by_acquisition
+  description: 'TODO: Description for int_outreach__patient_lifetime_value_by_acquisition'
+- name: int_outreach__patient_reactivation
+  description: 'TODO: Description for int_outreach__patient_reactivation'
+- name: int_outreach__push_performance
+  description: 'TODO: Description for int_outreach__push_performance'
+- name: int_outreach__retention_by_campaign
+  description: 'TODO: Description for int_outreach__retention_by_campaign'
+- name: int_outreach__sms_performance
+  description: 'TODO: Description for int_outreach__sms_performance'
+- name: int_outreach__spend_by_channel
+  description: 'TODO: Description for int_outreach__spend_by_channel'
+- name: int_outreach__spend_daily
+  description: 'TODO: Description for int_outreach__spend_daily'

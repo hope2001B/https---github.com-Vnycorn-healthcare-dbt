@@ -4,21 +4,21 @@
     
 
     create  table
-      "food_delivery"."dev"."fct_model_naming_conventions__dbt_tmp"
+      "healthcare"."dev"."fct_model_naming_conventions__dbt_tmp"
   
     as (
       -- all models with inappropriate (or lack of) pre-fix
 -- ensure dbt project has consistent naming conventions
 
 with all_graph_resources as (
-    select * from "food_delivery"."dev"."int_all_graph_resources"
+    select * from "healthcare"."dev"."int_all_graph_resources"
     where not is_excluded
     -- exclude required metricflow time spine
     and resource_name != 'metricflow_time_spine'
 ),
 
 naming_convention_prefixes as (
-    select * from "food_delivery"."dev"."stg_naming_convention_prefixes"
+    select * from "healthcare"."dev"."stg_naming_convention_prefixes"
     -- we order the CTE so that listagg returns values correctly sorted for some warehouses
     order by prefix_value
 ), 

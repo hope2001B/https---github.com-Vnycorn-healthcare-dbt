@@ -35,7 +35,7 @@ promo_usage as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['pc.promo_code_id']) }} as insurance_plan_sk,
+        {{ dbt_utils.generate_surrogate_key(['pc.code']) }} as insurance_plan_sk,
 
         pc.promo_code_id,
         pc.code as insurance_plan_code,

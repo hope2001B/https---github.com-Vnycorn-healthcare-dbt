@@ -4,21 +4,21 @@
     
 
     create  table
-      "food_delivery"."dev"."fct_test_directories__dbt_tmp"
+      "healthcare"."dev"."fct_test_directories__dbt_tmp"
   
     as (
       with
 
 resources as (
 
-    select * from "food_delivery"."dev"."int_all_graph_resources"
+    select * from "healthcare"."dev"."int_all_graph_resources"
     where not is_excluded
 
 ),
 
 relationships as (
 
-    select * from "food_delivery"."dev"."int_direct_relationships"
+    select * from "healthcare"."dev"."int_direct_relationships"
 
 ),
 

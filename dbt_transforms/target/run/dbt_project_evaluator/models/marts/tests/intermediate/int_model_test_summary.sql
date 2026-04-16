@@ -4,18 +4,18 @@
     
 
     create  table
-      "food_delivery"."dev"."int_model_test_summary__dbt_tmp"
+      "healthcare"."dev"."int_model_test_summary__dbt_tmp"
   
     as (
       with 
 
 all_graph_resources as (
-    select * from "food_delivery"."dev"."int_all_graph_resources"
+    select * from "healthcare"."dev"."int_all_graph_resources"
     where not is_excluded
 ),
 
 relationships as (
-    select * from "food_delivery"."dev"."int_direct_relationships"
+    select * from "healthcare"."dev"."int_direct_relationships"
 ),
 
 count_column_tests as (
@@ -56,7 +56,7 @@ count_column_constraints as (
             else 0
         end as constraint_not_null_count,
         constraints_count
-    from "food_delivery"."dev"."base_node_columns"
+    from "healthcare"."dev"."base_node_columns"
 
 ),
 

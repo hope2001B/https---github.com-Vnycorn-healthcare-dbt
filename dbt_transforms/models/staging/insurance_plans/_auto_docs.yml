@@ -1,0 +1,74 @@
+version: 2
+models:
+- name: stg_insurance_plans__benefits_catalog
+  description: 'TODO: Description for stg_insurance_plans__benefits_catalog'
+- name: stg_insurance_plans__benefits_catalog_hist
+  description: 'TODO: Description for stg_insurance_plans__benefits_catalog_hist'
+- name: stg_insurance_plans__benefits_tiers
+  description: 'TODO: Description for stg_insurance_plans__benefits_tiers'
+- name: stg_insurance_plans__coverage_discounts
+  description: 'TODO: Description for stg_insurance_plans__coverage_discounts'
+- name: stg_insurance_plans__coverage_discounts_hist
+  description: 'TODO: Description for stg_insurance_plans__coverage_discounts_hist'
+- name: stg_insurance_plans__coverage_rate_zones
+  description: 'TODO: Description for stg_insurance_plans__coverage_rate_zones'
+- name: stg_insurance_plans__coverage_tiers
+  description: 'TODO: Description for stg_insurance_plans__coverage_tiers'
+- name: stg_insurance_plans__coverage_types
+  description: 'TODO: Description for stg_insurance_plans__coverage_types'
+- name: stg_insurance_plans__coverage_zones
+  description: 'TODO: Description for stg_insurance_plans__coverage_zones'
+- name: stg_insurance_plans__deductible_thresholds
+  description: 'TODO: Description for stg_insurance_plans__deductible_thresholds'
+- name: stg_insurance_plans__limited_enrollment_periods
+  description: 'TODO: Description for stg_insurance_plans__limited_enrollment_periods'
+- name: stg_insurance_plans__limited_enrollment_periods_hist
+  description: 'TODO: Description for stg_insurance_plans__limited_enrollment_periods_hist'
+- name: stg_insurance_plans__member_referral_codes
+  description: 'TODO: Description for stg_insurance_plans__member_referral_codes'
+- name: stg_insurance_plans__member_referral_completions
+  description: 'TODO: Description for stg_insurance_plans__member_referral_completions'
+- name: stg_insurance_plans__member_referral_programs
+  description: 'TODO: Description for stg_insurance_plans__member_referral_programs'
+- name: stg_insurance_plans__member_referral_programs_hist
+  description: 'TODO: Description for stg_insurance_plans__member_referral_programs_hist'
+- name: stg_insurance_plans__new_member_benefits
+  description: 'TODO: Description for stg_insurance_plans__new_member_benefits'
+- name: stg_insurance_plans__new_member_promotions
+  description: 'TODO: Description for stg_insurance_plans__new_member_promotions'
+- name: stg_insurance_plans__open_enrollment_offers
+  description: 'TODO: Description for stg_insurance_plans__open_enrollment_offers'
+- name: stg_insurance_plans__plan_benefits
+  description: 'TODO: Description for stg_insurance_plans__plan_benefits'
+- name: stg_insurance_plans__plan_benefits_hist
+  description: 'TODO: Description for stg_insurance_plans__plan_benefits_hist'
+- name: stg_insurance_plans__plan_bundles
+  description: 'TODO: Description for stg_insurance_plans__plan_bundles'
+- name: stg_insurance_plans__plan_codes
+  description: 'TODO: Description for stg_insurance_plans__plan_codes'
+- name: stg_insurance_plans__plan_codes_hist
+  description: 'TODO: Description for stg_insurance_plans__plan_codes_hist'
+- name: stg_insurance_plans__plan_code_restrictions
+  description: 'TODO: Description for stg_insurance_plans__plan_code_restrictions'
+- name: stg_insurance_plans__plan_code_usage
+  description: 'TODO: Description for stg_insurance_plans__plan_code_usage'
+- name: stg_insurance_plans__plan_eligibility
+  description: 'TODO: Description for stg_insurance_plans__plan_eligibility'
+- name: stg_insurance_plans__plan_performance
+  description: 'TODO: Description for stg_insurance_plans__plan_performance'
+- name: stg_insurance_plans__plan_promotions
+  description: 'TODO: Description for stg_insurance_plans__plan_promotions'
+- name: stg_insurance_plans__plan_promotions_hist
+  description: 'TODO: Description for stg_insurance_plans__plan_promotions_hist'
+- name: stg_insurance_plans__plan_stacking_rules
+  description: 'TODO: Description for stg_insurance_plans__plan_stacking_rules'
+- name: stg_insurance_plans__premium_rates
+  description: 'TODO: Description for stg_insurance_plans__premium_rates'
+- name: stg_insurance_plans__premium_rates_hist
+  description: 'TODO: Description for stg_insurance_plans__premium_rates_hist'
+- name: stg_insurance_plans__premium_rate_history
+  description: 'TODO: Description for stg_insurance_plans__premium_rate_history'
+- name: stg_insurance_plans__wellness_rewards
+  description: 'TODO: Description for stg_insurance_plans__wellness_rewards'
+- name: stg_insurance_plans__wellness_rewards_hist
+  description: 'TODO: Description for stg_insurance_plans__wellness_rewards_hist'

@@ -1,0 +1,24 @@
+version: 2
+models:
+- name: stg_platform__ab_test_assignments
+  description: 'TODO: Description for stg_platform__ab_test_assignments'
+- name: stg_platform__claim_refund_reasons
+  description: 'TODO: Description for stg_platform__claim_refund_reasons'
+- name: stg_platform__feature_flags
+  description: 'TODO: Description for stg_platform__feature_flags'
+- name: stg_platform__healthcare_platform_fees
+  description: 'TODO: Description for stg_platform__healthcare_platform_fees'
+- name: stg_platform__healthcare_service_fee_tiers
+  description: 'TODO: Description for stg_platform__healthcare_service_fee_tiers'
+- name: stg_platform__issue_resolutions
+  description: 'TODO: Description for stg_platform__issue_resolutions'
+- name: stg_platform__patient_special_instructions
+  description: 'TODO: Description for stg_platform__patient_special_instructions'
+- name: stg_platform__patient_support_messages
+  description: 'TODO: Description for stg_platform__patient_support_messages'
+- name: stg_platform__platform_config
+  description: 'TODO: Description for stg_platform__platform_config'
+- name: stg_platform__platform_notifications
+  description: 'TODO: Description for stg_platform__platform_notifications'
+- name: stg_platform__real_time_metrics
+  description: 'TODO: Description for stg_platform__real_time_metrics'

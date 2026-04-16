@@ -1,0 +1,42 @@
+version: 2
+models:
+- name: int_agg__appointments_daily
+  description: 'TODO: Description for int_agg__appointments_daily'
+- name: int_agg__appointments_monthly
+  description: 'TODO: Description for int_agg__appointments_monthly'
+- name: int_agg__appointments_weekly
+  description: 'TODO: Description for int_agg__appointments_weekly'
+- name: int_agg__claims_revenue_daily
+  description: 'TODO: Description for int_agg__claims_revenue_daily'
+- name: int_agg__claims_revenue_monthly
+  description: 'TODO: Description for int_agg__claims_revenue_monthly'
+- name: int_agg__claims_revenue_weekly
+  description: 'TODO: Description for int_agg__claims_revenue_weekly'
+- name: int_agg__coverage_zone_daily
+  description: 'TODO: Description for int_agg__coverage_zone_daily'
+- name: int_agg__grievances_daily
+  description: 'TODO: Description for int_agg__grievances_daily'
+- name: int_agg__healthcare_platform_daily
+  description: 'TODO: Description for int_agg__healthcare_platform_daily'
+- name: int_agg__hospitals_daily
+  description: 'TODO: Description for int_agg__hospitals_daily'
+- name: int_agg__hospitals_weekly
+  description: 'TODO: Description for int_agg__hospitals_weekly'
+- name: int_agg__hospital_hourly_operations
+  description: 'TODO: Description for int_agg__hospital_hourly_operations'
+- name: int_agg__outreach_channel_daily
+  description: 'TODO: Description for int_agg__outreach_channel_daily'
+- name: int_agg__patients_daily
+  description: 'TODO: Description for int_agg__patients_daily'
+- name: int_agg__patients_monthly
+  description: 'TODO: Description for int_agg__patients_monthly'
+- name: int_agg__patients_weekly
+  description: 'TODO: Description for int_agg__patients_weekly'
+- name: int_agg__providers_daily
+  description: 'TODO: Description for int_agg__providers_daily'
+- name: int_agg__providers_weekly
+  description: 'TODO: Description for int_agg__providers_weekly'
+- name: int_agg__referrals_daily
+  description: 'TODO: Description for int_agg__referrals_daily'
+- name: int_agg__referrals_weekly
+  description: 'TODO: Description for int_agg__referrals_weekly'

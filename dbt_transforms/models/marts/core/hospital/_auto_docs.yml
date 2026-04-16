@@ -1,0 +1,51 @@
+version: 2
+models:
+- name: dim_medical_procedure
+  description: 'TODO: Description for dim_medical_procedure'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: dim_medical_specialty
+  description: 'TODO: Description for dim_medical_specialty'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_hospital_appointments
+  description: 'TODO: Description for fct_hospital_appointments'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_hospital_billing_rates
+  description: 'TODO: Description for fct_hospital_billing_rates'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_hospital_operating_hours
+  description: 'TODO: Description for fct_hospital_operating_hours'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_hospital_ratings
+  description: 'TODO: Description for fct_hospital_ratings'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_hospital_reviews
+  description: 'TODO: Description for fct_hospital_reviews'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique

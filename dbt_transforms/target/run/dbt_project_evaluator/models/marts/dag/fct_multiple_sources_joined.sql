@@ -4,7 +4,7 @@
     
 
     create  table
-      "food_delivery"."dev"."fct_multiple_sources_joined__dbt_tmp"
+      "healthcare"."dev"."fct_multiple_sources_joined__dbt_tmp"
   
     as (
       -- this model finds cases where a model references more than one source
@@ -12,7 +12,7 @@ with direct_source_relationships as (
     select distinct
         child,
         parent
-    from "food_delivery"."dev"."int_all_dag_relationships"
+    from "healthcare"."dev"."int_all_dag_relationships"
     where distance = 1
     and parent_resource_type = 'source'
     and not parent_is_excluded

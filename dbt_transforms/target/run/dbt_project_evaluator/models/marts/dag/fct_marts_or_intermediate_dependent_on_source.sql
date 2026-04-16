@@ -4,14 +4,14 @@
     
 
     create  table
-      "food_delivery"."dev"."fct_marts_or_intermediate_dependent_on_source__dbt_tmp"
+      "healthcare"."dev"."fct_marts_or_intermediate_dependent_on_source__dbt_tmp"
   
     as (
       -- cases where a marts/intermediate model directly references a raw source
 with direct_relationships as (
     select  
         *
-    from "food_delivery"."dev"."int_all_dag_relationships"
+    from "healthcare"."dev"."int_all_dag_relationships"
     where distance = 1
     and not parent_is_excluded
     and not child_is_excluded

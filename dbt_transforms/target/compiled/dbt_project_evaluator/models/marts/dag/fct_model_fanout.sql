@@ -1,7 +1,7 @@
 with all_dag_relationships as (
     select  
         *
-    from "food_delivery"."dev"."int_all_dag_relationships"
+    from "healthcare"."dev"."int_all_dag_relationships"
     where not parent_is_excluded
     and not child_is_excluded
 ),

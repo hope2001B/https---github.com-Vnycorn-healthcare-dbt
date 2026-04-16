@@ -3,7 +3,7 @@
 with direct_model_relationships as (
     select  
         *
-    from "food_delivery"."dev"."int_all_dag_relationships"
+    from "healthcare"."dev"."int_all_dag_relationships"
     where distance = 1
     and parent_resource_type = 'model'
     and child_resource_type = 'model'

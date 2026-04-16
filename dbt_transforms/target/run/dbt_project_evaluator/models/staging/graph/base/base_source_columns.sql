@@ -4,7 +4,7 @@
     
 
     create  table
-      "food_delivery"."dev"."base_source_columns__dbt_tmp"
+      "healthcare"."dev"."base_source_columns__dbt_tmp"
   
     as (
       

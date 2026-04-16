@@ -1,0 +1,34 @@
+version: 2
+models:
+- name: dq_customers_freshness
+  description: 'TODO: Description for dq_customers_freshness'
+- name: dq_deliveries_freshness
+  description: 'TODO: Description for dq_deliveries_freshness'
+- name: dq_drivers_freshness
+  description: 'TODO: Description for dq_drivers_freshness'
+- name: dq_eta_predictions_freshness
+  description: 'TODO: Description for dq_eta_predictions_freshness'
+- name: dq_freshness_hospitals
+  description: 'TODO: Description for dq_freshness_hospitals'
+- name: dq_incomplete_shifts_stale
+  description: 'TODO: Description for dq_incomplete_shifts_stale'
+- name: dq_orders_freshness
+  description: 'TODO: Description for dq_orders_freshness'
+- name: dq_payments_freshness
+  description: 'TODO: Description for dq_payments_freshness'
+- name: dq_pending_deliveries_stale
+  description: 'TODO: Description for dq_pending_deliveries_stale'
+- name: dq_pending_orders_stale
+  description: 'TODO: Description for dq_pending_orders_stale'
+- name: dq_pending_refunds_stale
+  description: 'TODO: Description for dq_pending_refunds_stale'
+- name: dq_ratings_freshness
+  description: 'TODO: Description for dq_ratings_freshness'
+- name: dq_restaurants_freshness
+  description: 'TODO: Description for dq_restaurants_freshness'
+- name: dq_shifts_freshness
+  description: 'TODO: Description for dq_shifts_freshness'
+- name: dq_tickets_freshness
+  description: 'TODO: Description for dq_tickets_freshness'
+- name: dq_unresolved_tickets_stale
+  description: 'TODO: Description for dq_unresolved_tickets_stale'

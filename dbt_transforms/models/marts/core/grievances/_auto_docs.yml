@@ -1,0 +1,43 @@
+version: 2
+models:
+- name: dim_grievance_category
+  description: 'TODO: Description for dim_grievance_category'
+  columns:
+  - name: category_sk
+    tests:
+    - not_null
+    - unique
+- name: fct_grievance_escalations
+  description: 'TODO: Description for fct_grievance_escalations'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_grievance_resolutions
+  description: 'TODO: Description for fct_grievance_resolutions'
+  columns:
+  - name: resolution_sk
+    tests:
+    - not_null
+    - unique
+- name: fct_grievance_tickets
+  description: 'TODO: Description for fct_grievance_tickets'
+  columns:
+  - name: ticket_sk
+    tests:
+    - not_null
+- name: fct_patient_ratings
+  description: 'TODO: Description for fct_patient_ratings'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_patient_satisfaction_surveys
+  description: 'TODO: Description for fct_patient_satisfaction_surveys'
+  columns:
+  - name: csat_survey_sk
+    tests:
+    - not_null
+    - unique

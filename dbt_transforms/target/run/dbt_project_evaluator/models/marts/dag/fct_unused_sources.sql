@@ -4,7 +4,7 @@
     
 
     create  table
-      "food_delivery"."dev"."fct_unused_sources__dbt_tmp"
+      "healthcare"."dev"."fct_unused_sources__dbt_tmp"
   
     as (
       -- this model finds cases where a source has no children
@@ -12,7 +12,7 @@
 with source_relationships as (
     select  
         *
-    from "food_delivery"."dev"."int_all_dag_relationships"
+    from "healthcare"."dev"."int_all_dag_relationships"
     where parent_resource_type = 'source'
     and not parent_is_excluded
     and not child_is_excluded

@@ -4,13 +4,13 @@
     
 
     create  table
-      "food_delivery"."dev"."fct_chained_views_dependencies__dbt_tmp"
+      "healthcare"."dev"."fct_chained_views_dependencies__dbt_tmp"
   
     as (
       with all_relationships as (
     select  
         *
-    from "food_delivery"."dev"."int_all_dag_relationships"
+    from "healthcare"."dev"."int_all_dag_relationships"
     where distance <> 0
     and not parent_is_excluded
     and not child_is_excluded

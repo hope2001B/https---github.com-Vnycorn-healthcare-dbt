@@ -4,13 +4,13 @@
     
 
     create  table
-      "food_delivery"."dev"."fct_test_coverage__dbt_tmp"
+      "healthcare"."dev"."fct_test_coverage__dbt_tmp"
   
     as (
       with
 
 test_counts as (
-    select * from "food_delivery"."dev"."int_model_test_summary"
+    select * from "healthcare"."dev"."int_model_test_summary"
     where resource_type = 'model'
 ),
 

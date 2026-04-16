@@ -1,0 +1,12 @@
+version: 2
+models:
+- name: int_insurance_pricing__coverage_discount_effectiveness
+  description: 'TODO: Description for int_insurance_pricing__coverage_discount_effectiveness'
+- name: int_insurance_pricing__healthcare_service_fee_analysis
+  description: 'TODO: Description for int_insurance_pricing__healthcare_service_fee_analysis'
+- name: int_insurance_pricing__plan_price_comparison
+  description: 'TODO: Description for int_insurance_pricing__plan_price_comparison'
+- name: int_insurance_pricing__premium_fee_composition
+  description: 'TODO: Description for int_insurance_pricing__premium_fee_composition'
+- name: int_insurance_pricing__premium_price_elasticity
+  description: 'TODO: Description for int_insurance_pricing__premium_price_elasticity'

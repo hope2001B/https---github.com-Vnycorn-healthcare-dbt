@@ -1,0 +1,37 @@
+version: 2
+models:
+- name: bridge_appointment_procedures
+  description: 'TODO: Description for bridge_appointment_procedures'
+  columns:
+  - name: encounter_item_sk
+    tests:
+    - not_null
+    - unique
+- name: bridge_hospital_locations
+  description: 'TODO: Description for bridge_hospital_locations'
+  columns:
+  - name: facility_location_sk
+    tests:
+    - not_null
+    - unique
+- name: bridge_hospital_specialties
+  description: 'TODO: Description for bridge_hospital_specialties'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: bridge_patient_addresses
+  description: 'TODO: Description for bridge_patient_addresses'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: bridge_provider_coverage_zones
+  description: 'TODO: Description for bridge_provider_coverage_zones'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique

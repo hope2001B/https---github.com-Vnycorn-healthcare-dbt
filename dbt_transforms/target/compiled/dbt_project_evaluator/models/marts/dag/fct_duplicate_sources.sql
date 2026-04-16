@@ -6,7 +6,7 @@ with sources as (
             when database is NULL then schema || '.' || identifier 
             else database || '.' || schema || '.' || identifier 
         end as source_db_location 
-    from "food_delivery"."dev"."int_all_graph_resources"
+    from "healthcare"."dev"."int_all_graph_resources"
     where resource_type = 'source'
     and not is_excluded
     -- we order the CTE so that listagg returns values correctly sorted for some warehouses

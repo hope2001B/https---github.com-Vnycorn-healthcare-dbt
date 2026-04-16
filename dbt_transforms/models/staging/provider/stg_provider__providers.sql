@@ -16,7 +16,7 @@ renamed as (
         first_delivery_date as hire_date,
         null::boolean as is_active,
         null::boolean as is_accepting_patients,
-        null::varchar as status,
+        'Active'::varchar as status,
         null::numeric as rating_average,
         null::integer as total_encounters,
         null::numeric as total_earnings,

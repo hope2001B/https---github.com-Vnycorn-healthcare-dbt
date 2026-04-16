@@ -1,0 +1,20 @@
+version: 2
+models:
+- name: int_appointments__appointment_fraud_detection
+  description: 'TODO: Description for int_appointments__appointment_fraud_detection'
+- name: int_appointments__appointment_refund_analysis
+  description: 'TODO: Description for int_appointments__appointment_refund_analysis'
+- name: int_appointments__appointment_sla_tracking
+  description: 'TODO: Description for int_appointments__appointment_sla_tracking'
+- name: int_appointments__appointment_support_tickets
+  description: 'TODO: Description for int_appointments__appointment_support_tickets'
+- name: int_appointments__insurance_subscription_analysis
+  description: 'TODO: Description for int_appointments__insurance_subscription_analysis'
+- name: int_appointments__notification_driven_bookings
+  description: 'TODO: Description for int_appointments__notification_driven_bookings'
+- name: int_appointments__rating_analysis
+  description: 'TODO: Description for int_appointments__rating_analysis'
+- name: int_appointments__repeat_visit_analysis
+  description: 'TODO: Description for int_appointments__repeat_visit_analysis'
+- name: int_appointments__with_claims
+  description: 'TODO: Description for int_appointments__with_claims'

@@ -1,0 +1,30 @@
+version: 2
+models:
+- name: fct_appointment_events
+  description: 'TODO: Description for fct_appointment_events'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_app_events
+  description: 'TODO: Description for fct_app_events'
+  columns:
+  - name: event_sk
+    tests:
+    - not_null
+    - unique
+- name: fct_patient_portal_sessions_events
+  description: 'TODO: Description for fct_patient_portal_sessions_events'
+  columns:
+  - name: session_sk
+    tests:
+    - not_null
+    - unique
+- name: fct_patient_search_queries
+  description: 'TODO: Description for fct_patient_search_queries'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique

@@ -1,0 +1,88 @@
+version: 2
+models:
+- name: stg_analytics__api_call_events
+  description: 'TODO: Description for stg_analytics__api_call_events'
+- name: stg_analytics__app_events
+  description: 'TODO: Description for stg_analytics__app_events'
+- name: stg_analytics__app_events_hist
+  description: 'TODO: Description for stg_analytics__app_events_hist'
+- name: stg_analytics__attribution_events
+  description: 'TODO: Description for stg_analytics__attribution_events'
+- name: stg_analytics__attribution_events_hist
+  description: 'TODO: Description for stg_analytics__attribution_events_hist'
+- name: stg_analytics__attribution_models
+  description: 'TODO: Description for stg_analytics__attribution_models'
+- name: stg_analytics__click_events
+  description: 'TODO: Description for stg_analytics__click_events'
+- name: stg_analytics__click_streams
+  description: 'TODO: Description for stg_analytics__click_streams'
+- name: stg_analytics__cross_domain_events
+  description: 'TODO: Description for stg_analytics__cross_domain_events'
+- name: stg_analytics__event_properties
+  description: 'TODO: Description for stg_analytics__event_properties'
+- name: stg_analytics__event_types
+  description: 'TODO: Description for stg_analytics__event_types'
+- name: stg_analytics__experiments
+  description: 'TODO: Description for stg_analytics__experiments'
+- name: stg_analytics__experiments_hist
+  description: 'TODO: Description for stg_analytics__experiments_hist'
+- name: stg_analytics__experiment_results
+  description: 'TODO: Description for stg_analytics__experiment_results'
+- name: stg_analytics__experiment_results_hist
+  description: 'TODO: Description for stg_analytics__experiment_results_hist'
+- name: stg_analytics__experiment_variants
+  description: 'TODO: Description for stg_analytics__experiment_variants'
+- name: stg_analytics__feature_flags
+  description: 'TODO: Description for stg_analytics__feature_flags'
+- name: stg_analytics__feature_flags_hist
+  description: 'TODO: Description for stg_analytics__feature_flags_hist'
+- name: stg_analytics__filter_usage
+  description: 'TODO: Description for stg_analytics__filter_usage'
+- name: stg_analytics__flag_assignments
+  description: 'TODO: Description for stg_analytics__flag_assignments'
+- name: stg_analytics__healthcare_events
+  description: 'TODO: Description for stg_analytics__healthcare_events'
+- name: stg_analytics__page_views
+  description: 'TODO: Description for stg_analytics__page_views'
+- name: stg_analytics__page_views_hist
+  description: 'TODO: Description for stg_analytics__page_views_hist'
+- name: stg_analytics__patient_conversion_funnels
+  description: 'TODO: Description for stg_analytics__patient_conversion_funnels'
+- name: stg_analytics__patient_conversion_funnels_hist
+  description: 'TODO: Description for stg_analytics__patient_conversion_funnels_hist'
+- name: stg_analytics__patient_funnel_completions
+  description: 'TODO: Description for stg_analytics__patient_funnel_completions'
+- name: stg_analytics__patient_funnel_steps
+  description: 'TODO: Description for stg_analytics__patient_funnel_steps'
+- name: stg_analytics__patient_journeys
+  description: 'TODO: Description for stg_analytics__patient_journeys'
+- name: stg_analytics__patient_journeys_hist
+  description: 'TODO: Description for stg_analytics__patient_journeys_hist'
+- name: stg_analytics__patient_journey_touchpoints
+  description: 'TODO: Description for stg_analytics__patient_journey_touchpoints'
+- name: stg_analytics__pipeline_runs
+  description: 'TODO: Description for stg_analytics__pipeline_runs'
+- name: stg_analytics__screen_views
+  description: 'TODO: Description for stg_analytics__screen_views'
+- name: stg_analytics__search_filters
+  description: 'TODO: Description for stg_analytics__search_filters'
+- name: stg_analytics__search_queries
+  description: 'TODO: Description for stg_analytics__search_queries'
+- name: stg_analytics__search_queries_hist
+  description: 'TODO: Description for stg_analytics__search_queries_hist'
+- name: stg_analytics__search_rankings
+  description: 'TODO: Description for stg_analytics__search_rankings'
+- name: stg_analytics__search_rankings_hist
+  description: 'TODO: Description for stg_analytics__search_rankings_hist'
+- name: stg_analytics__search_results
+  description: 'TODO: Description for stg_analytics__search_results'
+- name: stg_analytics__session_data
+  description: 'TODO: Description for stg_analytics__session_data'
+- name: stg_analytics__session_data_hist
+  description: 'TODO: Description for stg_analytics__session_data_hist'
+- name: stg_analytics__session_events
+  description: 'TODO: Description for stg_analytics__session_events'
+- name: stg_analytics__tap_events
+  description: 'TODO: Description for stg_analytics__tap_events'
+- name: stg_analytics__view_durations
+  description: 'TODO: Description for stg_analytics__view_durations'

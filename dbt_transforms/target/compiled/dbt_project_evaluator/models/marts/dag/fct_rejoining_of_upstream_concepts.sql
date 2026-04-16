@@ -1,7 +1,7 @@
 with all_relationships as (
     select  
         *
-    from "food_delivery"."dev"."int_all_dag_relationships"
+    from "healthcare"."dev"."int_all_dag_relationships"
     where parent_resource_type not in ('exposure', 'metric')
     and child_resource_type not in ('exposure', 'metric')
     and not parent_is_excluded

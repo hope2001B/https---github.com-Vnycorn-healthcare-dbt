@@ -1,7 +1,7 @@
 with
 
 tests as (
-    select * from "food_delivery"."dev"."int_model_test_summary"
+    select * from "healthcare"."dev"."int_model_test_summary"
     where resource_type in
     (
         'model'

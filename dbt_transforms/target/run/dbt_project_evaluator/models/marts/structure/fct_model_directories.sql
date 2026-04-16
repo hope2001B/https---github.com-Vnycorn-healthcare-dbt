@@ -4,7 +4,7 @@
     
 
     create  table
-      "food_delivery"."dev"."fct_model_directories__dbt_tmp"
+      "healthcare"."dev"."fct_model_directories__dbt_tmp"
   
     as (
       -- This model finds all cases where a model is NOT in the appropriate subdirectory:
@@ -13,16 +13,16 @@
 
  
 with all_graph_resources as (
-    select * from "food_delivery"."dev"."int_all_graph_resources"
+    select * from "healthcare"."dev"."int_all_graph_resources"
     where not is_excluded
 ),
 
 folders as (
-    select * from "food_delivery"."dev"."stg_naming_convention_folders"
+    select * from "healthcare"."dev"."stg_naming_convention_folders"
 ), 
 
 all_dag_relationships as (
-    select * from "food_delivery"."dev"."int_all_dag_relationships"
+    select * from "healthcare"."dev"."int_all_dag_relationships"
     where not child_is_excluded
 ),
 

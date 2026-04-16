@@ -1,0 +1,271 @@
+version: 2
+models:
+- name: agg_campaign_daily
+  description: 'TODO: Description for agg_campaign_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_campaign_monthly
+  description: 'TODO: Description for agg_campaign_monthly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_campaign_performance
+  description: 'TODO: Description for agg_campaign_performance'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_campaign_weekly
+  description: 'TODO: Description for agg_campaign_weekly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_channel_attribution
+  description: 'TODO: Description for agg_channel_attribution'
+  columns:
+  - name: channel_attribution_sk
+    tests:
+    - not_null
+    - unique
+- name: agg_channel_daily
+  description: 'TODO: Description for agg_channel_daily'
+  columns:
+  - name: channel_daily_sk
+    tests:
+    - not_null
+- name: agg_channel_monthly
+  description: 'TODO: Description for agg_channel_monthly'
+  columns:
+  - name: channel_monthly_sk
+    tests:
+    - not_null
+    - unique
+- name: agg_email_campaign_performance
+  description: 'TODO: Description for agg_email_campaign_performance'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_email_daily
+  description: 'TODO: Description for agg_email_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_insurance_benefit_by_type
+  description: 'TODO: Description for agg_insurance_benefit_by_type'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_insurance_benefit_daily
+  description: 'TODO: Description for agg_insurance_benefit_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_insurance_plan_daily
+  description: 'TODO: Description for agg_insurance_plan_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_insurance_plan_effectiveness
+  description: 'TODO: Description for agg_insurance_plan_effectiveness'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_outreach_roi_monthly
+  description: 'TODO: Description for agg_outreach_roi_monthly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_outreach_spend_daily
+  description: 'TODO: Description for agg_outreach_spend_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_outreach_spend_monthly
+  description: 'TODO: Description for agg_outreach_spend_monthly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_outreach_summary_daily
+  description: 'TODO: Description for agg_outreach_summary_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_patient_acquisition_by_campaign
+  description: 'TODO: Description for agg_patient_acquisition_by_campaign'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_patient_acquisition_by_channel
+  description: 'TODO: Description for agg_patient_acquisition_by_channel'
+  columns:
+  - name: acquisition_channel_sk
+    tests:
+    - not_null
+    - unique
+- name: agg_patient_acquisition_daily
+  description: 'TODO: Description for agg_patient_acquisition_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_patient_funnel_daily
+  description: 'TODO: Description for agg_patient_funnel_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_patient_lifetime_value_by_channel
+  description: 'TODO: Description for agg_patient_lifetime_value_by_channel'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_patient_retention_by_campaign
+  description: 'TODO: Description for agg_patient_retention_by_campaign'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_push_daily
+  description: 'TODO: Description for agg_push_daily'
+  columns:
+  - name: push_daily_sk
+    tests:
+    - not_null
+    - unique
+- name: agg_referral_daily
+  description: 'TODO: Description for agg_referral_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_referral_performance
+  description: 'TODO: Description for agg_referral_performance'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_sms_daily
+  description: 'TODO: Description for agg_sms_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: dim_campaign
+  description: 'TODO: Description for dim_campaign'
+  columns:
+  - name: campaign_sk
+    tests:
+    - not_null
+    - unique
+- name: dim_insurance_benefit_type
+  description: 'TODO: Description for dim_insurance_benefit_type'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: dim_outreach_channel
+  description: 'TODO: Description for dim_outreach_channel'
+  columns:
+  - name: channel_sk
+    tests:
+    - not_null
+- name: fct_campaign_clicks
+  description: 'TODO: Description for fct_campaign_clicks'
+  columns:
+  - name: click_sk
+    tests:
+    - not_null
+- name: fct_campaign_conversions
+  description: 'TODO: Description for fct_campaign_conversions'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_campaign_impressions
+  description: 'TODO: Description for fct_campaign_impressions'
+  columns:
+  - name: impression_sk
+    tests:
+    - not_null
+- name: fct_email_engagement
+  description: 'TODO: Description for fct_email_engagement'
+  columns:
+  - name: engagement_sk
+    tests:
+    - not_null
+    - unique
+- name: fct_email_sends
+  description: 'TODO: Description for fct_email_sends'
+  columns:
+  - name: email_send_sk
+    tests:
+    - not_null
+    - unique
+- name: fct_insurance_plan_usage
+  description: 'TODO: Description for fct_insurance_plan_usage'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_push_engagement
+  description: 'TODO: Description for fct_push_engagement'
+  columns:
+  - name: push_engagement_sk
+    tests:
+    - not_null
+    - unique
+- name: fct_referrals_outreach
+  description: 'TODO: Description for fct_referrals_outreach'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_sms_engagement
+  description: 'TODO: Description for fct_sms_engagement'
+  columns:
+  - name: sms_engagement_sk
+    tests:
+    - not_null
+    - unique

@@ -1,0 +1,58 @@
+version: 2
+models:
+- name: dq_billing_rate_errors
+  description: 'TODO: Description for dq_billing_rate_errors'
+- name: dq_commission_rate_range
+  description: 'TODO: Description for dq_commission_rate_range'
+- name: dq_coordinates_range
+  description: 'TODO: Description for dq_coordinates_range'
+- name: dq_currency_valid
+  description: 'TODO: Description for dq_currency_valid'
+- name: dq_customer_age_range
+  description: 'TODO: Description for dq_customer_age_range'
+- name: dq_date_range_valid
+  description: 'TODO: Description for dq_date_range_valid'
+- name: dq_delivery_distance_range
+  description: 'TODO: Description for dq_delivery_distance_range'
+- name: dq_delivery_status_valid
+  description: 'TODO: Description for dq_delivery_status_valid'
+- name: dq_delivery_time_range
+  description: 'TODO: Description for dq_delivery_time_range'
+- name: dq_discount_range
+  description: 'TODO: Description for dq_discount_range'
+- name: dq_driver_rating_range
+  description: 'TODO: Description for dq_driver_rating_range'
+- name: dq_earnings_range
+  description: 'TODO: Description for dq_earnings_range'
+- name: dq_email_format
+  description: 'TODO: Description for dq_email_format'
+- name: dq_eta_accuracy_range
+  description: 'TODO: Description for dq_eta_accuracy_range'
+- name: dq_fee_percentage_range
+  description: 'TODO: Description for dq_fee_percentage_range'
+- name: dq_invalid_appointment_quantities
+  description: 'TODO: Description for dq_invalid_appointment_quantities'
+- name: dq_order_amount_range
+  description: 'TODO: Description for dq_order_amount_range'
+- name: dq_order_status_valid
+  description: 'TODO: Description for dq_order_status_valid'
+- name: dq_payment_status_valid
+  description: 'TODO: Description for dq_payment_status_valid'
+- name: dq_phone_format
+  description: 'TODO: Description for dq_phone_format'
+- name: dq_price_range_valid
+  description: 'TODO: Description for dq_price_range_valid'
+- name: dq_provider_rating_anomalies
+  description: 'TODO: Description for dq_provider_rating_anomalies'
+- name: dq_quantity_range
+  description: 'TODO: Description for dq_quantity_range'
+- name: dq_rating_value_range
+  description: 'TODO: Description for dq_rating_value_range'
+- name: dq_restaurant_rating_range
+  description: 'TODO: Description for dq_restaurant_rating_range'
+- name: dq_risk_score_range
+  description: 'TODO: Description for dq_risk_score_range'
+- name: dq_shift_duration_range
+  description: 'TODO: Description for dq_shift_duration_range'
+- name: dq_tip_percentage_range
+  description: 'TODO: Description for dq_tip_percentage_range'

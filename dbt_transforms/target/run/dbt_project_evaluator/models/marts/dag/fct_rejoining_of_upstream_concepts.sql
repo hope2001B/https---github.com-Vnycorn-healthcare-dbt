@@ -4,13 +4,13 @@
     
 
     create  table
-      "food_delivery"."dev"."fct_rejoining_of_upstream_concepts__dbt_tmp"
+      "healthcare"."dev"."fct_rejoining_of_upstream_concepts__dbt_tmp"
   
     as (
       with all_relationships as (
     select  
         *
-    from "food_delivery"."dev"."int_all_dag_relationships"
+    from "healthcare"."dev"."int_all_dag_relationships"
     where parent_resource_type not in ('exposure', 'metric')
     and child_resource_type not in ('exposure', 'metric')
     and not parent_is_excluded

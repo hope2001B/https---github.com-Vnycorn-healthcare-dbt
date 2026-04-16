@@ -1,0 +1,28 @@
+version: 2
+models:
+- name: int_grievances__by_category
+  description: 'TODO: Description for int_grievances__by_category'
+- name: int_grievances__by_channel
+  description: 'TODO: Description for int_grievances__by_channel'
+- name: int_grievances__compensation_analysis
+  description: 'TODO: Description for int_grievances__compensation_analysis'
+- name: int_grievances__daily_summary
+  description: 'TODO: Description for int_grievances__daily_summary'
+- name: int_grievances__escalation_analysis
+  description: 'TODO: Description for int_grievances__escalation_analysis'
+- name: int_grievances__grievance_summary
+  description: 'TODO: Description for int_grievances__grievance_summary'
+- name: int_grievances__patient_satisfaction_analysis
+  description: 'TODO: Description for int_grievances__patient_satisfaction_analysis'
+- name: int_grievances__repeat_contacts
+  description: 'TODO: Description for int_grievances__repeat_contacts'
+- name: int_grievances__resolution_metrics
+  description: 'TODO: Description for int_grievances__resolution_metrics'
+- name: int_grievances__sla_compliance
+  description: 'TODO: Description for int_grievances__sla_compliance'
+- name: int_grievances__staff_performance
+  description: 'TODO: Description for int_grievances__staff_performance'
+- name: int_grievances__tickets_enriched
+  description: 'TODO: Description for int_grievances__tickets_enriched'
+- name: int_grievances__ticket_volume_trends
+  description: 'TODO: Description for int_grievances__ticket_volume_trends'

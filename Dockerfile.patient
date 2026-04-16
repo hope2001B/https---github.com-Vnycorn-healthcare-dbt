@@ -10,7 +10,8 @@ RUN pip install --no-cache-dir dbt-duckdb fastapi uvicorn
 # Set up app directory
 WORKDIR /app
 
-# Copy only the patient-related dbt transforms
+# Copy application code
+COPY api/ /app/api/
 COPY dbt_transforms/ /app/dbt_transforms/
 COPY database/ /app/database/
 
@@ -18,8 +19,8 @@ COPY database/ /app/database/
 WORKDIR /app/dbt_transforms
 RUN dbt deps
 
-# Default working directory
-WORKDIR /app/dbt_transforms
+# Default working directory to the project root
+WORKDIR /app
 
 # Run FastAPI service on port 8001
 CMD ["uvicorn", "api.patient_service:app", "--host", "0.0.0.0", "--port", "8001"]

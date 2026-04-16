@@ -2,7 +2,7 @@
 with direct_model_relationships as (
     select  
         *
-    from "food_delivery"."dev"."int_all_dag_relationships"
+    from "healthcare"."dev"."int_all_dag_relationships"
     where parent_resource_type in ('model', 'snapshot')
     and child_resource_type in ('model', 'snapshot')
     and not parent_is_excluded

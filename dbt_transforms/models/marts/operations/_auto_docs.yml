@@ -1,0 +1,198 @@
+version: 2
+models:
+- name: agg_batch_appointments_daily
+  description: 'TODO: Description for agg_batch_appointments_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_cancellation_by_reason
+  description: 'TODO: Description for agg_cancellation_by_reason'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_cancellation_daily
+  description: 'TODO: Description for agg_cancellation_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_care_pathway_efficiency_daily
+  description: 'TODO: Description for agg_care_pathway_efficiency_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_encounter_by_hour
+  description: 'TODO: Description for agg_encounter_by_hour'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_encounter_by_service_area
+  description: 'TODO: Description for agg_encounter_by_service_area'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_encounter_daily
+  description: 'TODO: Description for agg_encounter_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_encounter_monthly
+  description: 'TODO: Description for agg_encounter_monthly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_encounter_weekly
+  description: 'TODO: Description for agg_encounter_weekly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_external_factors_impact_daily
+  description: 'TODO: Description for agg_external_factors_impact_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_facility_intake_daily
+  description: 'TODO: Description for agg_facility_intake_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_operational_summary_daily
+  description: 'TODO: Description for agg_operational_summary_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_provider_assignment_daily
+  description: 'TODO: Description for agg_provider_assignment_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_provider_daily
+  description: 'TODO: Description for agg_provider_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_provider_monthly
+  description: 'TODO: Description for agg_provider_monthly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_provider_utilization_daily
+  description: 'TODO: Description for agg_provider_utilization_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_provider_weekly
+  description: 'TODO: Description for agg_provider_weekly'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_sla_by_service_area
+  description: 'TODO: Description for agg_sla_by_service_area'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_sla_daily
+  description: 'TODO: Description for agg_sla_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: agg_wait_time_accuracy_daily
+  description: 'TODO: Description for agg_wait_time_accuracy_daily'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: dim_cancellation_reason
+  description: 'TODO: Description for dim_cancellation_reason'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: dim_referral_transport_type
+  description: 'TODO: Description for dim_referral_transport_type'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_appointments_operations
+  description: 'TODO: Description for fct_appointments_operations'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_appointment_fulfillment
+  description: 'TODO: Description for fct_appointment_fulfillment'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_appointment_performance
+  description: 'TODO: Description for fct_appointment_performance'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_hospital_operations
+  description: 'TODO: Description for fct_hospital_operations'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_provider_utilization
+  description: 'TODO: Description for fct_provider_utilization'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique
+- name: fct_sla_violations
+  description: 'TODO: Description for fct_sla_violations'
+  columns:
+  - name: stub_col
+    tests:
+    - not_null
+    - unique

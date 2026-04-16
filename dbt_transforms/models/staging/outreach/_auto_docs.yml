@@ -1,0 +1,64 @@
+version: 2
+models:
+- name: stg_outreach__campaign_clicks
+  description: 'TODO: Description for stg_outreach__campaign_clicks'
+- name: stg_outreach__campaign_conversions
+  description: 'TODO: Description for stg_outreach__campaign_conversions'
+- name: stg_outreach__campaign_creatives
+  description: 'TODO: Description for stg_outreach__campaign_creatives'
+- name: stg_outreach__campaign_creatives_hist
+  description: 'TODO: Description for stg_outreach__campaign_creatives_hist'
+- name: stg_outreach__campaign_groups
+  description: 'TODO: Description for stg_outreach__campaign_groups'
+- name: stg_outreach__campaign_groups_hist
+  description: 'TODO: Description for stg_outreach__campaign_groups_hist'
+- name: stg_outreach__campaign_impressions
+  description: 'TODO: Description for stg_outreach__campaign_impressions'
+- name: stg_outreach__channel_attribution
+  description: 'TODO: Description for stg_outreach__channel_attribution'
+- name: stg_outreach__channel_attribution_hist
+  description: 'TODO: Description for stg_outreach__channel_attribution_hist'
+- name: stg_outreach__email_campaigns
+  description: 'TODO: Description for stg_outreach__email_campaigns'
+- name: stg_outreach__email_campaigns_hist
+  description: 'TODO: Description for stg_outreach__email_campaigns_hist'
+- name: stg_outreach__email_clicks
+  description: 'TODO: Description for stg_outreach__email_clicks'
+- name: stg_outreach__email_opens
+  description: 'TODO: Description for stg_outreach__email_opens'
+- name: stg_outreach__email_sends
+  description: 'TODO: Description for stg_outreach__email_sends'
+- name: stg_outreach__health_awareness_campaigns
+  description: 'TODO: Description for stg_outreach__health_awareness_campaigns'
+- name: stg_outreach__health_awareness_campaigns_hist
+  description: 'TODO: Description for stg_outreach__health_awareness_campaigns_hist'
+- name: stg_outreach__outreach_campaigns
+  description: 'TODO: Description for stg_outreach__outreach_campaigns'
+- name: stg_outreach__outreach_channels
+  description: 'TODO: Description for stg_outreach__outreach_channels'
+- name: stg_outreach__outreach_response_events
+  description: 'TODO: Description for stg_outreach__outreach_response_events'
+- name: stg_outreach__patient_audience_segments
+  description: 'TODO: Description for stg_outreach__patient_audience_segments'
+- name: stg_outreach__patient_audience_segments_hist
+  description: 'TODO: Description for stg_outreach__patient_audience_segments_hist'
+- name: stg_outreach__patient_audience_targeting
+  description: 'TODO: Description for stg_outreach__patient_audience_targeting'
+- name: stg_outreach__patient_conversion_events
+  description: 'TODO: Description for stg_outreach__patient_conversion_events'
+- name: stg_outreach__push_notifications
+  description: 'TODO: Description for stg_outreach__push_notifications'
+- name: stg_outreach__push_notifications_hist
+  description: 'TODO: Description for stg_outreach__push_notifications_hist'
+- name: stg_outreach__push_opens
+  description: 'TODO: Description for stg_outreach__push_opens'
+- name: stg_outreach__push_sends
+  description: 'TODO: Description for stg_outreach__push_sends'
+- name: stg_outreach__sms_campaigns
+  description: 'TODO: Description for stg_outreach__sms_campaigns'
+- name: stg_outreach__sms_campaigns_hist
+  description: 'TODO: Description for stg_outreach__sms_campaigns_hist'
+- name: stg_outreach__sms_responses
+  description: 'TODO: Description for stg_outreach__sms_responses'
+- name: stg_outreach__sms_sends
+  description: 'TODO: Description for stg_outreach__sms_sends'
