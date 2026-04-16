@@ -27,13 +27,13 @@ weekly_encounters as (
         extract(week from created_at) as iso_week_number,
 
         -- Volume metrics
-        count(distinct order_id) as total_orders,
-        count(distinct driver_id) as unique_providers,
-        count(distinct order_id) as unique_encounters,
+        count(distinct appointment_id) as total_orders,
+        count(distinct provider_id) as unique_providers,
+        count(distinct appointment_id) as unique_encounters,
 
         -- Status breakdown
-        count(distinct case when status = 'completed' then order_id end) as completed_encounters,
-        count(distinct case when status = 'cancelled' then order_id end) as cancelled_encounters,
+        count(distinct case when status = 'completed' then appointment_id end) as completed_encounters,
+        count(distinct case when status = 'cancelled' then appointment_id end) as cancelled_encounters,
 
         -- Duration metrics
         avg(case when status = 'completed' then actual_duration_minutes end) as avg_actual_duration_minutes,
@@ -55,24 +55,24 @@ weekly_encounters as (
         count(distinct case
             when status = 'completed'
                 and actual_duration_minutes <= estimated_duration_minutes
-            then order_id
+            then appointment_id
         end) as on_time_encounters,
 
         -- Rates
         {{ safe_divide_pct(
-            'count(distinct case when status = \'completed\' and actual_duration_minutes <= estimated_duration_minutes then order_id end)',
-            'count(distinct case when status = \'completed\' then order_id end)'
+            'count(distinct case when status = \'completed\' and actual_duration_minutes <= estimated_duration_minutes then appointment_id end)',
+            'count(distinct case when status = \'completed\' then appointment_id end)'
         ) }} as on_time_rate_pct,
         {{ safe_divide_pct(
-            'count(distinct case when status = \'completed\' then order_id end)',
-            'count(distinct order_id)'
+            'count(distinct case when status = \'completed\' then appointment_id end)',
+            'count(distinct appointment_id)'
         ) }} as completion_rate_pct,
 
         -- Daily averages within the week
-        {{ safe_divide('count(distinct order_id)', 'count(distinct date(created_at))') }} as avg_daily_encounters,
+        {{ safe_divide('count(distinct appointment_id)', 'count(distinct date(created_at))') }} as avg_daily_encounters,
 
         -- provider utilization
-        {{ safe_divide('count(distinct order_id)', 'count(distinct driver_id)') }} as avg_encounters_per_provider,
+        {{ safe_divide('count(distinct appointment_id)', 'count(distinct provider_id)') }} as avg_encounters_per_provider,
 
         -- Active days
         count(distinct date(created_at)) as active_days

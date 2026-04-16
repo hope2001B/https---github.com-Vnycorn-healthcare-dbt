@@ -7,7 +7,7 @@
 
 with claims as (
     select
-        order_item_id,
+        claim_id,
         adjustment_amount,
         billed_amount
     from {{ ref('stg_claims__claims') }}
@@ -15,16 +15,16 @@ with claims as (
 
 claim_procedure_totals as (
     select
-        menu_item_id,                                   -- fixed: shared key between claim_line_items and claims
+        claim_line_id,                                   -- fixed: shared key between claim_line_items and claims
         sum(line_billed_amount) as calculated_subtotal,
         count(*) as procedure_count
     from {{ ref('stg_claims__claim_line_items') }}
-    group by menu_item_id
+    group by claim_line_id
 ),
 
 subtotal_comparison as (
     select
-        c.order_item_id,
+        c.claim_id,
         c.adjustment_amount as recorded_subtotal,
         cpt.calculated_subtotal,
         cpt.procedure_count,
@@ -36,7 +36,7 @@ subtotal_comparison as (
         end as pct_difference
     from claims c
     inner join claim_procedure_totals cpt
-        on c.order_item_id = cpt.menu_item_id           -- join via shared item reference
+        on c.claim_id = cpt.claim_line_id           -- join via shared item reference
     where abs(c.adjustment_amount - cpt.calculated_subtotal) > 0.01
 )
 
@@ -47,7 +47,7 @@ select
         when pct_difference > 5   then 'WARNING'
         else 'INFO'
     end as severity,
-    order_item_id,
+    claim_id,
     recorded_subtotal,
     calculated_subtotal,
     procedure_count,

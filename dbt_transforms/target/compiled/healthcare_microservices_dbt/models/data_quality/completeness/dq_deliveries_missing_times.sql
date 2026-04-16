@@ -7,7 +7,7 @@ select
     'encounters_missing_times' as check_name,
     'ERROR' as severity,
     'encounter' as entity_type,
-    cast(order_id as varchar) as entity_id,
+    cast(appointment_id as varchar) as entity_id,
     'missing_required_field' as issue_type,
     'Completed encounter is missing timing data - '
         || case when appointment_at is null then 'appointment_at ' else '' end

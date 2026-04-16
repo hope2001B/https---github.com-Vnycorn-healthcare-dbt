@@ -7,7 +7,7 @@ select
     'provider_rating_range' as check_name,
     'ERROR' as severity,
     'provider' as entity_type,
-    cast(driver_id as varchar) as entity_id,
+    cast(provider_id as varchar) as entity_id,
     'out_of_range' as issue_type,
     'provider cast(null as numeric) as rating_average is out of valid range (0-5): ' || cast(cast(null as numeric) as varchar)
         || ' (name: ' || coalesce(first_name, '') || ' ' || coalesce(last_name, '') || ')'

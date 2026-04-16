@@ -4,7 +4,7 @@ models:
   - name: stg_provider__providers
     description: Staged driver profiles
     columns:
-      - name: driver_id
+      - name: provider_id
         description: Primary key for drivers
         tests:
           - not_null

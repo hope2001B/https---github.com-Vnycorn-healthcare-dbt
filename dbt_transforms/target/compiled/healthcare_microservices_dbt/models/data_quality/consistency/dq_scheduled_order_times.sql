@@ -7,7 +7,7 @@ select
     'scheduled_appointment_times' as check_name,
     'WARNING' as severity,
     'appointment' as entity_type,
-    cast(order_id as varchar) as entity_id,
+    cast(appointment_id as varchar) as entity_id,
     'temporal_inconsistency' as issue_type,
     'Scheduled appointment has estimated_duration_minutes (' || cast(estimated_duration_minutes as varchar)
         || ') before or equal to created_at (' || cast(created_at as varchar) || ')'

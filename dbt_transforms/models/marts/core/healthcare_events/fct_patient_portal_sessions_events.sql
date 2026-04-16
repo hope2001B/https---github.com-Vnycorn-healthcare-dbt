@@ -32,7 +32,7 @@ session_encounters as (
         count(*) as encounter_count,
         sum(o.total_amount) as session_revenue
     from sessions s
-    left join encounters o on s.order_id = o.appointment_id
+    left join encounters o on s.appointment_id = o.appointment_id
     where s.session_id is not null
     group by s.session_id
 ),
@@ -44,10 +44,10 @@ final as (
         s.session_id,
         
         -- Foreign keys
-        {{ dbt_utils.generate_surrogate_key(['s.customer_id']) }} as patient_sk,
-        s.customer_id,
-        {{ dbt_utils.generate_surrogate_key(['s.customer_id']) }} as device_sk,
-        s.customer_id,
+        {{ dbt_utils.generate_surrogate_key(['s.patient_id']) }} as patient_sk,
+        s.patient_id,
+        {{ dbt_utils.generate_surrogate_key(['s.patient_id']) }} as device_sk,
+        s.patient_id,
         
         -- Date/Time keys
         date(s.start_time) as session_date,

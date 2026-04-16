@@ -10,7 +10,7 @@ encounters as (
 
 weekly_items as (
     select
-        oi.menu_item_id,
+        oi.claim_line_id,
         oi.cpt_code,
         oi.cpt_description,
         date_trunc('week', oi.created_at)               as week_start,
@@ -18,16 +18,16 @@ weekly_items as (
         sum(oi.units_of_service)                        as total_quantity_sold,
         sum(oi.line_billed_amount)                      as total_revenue,    -- fixed: was billed_amount
         avg(oi.line_billed_amount)                      as avg_unit_price,   -- fixed: was billed_amount
-        count(distinct oi.customer_id)                  as unique_patients,
-        count(distinct o.restaurant_id)                 as facility_count
+        count(distinct oi.patient_id)                  as unique_patients,
+        count(distinct o.facility_id)                 as facility_count
     from encounter_items oi
-    left join encounters o on oi.customer_id = o.customer_id  -- fixed: join on customer_id
-    group by oi.menu_item_id, oi.cpt_code, oi.cpt_description, date_trunc('week', oi.created_at)
+    left join encounters o on oi.patient_id = o.patient_id  -- fixed: join on patient_id
+    group by oi.claim_line_id, oi.cpt_code, oi.cpt_description, date_trunc('week', oi.created_at)
 ),
 
 final as (
     select
-        menu_item_id,
+        claim_line_id,
         cpt_code                                        as procedure_id,
         cpt_description                                 as item_name,
         week_start,

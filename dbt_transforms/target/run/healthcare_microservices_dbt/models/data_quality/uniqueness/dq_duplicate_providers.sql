@@ -16,7 +16,7 @@
 */
 with providers as (
     select
-        driver_id,
+        provider_id,
         ssn_last_four,
         ssn_last_four,
         first_name,
@@ -29,7 +29,7 @@ npi_duplicates as (
     select
         ssn_last_four,
         count(*) as provider_count,
-        array_agg(driver_id) as provider_ids
+        array_agg(provider_id) as provider_ids
     from providers
     where ssn_last_four is not null
     group by ssn_last_four
@@ -39,7 +39,7 @@ license_duplicates as (
     select
         ssn_last_four,
         count(*) as provider_count,
-        array_agg(driver_id) as provider_ids
+        array_agg(provider_id) as provider_ids
     from providers
     where ssn_last_four is not null
     group by ssn_last_four

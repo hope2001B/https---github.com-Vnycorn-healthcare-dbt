@@ -29,8 +29,8 @@ daily_tickets as (
 
         -- Volume metrics
         count(distinct t.ticket_id) as total_tickets_created,
-        count(distinct t.customer_id) as unique_patients_with_tickets,
-        count(distinct t.order_id) as unique_encounters_with_tickets,
+        count(distinct t.patient_id) as unique_patients_with_tickets,
+        count(distinct t.appointment_id) as unique_encounters_with_tickets,
 
         -- Resolution metrics
         count(distinct case when t.resolved_at is not null then t.ticket_id end) as tickets_resolved,
@@ -78,7 +78,7 @@ daily_tickets as (
 daily_encounter_context as (
     select
         date(created_at) as encounter_date,
-        count(distinct order_id) as total_encounters_scheduled
+        count(distinct appointment_id) as total_encounters_scheduled
     from encounters
     group by date(created_at)
 ),

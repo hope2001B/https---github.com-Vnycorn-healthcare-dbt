@@ -2,7 +2,7 @@
 with source as (select * from {{ source('raw_patient', 'customer_subscriptions') }}),
 renamed as (
     select
-        subscription_id, customer_id,
+        subscription_id, customer_id as patient_id,
         null::varchar as plan_id,
         null::varchar as stripe_subscription_id,
         plan_type as insurance_type,

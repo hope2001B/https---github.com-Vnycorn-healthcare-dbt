@@ -2,8 +2,8 @@
 with source as (select * from {{ source('raw_referrals', 'referrals') }}),
 renamed as (
     select
-        delivery_id,
-        'TEST_CUSTOMER'::varchar as customer_id,
+        delivery_id as referral_id,
+        'TEST_CUSTOMER'::varchar as patient_id,
         driver_id as referring_provider_id,
         null::varchar as referred_provider_id,
         null::varchar as referred_hospital_id,

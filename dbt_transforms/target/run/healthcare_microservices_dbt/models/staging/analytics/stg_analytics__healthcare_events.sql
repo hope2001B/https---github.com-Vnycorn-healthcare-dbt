@@ -14,8 +14,8 @@ renamed as (
         event_id,
 
         -- Foreign keys
-        customer_id,
-        null::varchar as restaurant_id,     -- not present in source; retained for downstream compat
+        customer_id as patient_id,
+        null::varchar as facility_id,     -- not present in source; retained for downstream compat
 
         -- Event details
         event_name,                         -- login, appointment_booked, claim_submitted

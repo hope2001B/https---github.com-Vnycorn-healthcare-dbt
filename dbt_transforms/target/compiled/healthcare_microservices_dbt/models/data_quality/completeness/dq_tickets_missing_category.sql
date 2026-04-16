@@ -12,7 +12,7 @@ select
     'Support ticket is missing categorization - '
         || case when priority_id is null then 'priority_id ' else '' end
         || case when status_id is null then 'status_id ' else '' end
-        || '(order_id: ' || coalesce(cast(order_id as varchar), 'N/A') || ')'
+        || '(appointment_id: ' || coalesce(cast(appointment_id as varchar), 'N/A') || ')'
     as issue_details,
     current_timestamp as checked_at
 

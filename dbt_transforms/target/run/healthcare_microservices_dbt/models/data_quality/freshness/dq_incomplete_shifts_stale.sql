@@ -15,7 +15,7 @@ select
     'Shift scheduled to end at ' || cast(scheduled_end as varchar)
         || ' but has no actual_end recorded. '
         || cast(extract(epoch from (current_timestamp - scheduled_end)) / 3600 as integer)
-        || ' hours overdue. provider: ' || coalesce(cast(driver_id as varchar), 'N/A')
+        || ' hours overdue. provider: ' || coalesce(cast(provider_id as varchar), 'N/A')
     as issue_details,
     current_timestamp as checked_at
 

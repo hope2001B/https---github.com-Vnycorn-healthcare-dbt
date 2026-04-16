@@ -24,7 +24,7 @@ select
                 || cast(round(extract(epoch from (actual_end - actual_start)) / 3600, 1) as varchar)
                 || ' hours'
     end
-        || ' (driver_id: ' || coalesce(cast(driver_id as varchar), 'N/A') || ')'
+        || ' (provider_id: ' || coalesce(cast(provider_id as varchar), 'N/A') || ')'
     as issue_details,
     current_timestamp as checked_at
 

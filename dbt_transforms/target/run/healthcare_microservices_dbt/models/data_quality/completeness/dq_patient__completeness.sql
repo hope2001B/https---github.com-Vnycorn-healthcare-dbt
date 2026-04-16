@@ -12,7 +12,7 @@ with patients as (
 
 dq_checks as (
     select
-        customer_id,
+        patient_id,
 
         -- Completeness checks
         case when first_name is null then true else false end as missing_first_name,
@@ -37,7 +37,7 @@ dq_checks as (
 
 flagged as (
     select
-        customer_id,
+        patient_id,
         missing_first_name,
         missing_last_name,
         missing_dob,

@@ -16,15 +16,15 @@
 
 with patients as (
     select
-        customer_id,
+        patient_id,
         created_at as registration_date
     from {{ ref('stg_patient__patients') }}
 ),
 
 encounters as (
     select
-        o.order_id,
-        o.customer_id,
+        o.appointment_id,
+        o.patient_id,
         o.total_amount,
         o.adjustment_amount,
         o.discount_amount,
@@ -39,7 +39,7 @@ encounters as (
 cohort_sizes as (
     select
         date_trunc('month', registration_date) as cohort_month,
-        count(distinct customer_id) as cohort_size
+        count(distinct patient_id) as cohort_size
     from patients
     group by date_trunc('month', registration_date)
 ),
@@ -48,13 +48,13 @@ cohort_activity as (
     select
         cohort_month,
         months_since_acquisition,
-        count(distinct customer_id) as active_patients,
+        count(distinct patient_id) as active_patients,
         count(*) as total_orders,
         sum(total_amount) as total_revenue,
         sum(coalesce(discount_amount, 0)) as total_discounts,
         sum(total_amount) - sum(coalesce(discount_amount, 0)) as net_revenue,
-        {{ safe_divide('sum(total_amount)', 'count(distinct customer_id)') }} as revenue_per_patient,
-        {{ safe_divide('count(*)', 'count(distinct customer_id)') }} as encounters_per_patient,
+        {{ safe_divide('sum(total_amount)', 'count(distinct patient_id)') }} as revenue_per_patient,
+        {{ safe_divide('count(*)', 'count(distinct patient_id)') }} as encounters_per_patient,
         {{ safe_divide('sum(total_amount)', 'count(*)') }} as avg_encounter_value
     from encounters
     group by cohort_month, months_since_acquisition

@@ -21,24 +21,24 @@ encounters as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['oi.order_item_id']) }} as encounter_item_sk,
-        oi.order_item_id,
+        {{ dbt_utils.generate_surrogate_key(['oi.claim_line_id']) }} as encounter_item_sk,
+        oi.claim_id,
 
-        -- Foreign keys (fixed: claim_line_items has no order_id; use customer_id as link)
-        {{ dbt_utils.generate_surrogate_key(['oi.menu_item_id']) }} as procedure_sk,
-        oi.menu_item_id,
+        -- Foreign keys (fixed: claim_line_items has no appointment_id; use patient_id as link)
+        {{ dbt_utils.generate_surrogate_key(['oi.claim_line_id']) }} as procedure_sk,
+        oi.claim_line_id,
         oi.cpt_code,
         oi.cpt_description,
 
-        -- Patient / facility / provider from encounters via customer_id
+        -- Patient / facility / provider from encounters via patient_id
         {{ dbt_utils.generate_surrogate_key(['o.patient_id']) }}     as patient_sk,
         o.patient_id,
         o.appointment_id,
-        o.customer_id,
-        {{ dbt_utils.generate_surrogate_key(['o.restaurant_id']) }}  as facility_sk,
-        o.restaurant_id,
-        {{ dbt_utils.generate_surrogate_key(['o.driver_id']) }}      as provider_sk,
-        o.driver_id,
+        o.patient_id,
+        {{ dbt_utils.generate_surrogate_key(['o.facility_id']) }}  as facility_sk,
+        o.facility_id,
+        {{ dbt_utils.generate_surrogate_key(['o.provider_id']) }}      as provider_sk,
+        o.provider_id,
 
         -- Date
         date(oi.created_at) as encounter_date,
@@ -67,7 +67,7 @@ final as (
 
     from encounter_items oi
     left join encounters o
-        on oi.customer_id = o.customer_id               -- fixed: no order_id in claim_line_items
+        on oi.patient_id = o.patient_id               -- fixed: no appointment_id in claim_line_items
 )
 
 select * from final

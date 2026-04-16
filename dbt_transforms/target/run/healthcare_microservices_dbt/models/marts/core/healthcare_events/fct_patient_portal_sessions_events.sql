@@ -33,7 +33,7 @@ session_encounters as (
         count(*) as encounter_count,
         sum(o.total_amount) as session_revenue
     from sessions s
-    left join encounters o on s.order_id = o.appointment_id
+    left join encounters o on s.appointment_id = o.appointment_id
     where s.session_id is not null
     group by s.session_id
 ),
@@ -45,10 +45,10 @@ final as (
         s.session_id,
         
         -- Foreign keys
-        md5(cast(coalesce(cast(s.customer_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT)) as patient_sk,
-        s.customer_id,
-        md5(cast(coalesce(cast(s.customer_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT)) as device_sk,
-        s.customer_id,
+        md5(cast(coalesce(cast(s.patient_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT)) as patient_sk,
+        s.patient_id,
+        md5(cast(coalesce(cast(s.patient_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT)) as device_sk,
+        s.patient_id,
         
         -- Date/Time keys
         date(s.start_time) as session_date,

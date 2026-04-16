@@ -8,7 +8,7 @@ select
     'phone_format' as check_name,
     'WARNING' as severity,
     'patient' as entity_type,
-    cast(customer_id as varchar) as entity_id,
+    cast(patient_id as varchar) as entity_id,
     'invalid_format' as issue_type,
     'patient phone does not match valid format: "' || phone || '"'
     as issue_details,
@@ -24,7 +24,7 @@ select
     'phone_format' as check_name,
     'WARNING' as severity,
     'provider' as entity_type,
-    cast(driver_id as varchar) as entity_id,
+    cast(provider_id as varchar) as entity_id,
     'invalid_format' as issue_type,
     'provider phone does not match valid format: "' || phone || '"'
     as issue_details,

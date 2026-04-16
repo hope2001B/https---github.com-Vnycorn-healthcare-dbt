@@ -31,7 +31,7 @@ weekly_campaign_performance as (
         c.attributed_to_campaign as campaign_id,
         date_trunc('week', c.timestamp) as week_start,
         count(*) as total_conversions,
-        count(distinct c.customer_id) as converted_patients,
+        count(distinct c.patient_id) as converted_patients,
         sum(c.conversion_value) as total_conversion_value
     from conversions c
     group by c.attributed_to_campaign, date_trunc('week', c.timestamp)

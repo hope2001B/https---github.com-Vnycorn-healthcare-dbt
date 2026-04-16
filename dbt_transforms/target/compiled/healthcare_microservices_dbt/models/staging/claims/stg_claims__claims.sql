@@ -4,10 +4,10 @@ with source as (
 ),
 renamed as (
     select
-        order_id            as order_item_id,
-        customer_id,
-        provider_id         as restaurant_id,
-        order_id,
+        order_id            as claim_id,
+        customer_id         as patient_id,
+        provider_id         as provider_id,
+        null::varchar       as facility_id,
         null::varchar       as plan_id,
         null::varchar       as claim_type,
         'Paid'::varchar       as claim_status,

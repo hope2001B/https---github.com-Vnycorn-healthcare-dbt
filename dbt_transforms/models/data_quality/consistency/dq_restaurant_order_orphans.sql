@@ -12,17 +12,17 @@ select
     'hospital_appointment_orphans' as check_name,
     'CRITICAL' as severity,
     'appointment' as entity_type,
-    cast(o.order_id as varchar) as entity_id,
+    cast(o.appointment_id as varchar) as entity_id,
     'orphaned_reference' as issue_type,
-    'appointment references non-existent restaurant_id: ' || cast(o.restaurant_id as varchar)
+    'appointment references non-existent facility_id: ' || cast(o.facility_id as varchar)
     as issue_details,
     current_timestamp as checked_at
 
 from {{ ref('stg_appointments__appointments') }} o
 left join {{ ref('stg_hospital__hospitals') }} r
-    on o.restaurant_id = r.restaurant_id
-where o.restaurant_id is not null
-  and r.restaurant_id is null
+    on o.facility_id = r.facility_id
+where o.facility_id is not null
+  and r.facility_id is null
 
 
 

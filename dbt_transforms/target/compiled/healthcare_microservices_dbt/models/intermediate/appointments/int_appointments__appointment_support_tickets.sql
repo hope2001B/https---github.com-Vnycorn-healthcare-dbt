@@ -59,10 +59,10 @@ final as (
         st.ticket_id,
         st.ticket_id as ticket_uuid,
         st.ticket_id,
-        st.customer_id,
+        st.patient_id,
 
         -- encounter context
-        o.restaurant_id,
+        o.facility_id,
         o.status as encounter_status,
         o.total_amount as encounter_total_amount,
         o.adjustment_amount as encounter_subtotal,

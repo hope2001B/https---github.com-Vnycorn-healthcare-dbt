@@ -27,27 +27,27 @@ providers as (
 -- Provider-level rating aggregates for context
 provider_rating_summary as (
     select
-        dr.driver_id,
+        dr.provider_id,
         count(distinct rt.rating_id)        as provider_total_ratings,
         avg(rt.overall_rating)              as provider_avg_overall_rating,
         avg(rt.service_rating)              as provider_avg_service_rating,
         avg(rt.delivery_rating)             as provider_avg_delivery_rating
     from encounter_ratings rt
     inner join encounters o
-        on rt.order_id = o.order_id
+        on rt.appointment_id = o.appointment_id
     inner join providers dr
-        on o.driver_id = dr.driver_id
-    group by dr.driver_id
+        on o.provider_id = dr.provider_id
+    group by dr.provider_id
 ),
 
 ratings_enriched as (
     select
         -- identifiers
         rt.rating_id,
-        rt.order_id,
-        rt.customer_id,
-        o.driver_id,                                    -- fixed: rt has no driver_id, get from encounters
-        o.restaurant_id,
+        rt.appointment_id,
+        rt.patient_id,
+        o.provider_id,                                    -- fixed: rt has no provider_id, get from encounters
+        o.facility_id,
         o.appointment_id,
 
         -- rating dimensions (from patient_provider_ratings actual columns)
@@ -164,11 +164,11 @@ ratings_enriched as (
 
     from encounter_ratings rt
     inner join encounters o
-        on rt.order_id = o.order_id
+        on rt.appointment_id = o.appointment_id
     left join providers dr
-        on o.driver_id = dr.driver_id           -- fixed: join via encounters, not rt
+        on o.provider_id = dr.provider_id           -- fixed: join via encounters, not rt
     left join provider_rating_summary drs
-        on o.driver_id = drs.driver_id          -- fixed: join via encounters, not rt
+        on o.provider_id = drs.provider_id          -- fixed: join via encounters, not rt
 )
 
 select * from ratings_enriched

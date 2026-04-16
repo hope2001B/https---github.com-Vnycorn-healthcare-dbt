@@ -10,10 +10,10 @@
 
 with duplicates as (
     select
-        order_id,
+        appointment_id,
         count(*) as duplicate_count
     from {{ ref('stg_appointments__appointments') }}
-    group by order_id
+    group by appointment_id
     having count(*) > 1
 )
 
@@ -21,7 +21,7 @@ select
     'duplicate_appointments' as check_name,
     'CRITICAL' as severity,
     'appointment' as entity_type,
-    cast(d.order_id as varchar) as entity_id,
+    cast(d.appointment_id as varchar) as entity_id,
     'duplicate_primary_key' as issue_type,
     'appointment ID appears ' || cast(d.duplicate_count as varchar) || ' times in appointments table'
     as issue_details,

@@ -43,7 +43,7 @@ final as (
         c.event_id,
         c.click_id,
         c.impression_id,
-        c.customer_id,
+        c.patient_id,
         c.creative_id,
         c.landing_page,
 

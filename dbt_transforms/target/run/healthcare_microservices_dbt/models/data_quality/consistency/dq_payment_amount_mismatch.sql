@@ -10,7 +10,7 @@ select
     'payment_amount_mismatch' as check_name,
     'CRITICAL' as severity,
     'payment' as entity_type,
-    cast(p.order_item_id as varchar) as entity_id,
+    cast(p.claim_id as varchar) as entity_id,
     'amount_mismatch' as issue_type,
     'Payment amount (' || cast(p.adjustment_amount as varchar)
         || ') does not match appointment total_amount ('
@@ -21,7 +21,7 @@ select
 
 from "healthcare"."dev_staging"."stg_claims__claims" p
 inner join "healthcare"."dev_staging"."stg_appointments__appointments" o
-    on p.order_id = o.appointment_id
+    on p.claim_id = o.appointment_id
 where p.adjustment_amount is not null
   and o.total_amount is not null
   and p.claim_status = 'completed'

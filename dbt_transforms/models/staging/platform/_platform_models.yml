@@ -33,12 +33,12 @@ models:
         tests:
           - not_null
 
-      - name: order_id
+      - name: appointment_id
         description: Foreign key to appointments
         tests:
           - not_null
 
-      - name: customer_id
+      - name: patient_id
         description: Foreign key to patients
         tests:
           - not_null

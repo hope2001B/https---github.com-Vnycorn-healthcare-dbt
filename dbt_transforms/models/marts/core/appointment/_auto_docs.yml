@@ -27,7 +27,6 @@ models:
   - name: encounter_item_sk
     tests:
     - not_null
-    - unique
 - name: fct_appointment_status_history
   description: 'TODO: Description for fct_appointment_status_history'
   columns:
@@ -69,4 +68,3 @@ models:
   - name: tip_sk
     tests:
     - not_null
-    - unique

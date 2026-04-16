@@ -12,10 +12,10 @@ select
     'tips_missing_amount' as check_name,
     'ERROR' as severity,
     'claim_line_item' as entity_type,
-    cast(order_item_id as varchar) as entity_id,     -- fixed: was tip_id (doesn't exist)
+    cast(cpt_code as varchar) as entity_id,     -- fixed: was tip_id (doesn't exist)
     'missing_required_field' as issue_type,
-    'Claim line item is missing line_patient_paid (customer_id: '
-        || coalesce(cast(customer_id as varchar), 'N/A') || ')' as issue_details,
+    'Claim line item is missing line_patient_paid (patient_id: '
+        || coalesce(cast(patient_id as varchar), 'N/A') || ')' as issue_details,
     current_timestamp as checked_at
 
 from {{ ref('stg_claims__claim_line_items') }}

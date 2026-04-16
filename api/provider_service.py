@@ -1,5 +1,7 @@
 import subprocess
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Depends
+from api.database import get_db, query_to_dicts
+import duckdb
 
 app = FastAPI(title="Provider Service")
 
@@ -13,6 +15,28 @@ def run_dbt(select: str):
 @app.get("/health")
 async def health():
     return {"status": "ok", "service": "provider"}
+
+@app.get("/providers")
+async def get_providers(limit: int = 100, offset: int = 0, db: duckdb.DuckDBPyConnection = Depends(get_db)):
+    try:
+        query = "SELECT * FROM dev_marts.dim_provider_core LIMIT ? OFFSET ?"
+        providers = query_to_dicts(db, query, [limit, offset])
+        return {"data": providers, "meta": {"limit": limit, "offset": offset, "count": len(providers)}}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/providers/{provider_id}")
+async def get_provider(provider_id: str, db: duckdb.DuckDBPyConnection = Depends(get_db)):
+    try:
+        query = "SELECT * FROM dev_marts.dim_provider_core WHERE provider_id = ?"
+        providers = query_to_dicts(db, query, [provider_id])
+        if not providers:
+            raise HTTPException(status_code=404, detail="Provider not found")
+        return {"data": providers[0]}
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
 @app.post("/run")
 async def run_all():

@@ -32,7 +32,7 @@ final as (
 
         i.impression_id,
         i.creative_id,
-        i.customer_id,
+        i.patient_id,
 
         -- Channel and placement
         i.channel,

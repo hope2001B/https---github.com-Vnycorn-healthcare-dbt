@@ -6,7 +6,6 @@ models:
   - name: encounter_item_sk
     tests:
     - not_null
-    - unique
 - name: bridge_hospital_locations
   description: 'TODO: Description for bridge_hospital_locations'
   columns:

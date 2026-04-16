@@ -30,7 +30,7 @@ final as (
         event_id,
         
         -- Foreign keys
-        customer_id,
+        patient_id,
         session_id,
         event_type_id,
         

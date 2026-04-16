@@ -14,13 +14,13 @@ select
     'rating' as entity_type,
     cast(t.rating_id as varchar) as entity_id,      -- fixed: using patient_provider_ratings
     'logical_inconsistency' as issue_type,
-    'Rating exists for appointment that was not completed (order_id: '
-        || cast(t.order_id as varchar)
+    'Rating exists for appointment that was not completed (appointment_id: '
+        || cast(t.appointment_id as varchar)
         || ', appointment_status: ' || coalesce(o.status, 'N/A') || ')'
     as issue_details,
     current_timestamp as checked_at
 
 from {{ ref('stg_patient__patient_provider_ratings') }} t   -- fixed: was claim_line_items
 inner join {{ ref('stg_appointments__appointments') }} o
-    on t.order_id = o.order_id                              -- fixed: proper join key
+    on t.appointment_id = o.appointment_id                              -- fixed: proper join key
 where o.status not in ('completed')

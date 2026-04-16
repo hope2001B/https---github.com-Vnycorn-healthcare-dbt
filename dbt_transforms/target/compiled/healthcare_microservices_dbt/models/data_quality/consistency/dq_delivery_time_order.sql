@@ -8,7 +8,7 @@ select
     'wait_time_appointment' as check_name,
     'ERROR' as severity,
     'encounter' as entity_type,
-    cast(order_id as varchar) as entity_id,
+    cast(appointment_id as varchar) as entity_id,
     'temporal_inconsistency' as issue_type,
     case
         when appointment_at < appointment_at

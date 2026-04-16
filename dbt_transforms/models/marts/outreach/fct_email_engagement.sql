@@ -18,7 +18,7 @@ with opens as (
     select
         open_id as engagement_id,
         send_id,
-        customer_id,
+        patient_id,
         'open' as engagement_type,
         null as url,
         opened_at as engaged_at
@@ -29,7 +29,7 @@ clicks as (
     select
         click_id as engagement_id,
         send_id,
-        customer_id,
+        patient_id,
         'click' as engagement_type,
         link_url as url,
         clicked_at as engaged_at
@@ -63,7 +63,7 @@ final as (
 
         e.engagement_id,
         e.send_id,
-        e.customer_id,
+        e.patient_id,
         e.engagement_type,
         e.url,
 

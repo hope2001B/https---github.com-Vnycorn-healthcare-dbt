@@ -15,7 +15,7 @@ encounters as (
 
 monthly_items as (
     select
-        oi.menu_item_id,
+        oi.claim_line_id,
         oi.cpt_code,
         oi.cpt_description,
         date_trunc('month', oi.created_at)              as month_start,
@@ -23,16 +23,16 @@ monthly_items as (
         sum(oi.units_of_service)                        as total_quantity_sold,
         sum(oi.line_billed_amount)                      as total_revenue,    -- fixed: was billed_amount
         avg(oi.line_billed_amount)                      as avg_unit_price,   -- fixed: was billed_amount
-        count(distinct oi.customer_id)                  as unique_patients,
-        count(distinct o.restaurant_id)                 as facility_count
+        count(distinct oi.patient_id)                  as unique_patients,
+        count(distinct o.facility_id)                 as facility_count
     from encounter_items oi
-    left join encounters o on oi.customer_id = o.customer_id  -- fixed: join on customer_id
-    group by oi.menu_item_id, oi.cpt_code, oi.cpt_description, date_trunc('month', oi.created_at)
+    left join encounters o on oi.patient_id = o.patient_id  -- fixed: join on patient_id
+    group by oi.claim_line_id, oi.cpt_code, oi.cpt_description, date_trunc('month', oi.created_at)
 ),
 
 final as (
     select
-        menu_item_id,
+        claim_line_id,
         cpt_code                                        as procedure_id,
         cpt_description                                 as item_name,
         month_start,
@@ -45,7 +45,7 @@ final as (
         row_number() over (partition by month_start order by total_quantity_sold desc) as rank_by_quantity,
         row_number() over (partition by month_start order by total_revenue desc)       as rank_by_revenue,
         row_number() over (partition by month_start order by unique_patients desc)     as rank_by_popularity,
-        lag(total_quantity_sold) over (partition by menu_item_id order by month_start) as prev_month_quantity,
+        lag(total_quantity_sold) over (partition by claim_line_id order by month_start) as prev_month_quantity,
         current_timestamp as dbt_updated_at
     from monthly_items
 )

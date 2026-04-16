@@ -4,12 +4,12 @@ models:
   - name: stg_hospital__hospitals
     description: Staged hospital/facility profiles
     columns:
-      - name: restaurant_id
+      - name: facility_id
         description: Primary key for hospitals    # kept: this is the actual PK column name
         tests:
           - not_null
 
-      - name: restaurant_name
+      - name: facility_name
         description: Hospital/facility display name
         tests:
           - not_null
@@ -24,7 +24,7 @@ models:
   - name: stg_hospital__hospital_departments
     description: Staged hospital department records
     columns:
-      - name: restaurant_id
+      - name: facility_id
         description: Primary key for departments  # fixed: was menu_item_id (doesn't exist)
         tests:
           - not_null

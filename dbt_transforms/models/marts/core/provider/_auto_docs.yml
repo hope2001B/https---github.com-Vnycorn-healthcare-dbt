@@ -3,7 +3,7 @@ models:
 - name: dim_provider_core
   description: 'TODO: Description for dim_provider_core'
   columns:
-  - name: stub_col
+  - name: provider_id
     tests:
     - not_null
     - unique

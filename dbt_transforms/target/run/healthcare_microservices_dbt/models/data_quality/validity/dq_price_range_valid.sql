@@ -10,11 +10,11 @@ select
     'price_range_valid' as check_name,
     'ERROR' as severity,
     'appointment_item' as entity_type,
-    cast(order_item_id as varchar) as entity_id,
+    cast(cpt_code as varchar) as entity_id,
     'out_of_range' as issue_type,
     'Item line_billed_amount is non-positive: ' || cast(line_billed_amount as varchar)
         || ' (cpt_code: ' || coalesce(cpt_code, 'N/A')            -- fixed: was item_name
-        || ', customer_id: ' || coalesce(cast(customer_id as varchar), 'N/A') || ')'  -- fixed: was order_id
+        || ', patient_id: ' || coalesce(cast(patient_id as varchar), 'N/A') || ')'  -- fixed: was appointment_id
     as issue_details,
     current_timestamp as checked_at
 

@@ -25,21 +25,21 @@ encounter_status as (
 
 encounter_timestamps as (
     select
-        order_id,
+        appointment_id,
         min(case when new_status = 'scheduled'  then event_timestamp end) as scheduled_at,
         min(case when new_status = 'completed'  then event_timestamp end) as completed_at,
         min(case when new_status = 'cancelled'  then event_timestamp end) as cancelled_at
     from encounter_status
-    group by order_id
+    group by appointment_id
 ),
 
 encounter_items_agg as (
     select
-        customer_id,                                    -- fixed: no order_id in claim_line_items
+        patient_id,                                    -- fixed: no appointment_id in claim_line_items
         count(*) as item_count,
         sum(units_of_service) as total_quantity
     from {{ ref('stg_claims__claim_line_items') }}
-    group by customer_id
+    group by patient_id
 ),
 
 daily_encounters as (
@@ -71,11 +71,11 @@ daily_encounters as (
         min(o.total_amount)                                                 as min_encounter_value,
         max(o.total_amount)                                                 as max_encounter_value,
 
-        count(distinct o.customer_id)                                       as unique_patients,
-        count(distinct o.restaurant_id)                                     as unique_facilities,
-        count(distinct o.driver_id)                                         as unique_providers,
+        count(distinct o.patient_id)                                       as unique_patients,
+        count(distinct o.facility_id)                                     as unique_facilities,
+        count(distinct o.provider_id)                                         as unique_providers,
 
-        {{ safe_divide('count(*)', 'count(distinct o.customer_id)') }}     as avg_encounters_per_patient,
+        {{ safe_divide('count(*)', 'count(distinct o.patient_id)') }}     as avg_encounters_per_patient,
 
         avg(oi.item_count)                                                  as avg_items_per_encounter,
         sum(oi.total_quantity)                                              as total_items_sold,
@@ -101,7 +101,7 @@ daily_encounters as (
         ) }} as cancellation_rate_pct
 
     from encounters o
-    left join encounter_items_agg oi on o.customer_id = oi.customer_id     -- fixed: join on customer_id
+    left join encounter_items_agg oi on o.patient_id = oi.patient_id     -- fixed: join on patient_id
     group by date(o.appointment_at)
 ),
 

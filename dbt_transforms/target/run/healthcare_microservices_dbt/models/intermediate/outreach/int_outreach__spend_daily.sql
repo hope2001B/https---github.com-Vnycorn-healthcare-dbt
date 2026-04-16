@@ -58,7 +58,7 @@ daily_conversion_revenue as (
         date(timestamp) as spend_date,
         sum(conversion_value) as total_conversion_revenue,
         count(*) as total_conversions,
-        count(distinct customer_id) as unique_converters
+        count(distinct patient_id) as unique_converters
     from "healthcare"."dev_staging"."stg_outreach__campaign_conversions"
     group by date(timestamp)
 ),

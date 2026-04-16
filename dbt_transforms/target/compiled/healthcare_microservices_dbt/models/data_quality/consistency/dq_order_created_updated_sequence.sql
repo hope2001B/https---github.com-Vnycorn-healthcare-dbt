@@ -7,7 +7,7 @@ select
     'appointment_created_updated_sequence' as check_name,
     'ERROR' as severity,
     'appointment' as entity_type,
-    cast(order_id as varchar) as entity_id,
+    cast(appointment_id as varchar) as entity_id,
     'temporal_inconsistency' as issue_type,
     'appointment updated_at (' || cast(updated_at as varchar)
         || ') is before created_at (' || cast(created_at as varchar) || ')'

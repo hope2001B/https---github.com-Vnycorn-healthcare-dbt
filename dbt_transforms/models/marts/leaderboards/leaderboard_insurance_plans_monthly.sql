@@ -28,7 +28,7 @@ monthly_promos as (
         sum(total_amount) as total_encounter_value,
         avg(discount_amount) as avg_discount,
         avg(total_amount) as avg_encounter_value,
-        count(distinct customer_id) as unique_patients
+        count(distinct patient_id) as unique_patients
     from encounters
     group by channel, date_trunc('month', created_at)
 ),

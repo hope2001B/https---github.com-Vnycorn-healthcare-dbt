@@ -12,7 +12,7 @@ select
     'appointments_missing_amounts' as check_name,
     'CRITICAL' as severity,
     'appointment' as entity_type,
-    cast(order_id as varchar) as entity_id,
+    cast(appointment_id as varchar) as entity_id,
     'missing_required_field' as issue_type,
     'appointment is missing financial amounts - '
         || case when adjustment_amount is null then 'adjustment_amount ' else '' end

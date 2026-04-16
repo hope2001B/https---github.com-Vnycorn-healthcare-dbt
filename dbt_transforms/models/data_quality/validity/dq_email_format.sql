@@ -12,7 +12,7 @@ select
     'email_format' as check_name,
     'WARNING' as severity,
     'patient' as entity_type,
-    cast(customer_id as varchar) as entity_id,
+    cast(patient_id as varchar) as entity_id,
     'invalid_format' as issue_type,
     'patient email does not match valid format: "' || email || '"'
     as issue_details,
@@ -28,7 +28,7 @@ select
     'email_format' as check_name,
     'WARNING' as severity,
     'provider' as entity_type,
-    cast(driver_id as varchar) as entity_id,
+    cast(provider_id as varchar) as entity_id,
     'invalid_format' as issue_type,
     'provider email does not match valid format: "' || email || '"'
     as issue_details,

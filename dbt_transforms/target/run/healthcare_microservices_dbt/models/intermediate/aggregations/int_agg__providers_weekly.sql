@@ -29,12 +29,12 @@ weekly_provider_encounters as (
         date_trunc('week', d.created_at)::date as week_start_date,
         extract(isoyear from d.created_at) as iso_year,
         extract(week from d.created_at) as iso_week_number,
-        d.driver_id,
+        d.provider_id,
 
         -- encounter volume
-        count(distinct d.order_id) as total_orders,
-        count(distinct case when d.status = 'completed' then d.order_id end) as completed_encounters,
-        count(distinct case when d.status = 'cancelled' then d.order_id end) as cancelled_encounters,
+        count(distinct d.appointment_id) as total_orders,
+        count(distinct case when d.status = 'completed' then d.appointment_id end) as completed_encounters,
+        count(distinct case when d.status = 'cancelled' then d.appointment_id end) as cancelled_encounters,
 
         -- Duration metrics
         avg(case when d.status = 'completed' then d.actual_duration_minutes end) as avg_encounter_duration_minutes,
@@ -49,7 +49,7 @@ weekly_provider_encounters as (
         count(distinct case
             when d.status = 'completed'
                 and d.actual_duration_minutes <= d.estimated_duration_minutes
-            then d.order_id
+            then d.appointment_id
         end) as on_time_encounters,
 
         
@@ -57,9 +57,9 @@ weekly_provider_encounters as (
 
     ROUND(
         CASE
-            WHEN count(distinct case when d.status = 'completed' then d.order_id end) IS NULL OR count(distinct case when d.status = 'completed' then d.order_id end) = 0
+            WHEN count(distinct case when d.status = 'completed' then d.appointment_id end) IS NULL OR count(distinct case when d.status = 'completed' then d.appointment_id end) = 0
             THEN 0
-            ELSE (CAST(count(distinct case when d.status = 'completed' and d.actual_duration_minutes <= d.estimated_duration_minutes then d.order_id end) AS DOUBLE) / CAST(count(distinct case when d.status = 'completed' then d.order_id end) AS DOUBLE)) * 100
+            ELSE (CAST(count(distinct case when d.status = 'completed' and d.actual_duration_minutes <= d.estimated_duration_minutes then d.appointment_id end) AS DOUBLE) / CAST(count(distinct case when d.status = 'completed' then d.appointment_id end) AS DOUBLE)) * 100
         END,
         2
     )
@@ -71,9 +71,9 @@ weekly_provider_encounters as (
 
     ROUND(
         CASE
-            WHEN count(distinct d.order_id) IS NULL OR count(distinct d.order_id) = 0
+            WHEN count(distinct d.appointment_id) IS NULL OR count(distinct d.appointment_id) = 0
             THEN 0
-            ELSE (CAST(count(distinct case when d.status = 'completed' then d.order_id end) AS DOUBLE) / CAST(count(distinct d.order_id) AS DOUBLE)) * 100
+            ELSE (CAST(count(distinct case when d.status = 'completed' then d.appointment_id end) AS DOUBLE) / CAST(count(distinct d.appointment_id) AS DOUBLE)) * 100
         END,
         2
     )
@@ -87,7 +87,7 @@ weekly_provider_encounters as (
     CASE
         WHEN count(distinct date(d.created_at)) IS NULL OR count(distinct date(d.created_at)) = 0
         THEN 0
-        ELSE CAST(count(distinct d.order_id) AS DOUBLE) / CAST(count(distinct date(d.created_at)) AS DOUBLE)
+        ELSE CAST(count(distinct d.appointment_id) AS DOUBLE) / CAST(count(distinct date(d.created_at)) AS DOUBLE)
     END
 
  as avg_daily_encounters,
@@ -100,18 +100,18 @@ weekly_provider_encounters as (
         date_trunc('week', d.created_at)::date,
         extract(isoyear from d.created_at),
         extract(week from d.created_at),
-        d.driver_id
+        d.provider_id
 ),
 
 weekly_provider_earnings as (
     select
         date_trunc('week', o.appointment_at)::date as week_start_date,
-        o.driver_id,
+        o.provider_id,
         coalesce(sum(cast(null as numeric)), 0) as total_tips_earned,
         coalesce(sum(o.total_amount), 0) as total_encounter_fee_value
     from encounters o
-    where o.driver_id is not null
-    group by date_trunc('week', o.appointment_at)::date, o.driver_id
+    where o.provider_id is not null
+    group by date_trunc('week', o.appointment_at)::date, o.provider_id
 ),
 
 final as (
@@ -121,7 +121,7 @@ final as (
 
     MD5(
         COALESCE(CAST(wdd.week_start_date AS VARCHAR), '_NULL_') || '||' || 
-        COALESCE(CAST(wdd.driver_id AS VARCHAR), '_NULL_')
+        COALESCE(CAST(wdd.provider_id AS VARCHAR), '_NULL_')
     )
 
  as weekly_provider_key,
@@ -131,7 +131,7 @@ final as (
         wdd.iso_week_number,
 
         -- provider info
-        wdd.driver_id,
+        wdd.provider_id,
         dr.first_name as provider_first_name,
         dr.last_name as provider_last_name,
         dr.provider_type,
@@ -178,10 +178,10 @@ final as (
 
     from weekly_provider_encounters wdd
     left join providers dr
-        on wdd.driver_id = dr.driver_id
+        on wdd.provider_id = dr.provider_id
     left join weekly_provider_earnings wde
         on wdd.week_start_date = wde.week_start_date
-        and wdd.driver_id = wde.driver_id
+        and wdd.provider_id = wde.provider_id
 )
 
 select * from final

@@ -26,7 +26,7 @@ impressions as (
         ag.campaign_id,
         count(*) as total_impressions,
         sum(i.impression_cost) as total_impression_cost,
-        count(distinct i.customer_id) as unique_users_reached
+        count(distinct i.patient_id) as unique_users_reached
     from "healthcare"."dev_staging"."stg_outreach__campaign_impressions" i
     inner join "healthcare"."dev_staging"."stg_outreach__campaign_creatives" cr
         on i.creative_id = cr.creative_id
@@ -40,7 +40,7 @@ clicks as (
         ag.campaign_id,
         count(*) as total_clicks,
         sum(cl.click_cost) as total_click_cost,
-        count(distinct cl.customer_id) as unique_clickers
+        count(distinct cl.patient_id) as unique_clickers
     from "healthcare"."dev_staging"."stg_outreach__campaign_clicks" cl
     inner join "healthcare"."dev_staging"."stg_outreach__campaign_impressions" i
         on cl.impression_id = i.impression_id
@@ -56,8 +56,8 @@ conversions as (
         conv.attributed_to_campaign as campaign_id,
         count(*) as total_conversions,
         sum(conv.conversion_value) as total_conversion_value,
-        count(distinct conv.customer_id) as unique_converters,
-        count(distinct conv.order_id) as attributed_orders
+        count(distinct conv.patient_id) as unique_converters,
+        count(distinct conv.appointment_id) as attributed_orders
     from "healthcare"."dev_staging"."stg_outreach__campaign_conversions" conv
     group by conv.attributed_to_campaign
 ),

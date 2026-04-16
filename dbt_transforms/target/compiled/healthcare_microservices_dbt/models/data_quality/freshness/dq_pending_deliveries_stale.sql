@@ -7,12 +7,12 @@ select
     'pending_encounters_stale' as check_name,
     'CRITICAL' as severity,
     'encounter' as entity_type,
-    cast(order_id as varchar) as entity_id,
+    cast(appointment_id as varchar) as entity_id,
     'stuck_status' as issue_type,
     'encounter has been in "' || status || '" status since ' || cast(created_at as varchar)
         || ' (' || cast(extract(epoch from (current_timestamp - created_at)) / 60 as integer)
-        || ' minutes). appointment: ' || coalesce(cast(order_id as varchar), 'N/A')
-        || ', provider: ' || coalesce(cast(driver_id as varchar), 'N/A')
+        || ' minutes). appointment: ' || coalesce(cast(appointment_id as varchar), 'N/A')
+        || ', provider: ' || coalesce(cast(provider_id as varchar), 'N/A')
     as issue_details,
     current_timestamp as checked_at
 

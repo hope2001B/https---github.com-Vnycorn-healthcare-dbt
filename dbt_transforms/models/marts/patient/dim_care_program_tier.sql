@@ -21,8 +21,8 @@ with loyalty as (
 tier_summary as (
     select
         tier,
-        count(distinct customer_id) as member_count,
-        count(distinct case when is_active then customer_id end) as active_members,
+        count(distinct patient_id) as member_count,
+        count(distinct case when is_active then patient_id end) as active_members,
         avg(total_points) as avg_total_points,
         avg(available_points) as avg_available_points,
         avg(lifetime_points) as avg_lifetime_points,

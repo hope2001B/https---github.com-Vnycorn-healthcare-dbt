@@ -11,10 +11,10 @@ select
     'appointment_encounter_status_mismatch' as check_name,
     'CRITICAL' as severity,
     'appointment' as entity_type,
-    cast(o.order_id as varchar) as entity_id,
+    cast(o.appointment_id as varchar) as entity_id,
     'status_mismatch' as issue_type,
     'appointment status "' || o.status || '" is inconsistent with encounter status "'
-        || d.status || '" (order_id: ' || cast(d.order_id as varchar) || ')' as issue_details,
+        || d.status || '" (appointment_id: ' || cast(d.appointment_id as varchar) || ')' as issue_details,
     current_timestamp as checked_at
 
 from "healthcare"."dev_staging"."stg_appointments__appointments" o

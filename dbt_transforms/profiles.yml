@@ -6,7 +6,7 @@ healthcare_microservices_dbt:
     # Development environment - local DuckDB database
     dev:
       type: duckdb
-      path: database/healthcare.duckdb
+      path: ../database/healthcare.duckdb
       schema: dev
       threads: 4
       extensions:

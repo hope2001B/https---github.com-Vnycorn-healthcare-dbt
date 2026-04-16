@@ -138,6 +138,13 @@ docker build -f Dockerfile.provider -t provider-service .
 docker run -p 8002:8002 provider-service
 ```
 
+### Locally via Python (Virtual Environment)
+To run all microservices locally on `127.0.0.1` and orchestrate them via `uvicorn` processes:
+```powershell
+$env:PYTHONIOENCODING="utf-8"
+python run_services.py
+```
+
 ### Running dbt
 ```bash
 cd dbt_transforms
@@ -152,6 +159,14 @@ Each service exposes these endpoints:
 
 ```
 GET  /{service}/health          # Health check
+
+Data Retrieval Endpoints:
+GET  /patients/patients         # Fetch list of patients from DuckDB marts (Via gateway)
+GET  /patients/patients/{id}    # Fetch single patient profile
+GET  /providers/providers       # Fetch list of providers from DuckDB marts (Via gateway)
+GET  /providers/providers/{id}  # Fetch single provider profile
+
+DBT Execution Endpoints:
 POST /{service}/run             # Run all dbt models
 POST /{service}/run/staging     # Run staging models only
 POST /{service}/run/intermediate # Run intermediate models only
@@ -159,11 +174,10 @@ POST /{service}/run/marts       # Run marts models only
 POST /{service}/test            # Run dbt tests
 ```
 
-Example:
 ```bash
-curl -X POST http://localhost:8000/patients/run
-curl -X POST http://localhost:8000/claims/run/staging
-curl -X GET  http://localhost:8000/providers/health
+curl -X POST http://127.0.0.1:8000/patients/run
+curl -X GET  http://127.0.0.1:8000/providers/providers
+curl -X GET  http://127.0.0.1:8000/providers/health
 ```
 
 ## Data Quality Checks

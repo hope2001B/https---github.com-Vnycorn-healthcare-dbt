@@ -22,13 +22,13 @@ weekly_encounters as (
         extract(week from created_at) as iso_week_number,
 
         -- Volume metrics
-        count(distinct order_id) as total_orders,
-        count(distinct driver_id) as unique_providers,
-        count(distinct order_id) as unique_encounters,
+        count(distinct appointment_id) as total_orders,
+        count(distinct provider_id) as unique_providers,
+        count(distinct appointment_id) as unique_encounters,
 
         -- Status breakdown
-        count(distinct case when status = 'completed' then order_id end) as completed_encounters,
-        count(distinct case when status = 'cancelled' then order_id end) as cancelled_encounters,
+        count(distinct case when status = 'completed' then appointment_id end) as completed_encounters,
+        count(distinct case when status = 'cancelled' then appointment_id end) as cancelled_encounters,
 
         -- Duration metrics
         avg(case when status = 'completed' then actual_duration_minutes end) as avg_actual_duration_minutes,
@@ -50,7 +50,7 @@ weekly_encounters as (
         count(distinct case
             when status = 'completed'
                 and actual_duration_minutes <= estimated_duration_minutes
-            then order_id
+            then appointment_id
         end) as on_time_encounters,
 
         -- Rates
@@ -59,9 +59,9 @@ weekly_encounters as (
 
     ROUND(
         CASE
-            WHEN count(distinct case when status = 'completed' then order_id end) IS NULL OR count(distinct case when status = 'completed' then order_id end) = 0
+            WHEN count(distinct case when status = 'completed' then appointment_id end) IS NULL OR count(distinct case when status = 'completed' then appointment_id end) = 0
             THEN 0
-            ELSE (CAST(count(distinct case when status = 'completed' and actual_duration_minutes <= estimated_duration_minutes then order_id end) AS DOUBLE) / CAST(count(distinct case when status = 'completed' then order_id end) AS DOUBLE)) * 100
+            ELSE (CAST(count(distinct case when status = 'completed' and actual_duration_minutes <= estimated_duration_minutes then appointment_id end) AS DOUBLE) / CAST(count(distinct case when status = 'completed' then appointment_id end) AS DOUBLE)) * 100
         END,
         2
     )
@@ -72,9 +72,9 @@ weekly_encounters as (
 
     ROUND(
         CASE
-            WHEN count(distinct order_id) IS NULL OR count(distinct order_id) = 0
+            WHEN count(distinct appointment_id) IS NULL OR count(distinct appointment_id) = 0
             THEN 0
-            ELSE (CAST(count(distinct case when status = 'completed' then order_id end) AS DOUBLE) / CAST(count(distinct order_id) AS DOUBLE)) * 100
+            ELSE (CAST(count(distinct case when status = 'completed' then appointment_id end) AS DOUBLE) / CAST(count(distinct appointment_id) AS DOUBLE)) * 100
         END,
         2
     )
@@ -88,7 +88,7 @@ weekly_encounters as (
     CASE
         WHEN count(distinct date(created_at)) IS NULL OR count(distinct date(created_at)) = 0
         THEN 0
-        ELSE CAST(count(distinct order_id) AS DOUBLE) / CAST(count(distinct date(created_at)) AS DOUBLE)
+        ELSE CAST(count(distinct appointment_id) AS DOUBLE) / CAST(count(distinct date(created_at)) AS DOUBLE)
     END
 
  as avg_daily_encounters,
@@ -98,9 +98,9 @@ weekly_encounters as (
 
 
     CASE
-        WHEN count(distinct driver_id) IS NULL OR count(distinct driver_id) = 0
+        WHEN count(distinct provider_id) IS NULL OR count(distinct provider_id) = 0
         THEN 0
-        ELSE CAST(count(distinct order_id) AS DOUBLE) / CAST(count(distinct driver_id) AS DOUBLE)
+        ELSE CAST(count(distinct appointment_id) AS DOUBLE) / CAST(count(distinct provider_id) AS DOUBLE)
     END
 
  as avg_encounters_per_provider,

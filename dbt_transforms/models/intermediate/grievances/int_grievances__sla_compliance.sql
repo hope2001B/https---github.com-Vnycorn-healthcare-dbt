@@ -38,8 +38,8 @@ categories as (
 ticket_metrics as (
     select
         t.ticket_id,
-        t.customer_id,
-        t.order_id,
+        t.patient_id,
+        t.appointment_id,
         t.category_id,
         cat.name as category_name,
         t.priority_id,
@@ -86,8 +86,8 @@ final as (
     select
         ticket_id,
         {{ surrogate_key(['ticket_id']) }} as ticket_sla_key,
-        customer_id,
-        order_id,
+        patient_id,
+        appointment_id,
         category_id,
         category_name,
         priority_id,

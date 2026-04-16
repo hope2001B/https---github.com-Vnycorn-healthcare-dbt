@@ -10,7 +10,7 @@ select
     'patients_missing_name' as check_name,
     'WARNING' as severity,
     'patient' as entity_type,
-    cast(customer_id as varchar) as entity_id,
+    cast(patient_id as varchar) as entity_id,
     'missing_required_field' as issue_type,
     'patient is missing name information - '
         || case when first_name is null then 'first_name ' else '' end

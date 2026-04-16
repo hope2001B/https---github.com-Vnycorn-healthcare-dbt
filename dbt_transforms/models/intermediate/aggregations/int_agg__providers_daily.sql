@@ -30,12 +30,12 @@ providers as (
 daily_provider_encounters as (
     select
         date(d.created_at) as activity_date,
-        d.driver_id,
+        d.provider_id,
 
         -- encounter volume
-        count(distinct d.order_id) as total_orders,
-        count(distinct case when d.status = 'completed' then d.order_id end) as completed_encounters,
-        count(distinct case when d.status = 'cancelled' then d.order_id end) as cancelled_encounters,
+        count(distinct d.appointment_id) as total_orders,
+        count(distinct case when d.status = 'completed' then d.appointment_id end) as completed_encounters,
+        count(distinct case when d.status = 'cancelled' then d.appointment_id end) as cancelled_encounters,
 
         -- Duration metrics (completed only)
         avg(case when d.status = 'completed' then d.actual_duration_minutes end) as avg_encounter_duration_minutes,
@@ -57,39 +57,39 @@ daily_provider_encounters as (
         count(distinct case
             when d.status = 'completed'
                 and d.actual_duration_minutes <= d.estimated_duration_minutes
-            then d.order_id
+            then d.appointment_id
         end) as on_time_encounters,
 
         {{ safe_divide_pct(
-            'count(distinct case when d.status = \'completed\' and d.actual_duration_minutes <= d.estimated_duration_minutes then d.order_id end)',
-            'count(distinct case when d.status = \'completed\' then d.order_id end)'
+            'count(distinct case when d.status = \'completed\' and d.actual_duration_minutes <= d.estimated_duration_minutes then d.appointment_id end)',
+            'count(distinct case when d.status = \'completed\' then d.appointment_id end)'
         ) }} as on_time_rate_pct,
 
         -- Completion rate
         {{ safe_divide_pct(
-            'count(distinct case when d.status = \'completed\' then d.order_id end)',
-            'count(distinct d.order_id)'
+            'count(distinct case when d.status = \'completed\' then d.appointment_id end)',
+            'count(distinct d.appointment_id)'
         ) }} as completion_rate_pct
 
     from encounters d
-    group by date(d.created_at), d.driver_id
+    group by date(d.created_at), d.provider_id
 ),
 
 daily_provider_earnings as (
     select
         date(o.appointment_at) as activity_date,
-        o.driver_id,
+        o.provider_id,
         coalesce(sum(cast(null as numeric)), 0) as total_tips_earned,
         coalesce(sum(o.total_amount), 0) as total_encounter_fee_value,
-        count(distinct o.order_id) as encounters_handled
+        count(distinct o.appointment_id) as encounters_handled
     from encounters o
-    where o.driver_id is not null
-    group by date(o.appointment_at), o.driver_id
+    where o.provider_id is not null
+    group by date(o.appointment_at), o.provider_id
 ),
 
 final as (
     select
-        {{ surrogate_key(['ddd.activity_date', 'ddd.driver_id']) }} as daily_provider_key,
+        {{ surrogate_key(['ddd.activity_date', 'ddd.provider_id']) }} as daily_provider_key,
         ddd.activity_date,
         extract(year from ddd.activity_date) as activity_year,
         extract(month from ddd.activity_date) as activity_month,
@@ -97,7 +97,7 @@ final as (
         dayname(ddd.activity_date) as day_name,
 
         -- provider info
-        ddd.driver_id,
+        ddd.provider_id,
         dr.first_name as provider_first_name,
         dr.last_name as provider_last_name,
         dr.provider_type,
@@ -133,10 +133,10 @@ final as (
 
     from daily_provider_encounters ddd
     left join providers dr
-        on ddd.driver_id = dr.driver_id
+        on ddd.provider_id = dr.provider_id
     left join daily_provider_earnings dde
         on ddd.activity_date = dde.activity_date
-        and ddd.driver_id = dde.driver_id
+        and ddd.provider_id = dde.provider_id
 )
 
 select * from final

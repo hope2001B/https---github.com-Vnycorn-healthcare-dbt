@@ -4,13 +4,13 @@ models:
   - name: stg_claims__claims
     description: Staged insurance claims records
     columns:
-      - name: order_item_id
+      - name: claim_id
         description: Primary key for claims       # fixed: was payment_id (doesn't exist)
         tests:
           - not_null
 
-      - name: order_id
-        description: Foreign key to orders
+      - name: patient_id
+        description: Foreign key to patient
         tests:
           - not_null
 

@@ -2,7 +2,7 @@
 with source as (select * from "healthcare"."RAW_CUSTOMER"."customer_gift_cards"),
 renamed as (
     select
-        gift_card_id, customer_id,
+        gift_card_id, customer_id as patient_id,
         null::varchar as card_number,
         null::varchar as currency,
         null::varchar as insurance_plan_name,

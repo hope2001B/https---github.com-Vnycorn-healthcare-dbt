@@ -9,10 +9,10 @@ with source as (
 
 renamed as (
     select
-        restaurant_id,
-        restaurant_name,
+        restaurant_id   as facility_id,
+        restaurant_name as facility_name,
 
-        null::varchar as restaurant_type,
+        null::varchar   as facility_type,
         null::varchar as health_permit,
         null::integer as bed_capacity,
         null::date as established_date,

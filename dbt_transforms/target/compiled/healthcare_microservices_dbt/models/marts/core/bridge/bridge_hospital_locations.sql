@@ -23,11 +23,11 @@ final as (
         rl.location_id,
 
         -- Foreign keys
-        md5(cast(coalesce(cast(rl.restaurant_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT)) as facility_sk,
-        rl.restaurant_id,
+        md5(cast(coalesce(cast(rl.facility_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT)) as facility_sk,
+        rl.facility_id,
 
         -- facility context
-        r.restaurant_name,
+        r.facility_name,
         cast(null as varchar),
         cast(null as varchar) as facility_status,
 
@@ -63,7 +63,7 @@ final as (
         current_timestamp as dbt_updated_at
 
     from facility_locations rl
-    left join facilities r on rl.restaurant_id = r.restaurant_id
+    left join facilities r on rl.facility_id = r.facility_id
 )
 
 select * from final

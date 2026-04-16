@@ -18,7 +18,7 @@
 
 with provider_ratings as (
     select
-        driver_id,
+        provider_id,
         overall_rating,
         created_at
     from "healthcare"."dev_staging"."stg_provider__provider_ratings"
@@ -26,7 +26,7 @@ with provider_ratings as (
 
 provider_rating_stats as (
     select
-        driver_id,
+        provider_id,
         count(*) as total_ratings,
         avg(overall_rating) as avg_rating,
         stddev(overall_rating) as rating_stddev,
@@ -38,13 +38,13 @@ provider_rating_stats as (
         -- Older ratings (8-30 days ago)
         avg(case when created_at between current_timestamp - interval '30 days' and current_timestamp - interval '7 days' then overall_rating end) as older_avg
     from provider_ratings
-    group by driver_id
+    group by provider_id
     having count(*) >= 10
 ),
 
 rating_anomalies as (
     select
-        driver_id,
+        provider_id,
         total_ratings,
         round(avg_rating, 2) as overall_avg,
         round(recent_avg, 2) as recent_avg,
@@ -71,7 +71,7 @@ select
         when issue_type = 'PERFORMANCE_DECLINE' then 'ERROR'
         else 'INFO'
     end as severity,
-    driver_id,
+    provider_id,
     total_ratings,
     overall_avg,
     recent_avg,

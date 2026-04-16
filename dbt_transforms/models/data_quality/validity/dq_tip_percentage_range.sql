@@ -12,7 +12,7 @@ select
     'tip_percentage_range' as check_name,
     'WARNING' as severity,
     'claim_line_item' as entity_type,
-    cast(order_item_id as varchar) as entity_id,     -- fixed: was tip_id (doesn't exist)
+    cast(cpt_code as varchar) as entity_id,     -- fixed: was tip_id (doesn't exist)
     'out_of_range' as issue_type,
     case
         when line_patient_paid < 0
@@ -21,7 +21,7 @@ select
             then 'Patient paid more than billed: ' || cast(line_patient_paid as varchar)
                 || ' vs billed: ' || cast(line_billed_amount as varchar)
     end
-        || ' (customer_id: ' || coalesce(cast(customer_id as varchar), 'N/A') || ')'
+        || ' (patient_id: ' || coalesce(cast(patient_id as varchar), 'N/A') || ')'
     as issue_details,
     current_timestamp as checked_at
 

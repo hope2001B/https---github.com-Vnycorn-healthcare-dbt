@@ -16,13 +16,13 @@ select
     'Refund (status: ' || coalesce(r.status, 'N/A')
         || ') exists for appointment with payment status: '
         || coalesce(p.claim_status, 'NO_PAYMENT')
-        || ' (order_id: ' || cast(r.order_id as varchar) || ')'
+        || ' (appointment_id: ' || cast(r.appointment_id as varchar) || ')'
     as issue_details,
     current_timestamp as checked_at
 
 from "healthcare"."dev_staging"."stg_claims__claim_refunds" r
 left join "healthcare"."dev_staging"."stg_claims__claims" p
-    on r.order_id = p.order_id
-where p.order_item_id is null
+    on r.appointment_id = p.claim_id
+where p.claim_id is null
    or p.claim_status in ('failed', 'pending', 'cancelled')
   );

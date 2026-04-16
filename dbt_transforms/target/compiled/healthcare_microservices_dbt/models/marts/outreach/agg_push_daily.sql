@@ -27,7 +27,7 @@ final as (
         sum(open_count) as total_opens,
 
         -- Unique recipients
-        count(distinct customer_id) as unique_recipients,
+        count(distinct patient_id) as unique_recipients,
 
         -- Rates
         

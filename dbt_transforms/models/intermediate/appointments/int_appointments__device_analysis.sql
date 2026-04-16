@@ -29,7 +29,7 @@ patient_sessions as (
 -- Get the most recent device per patient before or at encounter time
 patient_latest_device as (
     select
-        customer_id,
+        patient_id,
         device_id,
         device_type,
         device_model,
@@ -38,7 +38,7 @@ patient_latest_device as (
         is_push_enabled,
         last_active_at,
         row_number() over (
-            partition by customer_id
+            partition by patient_id
             order by last_active_at desc
         ) as rn
     from patient_devices
@@ -47,14 +47,14 @@ patient_latest_device as (
 -- Get session closest to encounter placement
 encounter_sessions as (
     select
-        sd.customer_id,
+        sd.patient_id,
         sd.session_id,
         sd.device_id as session_device_id,
         sd.started_at as session_start_at,
         sd.duration_seconds as session_duration_seconds,
         sd.page_views as session_page_views,
         row_number() over (
-            partition by sd.customer_id, date(sd.started_at)
+            partition by sd.patient_id, date(sd.started_at)
             order by sd.started_at desc
         ) as rn
     from patient_sessions sd
@@ -63,9 +63,9 @@ encounter_sessions as (
 final as (
     select
         -- encounter identifiers
-        o.order_id,
-        o.customer_id,
-        o.restaurant_id,
+        o.appointment_id,
+        o.patient_id,
+        o.facility_id,
         o.encounter_type,
         o.channel,
         o.status as encounter_status,

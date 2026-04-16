@@ -7,7 +7,7 @@ select
     'appointment_amount_range' as check_name,
     'ERROR' as severity,
     'appointment' as entity_type,
-    cast(order_id as varchar) as entity_id,
+    cast(appointment_id as varchar) as entity_id,
     'out_of_range' as issue_type,
     case
         when total_amount <= 0 then 'appointment total_amount is non-positive: ' || cast(total_amount as varchar)

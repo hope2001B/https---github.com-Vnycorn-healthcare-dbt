@@ -28,8 +28,8 @@ daily_volume as (
     select
         date(t.created_at) as ticket_date,
         count(*) as total_tickets,
-        count(distinct t.customer_id) as unique_patients,
-        count(distinct t.order_id) as unique_encounters,
+        count(distinct t.patient_id) as unique_patients,
+        count(distinct t.appointment_id) as unique_encounters,
 
         -- Channel breakdown
         count(case when t.channel = 'chat' then 1 end) as chat_tickets,

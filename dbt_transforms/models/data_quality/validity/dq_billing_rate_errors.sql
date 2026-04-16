@@ -19,8 +19,8 @@
 with facility_reimbursement_rates as (
     select
         commission_id,
-        restaurant_id,
-        order_id,
+        facility_id,
+        appointment_id,
         order_amount,
         commission_rate,
         commission_amount,
@@ -30,8 +30,8 @@ with facility_reimbursement_rates as (
 expected_vs_actual as (
     select
         commission_id,
-        restaurant_id,
-        order_id,
+        facility_id,
+        appointment_id,
         order_amount,
         commission_rate,
         commission_amount as recorded_reimbursement_rate,
@@ -60,8 +60,8 @@ select
         else 'WARNING'
     end as severity,
     commission_id,
-    restaurant_id,
-    order_id,
+    facility_id,
+    appointment_id,
     order_amount,
     commission_rate,
     recorded_reimbursement_rate,

@@ -10,11 +10,11 @@ with source as (
 renamed as (
     select
         event_id                as availability_id,
-        driver_id,
+        driver_id               as provider_id,
         null::varchar           as day_of_week,
         start_time,
         null::time              as end_time,
-        null::varchar           as restaurant_id,
+        null::varchar           as facility_id,
         null::varchar           as clinic_room,
         null::boolean           as is_telehealth,
         null::boolean           as is_available,

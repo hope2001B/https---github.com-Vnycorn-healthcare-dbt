@@ -7,14 +7,14 @@ select
     'patient_appointment_orphans' as check_name,
     'CRITICAL' as severity,
     'appointment' as entity_type,
-    cast(o.order_id as varchar) as entity_id,
+    cast(o.appointment_id as varchar) as entity_id,
     'orphaned_reference' as issue_type,
-    'appointment references non-existent customer_id: ' || cast(o.customer_id as varchar)
+    'appointment references non-existent patient_id: ' || cast(o.patient_id as varchar)
     as issue_details,
     current_timestamp as checked_at
 
 from "healthcare"."dev_staging"."stg_appointments__appointments" o
 left join "healthcare"."dev_staging"."stg_patient__patients" c
     on 1=0
-where o.customer_id is not null
-  and c.customer_id is null
+where o.patient_id is not null
+  and c.patient_id is null

@@ -4,7 +4,7 @@ models:
   - name: dim_hospital
     description: Hospital dimension
     columns:
-      - name: restaurant_id
+      - name: facility_id
         tests:
           - not_null
           - unique
@@ -12,7 +12,7 @@ models:
   - name: dim_patient
     description: Patient dimension  
     columns:
-      - name: customer_id
+      - name: patient_id
         tests:
           - not_null
           - unique
@@ -24,7 +24,7 @@ models:
   - name: dim_provider
     description: Provider dimension
     columns:
-      - name: driver_id
+      - name: provider_id
         tests:
           - not_null
           - unique
@@ -32,7 +32,7 @@ models:
   - name: fct_claims
     description: Claims fact table
     columns:
-      - name: order_item_id
+      - name: claim_id
         tests:
           - not_null
           - unique
@@ -40,7 +40,7 @@ models:
   - name: fct_patient_health_outcomes
     description: Patient outcomes
     columns:
-      - name: customer_id
+      - name: patient_id
         tests:
           - not_null
           - unique
@@ -48,7 +48,7 @@ models:
   - name: fct_provider_performance
     description: Provider performance
     columns:
-      - name: driver_id
+      - name: provider_id
         tests:
           - not_null
           - unique

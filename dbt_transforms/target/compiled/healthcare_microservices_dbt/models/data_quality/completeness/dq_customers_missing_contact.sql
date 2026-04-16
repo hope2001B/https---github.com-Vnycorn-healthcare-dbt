@@ -7,7 +7,7 @@ select
     'patients_missing_contact' as check_name,
     'ERROR' as severity,
     'patient' as entity_type,
-    cast(customer_id as varchar) as entity_id,
+    cast(patient_id as varchar) as entity_id,
     'missing_required_field' as issue_type,
     'patient is missing contact information - '
         || case when email is null then 'email ' else '' end

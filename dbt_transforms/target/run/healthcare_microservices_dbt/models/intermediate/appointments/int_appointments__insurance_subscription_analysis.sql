@@ -22,7 +22,7 @@ patient_subscriptions as (
 patient_active_sub as (
     select
         subscription_id,
-        customer_id,
+        patient_id,
         plan_id,
         insurance_type,
         coverage_level,
@@ -40,7 +40,7 @@ patient_active_sub as (
         is_primary,
         created_at,
         row_number() over (
-            partition by customer_id
+            partition by patient_id
             order by created_at desc
         ) as rn
     from patient_subscriptions
@@ -50,10 +50,10 @@ final as (
     select
         -- encounter identifiers
         o.appointment_id,
-        o.order_id,
-        o.customer_id,
-        o.restaurant_id,
-        o.driver_id,
+        o.appointment_id,
+        o.patient_id,
+        o.facility_id,
+        o.provider_id,
         o.status                                as encounter_status,
         o.encounter_type,
         o.channel,
@@ -99,15 +99,15 @@ CASE
         o.discount_amount                       as subscription_discount,
         cas.copay_amount                        as expected_copay,
 
-        -- fixed: removed som (sub_encounter_metrics) join — restaurant_id doesn't exist
+        -- fixed: removed som (sub_encounter_metrics) join — facility_id doesn't exist
         -- in subscriptions table; replaced with nulls
         cast(null as integer)                   as total_subscription_encounters,
         cast(null as varchar)                   as subscription_frequency,
 
         -- Flags
         case
-            when cas.customer_id is not null and cas.is_active = true then 'subscriber_encounter'
-            when cas.customer_id is not null then 'subscriber_non_active'
+            when cas.patient_id is not null and cas.is_active = true then 'subscriber_encounter'
+            when cas.patient_id is not null then 'subscriber_non_active'
             else 'non_subscriber'
         end as subscription_encounter_type,
 
@@ -117,7 +117,7 @@ CASE
 
     from encounters o
     left join patient_active_sub cas
-        on o.customer_id = cas.customer_id      -- fixed: was 1=0 (always false join)
+        on o.patient_id = cas.patient_id      -- fixed: was 1=0 (always false join)
         and cas.rn = 1
 )
 

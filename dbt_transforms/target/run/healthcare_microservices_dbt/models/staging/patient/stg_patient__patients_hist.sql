@@ -6,7 +6,7 @@ with source as (select * from "healthcare"."RAW_CUSTOMER"."customers_hist"),
 renamed as (
     select
         null::varchar as history_id,
-        null::varchar as customer_id,
+        null::varchar as patient_id,
         null::varchar as changed_fields,
         event_data,
         null::varchar as new_value,

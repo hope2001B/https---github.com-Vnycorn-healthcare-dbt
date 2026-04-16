@@ -16,7 +16,7 @@ select
         || ' (' || cast(extract(epoch from (current_timestamp - created_at)) / 3600 as integer)
         || ' hours). First response: '
         || coalesce(cast(first_response_at as varchar), 'NONE')
-        || ', patient: ' || coalesce(cast(customer_id as varchar), 'N/A')
+        || ', patient: ' || coalesce(cast(patient_id as varchar), 'N/A')
     as issue_details,
     current_timestamp as checked_at
 

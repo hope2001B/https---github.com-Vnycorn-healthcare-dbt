@@ -61,7 +61,7 @@ final as (
 
  as survey_key,
         s.ticket_id,
-        s.customer_id,
+        s.patient_id,
 
         -- Ratings
         s.rating,

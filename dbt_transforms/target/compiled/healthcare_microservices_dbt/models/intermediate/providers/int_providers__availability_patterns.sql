@@ -11,7 +11,7 @@
 */
 
 with providers as (
-    select driver_id, is_active as provider_status, created_at as provider_created_at
+    select provider_id, is_active as provider_status, created_at as provider_created_at
     from "healthcare"."dev_staging"."stg_provider__providers"
 ),
 
@@ -30,7 +30,7 @@ encounters as (
 -- Aggregate performance periods for online/active hours
 hours_metrics as (
     select
-        driver_id,                                                          -- fixed: was GROUP BY appointment_id
+        provider_id,                                                          -- fixed: was GROUP BY appointment_id
         sum(coalesce(online_hours, 0))      as total_online_hours,
         sum(coalesce(active_hours, 0))      as total_active_hours,
         count(*)                            as total_performance_periods,
@@ -39,13 +39,13 @@ hours_metrics as (
         min(period_start)                   as first_performance_period,
         max(period_end)                     as last_performance_period
     from performance
-    group by driver_id                                                      -- fixed: was appointment_id
+    group by provider_id                                                      -- fixed: was appointment_id
 ),
 
 -- Shift-based availability patterns
 shift_availability as (
     select
-        driver_id,                                                          -- fixed: was GROUP BY appointment_id
+        provider_id,                                                          -- fixed: was GROUP BY appointment_id
         count(*)                                        as total_scheduled_shifts,
         count(case when actual_start is not null then 1 end) as shifts_started,
         count(case when actual_end   is not null then 1 end) as shifts_finished,
@@ -57,13 +57,13 @@ shift_availability as (
             end
         ) as total_worked_hours
     from shifts
-    group by driver_id                                                      -- fixed: was appointment_id
+    group by provider_id                                                      -- fixed: was appointment_id
 ),
 
 -- Peak hour coverage: how often does the provider work during peak hours
 peak_hour_shifts as (
     select
-        driver_id,                                                          -- fixed: was GROUP BY appointment_id
+        provider_id,                                                          -- fixed: was GROUP BY appointment_id
         -- Lunch peak (11-14) — hardcoded: analysis_windows var not defined in dbt_project.yml
         count(case when extract(hour from scheduled_start) between 11 and 14 then 1 end) as lunch_peak_shifts,
         -- Dinner peak (18-21)
@@ -71,46 +71,46 @@ peak_hour_shifts as (
         count(*) as total_shifts_for_peak
     from shifts
     where status in ('completed', 'in_progress')
-    group by driver_id                                                      -- fixed: was appointment_id
+    group by provider_id                                                      -- fixed: was appointment_id
 ),
 
 -- Encounter hour distribution
 encounter_hours as (
     select
-        driver_id,
+        provider_id,
         extract(hour from created_at) as encounter_hour,
         count(*) as encounters_in_hour
     from encounters
-    where driver_id is not null
-    group by driver_id, extract(hour from created_at)                      -- fixed: was GROUP BY appointment_id
+    where provider_id is not null
+    group by provider_id, extract(hour from created_at)                      -- fixed: was GROUP BY appointment_id
 ),
 
 -- Peak encounter hour per provider
 peak_encounter_hour as (
     select
-        driver_id,
+        provider_id,
         encounter_hour as most_active_hour,
         encounters_in_hour as most_active_hour_encounters
     from encounter_hours
-    qualify row_number() over (partition by driver_id order by encounters_in_hour desc) = 1
+    qualify row_number() over (partition by provider_id order by encounters_in_hour desc) = 1
 ),
 
 -- Weekly consistency: how many distinct weeks had shifts
 weekly_consistency as (
     select
-        driver_id,                                                          -- fixed: was GROUP BY appointment_id
+        provider_id,                                                          -- fixed: was GROUP BY appointment_id
         count(distinct date_trunc('week', shift_date)) as weeks_with_shifts,
         min(shift_date) as first_shift_date,
         max(shift_date) as last_shift_date
     from shifts
     where status in ('completed', 'in_progress')
-    group by driver_id                                                      -- fixed: was appointment_id
+    group by provider_id                                                      -- fixed: was appointment_id
 ),
 
 -- Recent 30-day availability
 recent_availability as (
     select
-        driver_id,                                                          -- fixed: was GROUP BY appointment_id
+        provider_id,                                                          -- fixed: was GROUP BY appointment_id
         count(distinct shift_date) as recent_days_worked,
         sum(
             case when actual_start is not null and actual_end is not null
@@ -121,17 +121,17 @@ recent_availability as (
         sum(coalesce(deliveries_completed, 0)) as recent_encounters
     from shifts
     where shift_date >= current_date - interval '30' day
-    group by driver_id                                                      -- fixed: was appointment_id
+    group by provider_id                                                      -- fixed: was appointment_id
 ),
 
 final as (
     select
-        d.driver_id,
+        d.provider_id,
         
 
 
     MD5(
-        COALESCE(CAST(d.driver_id AS VARCHAR), '_NULL_')
+        COALESCE(CAST(d.provider_id AS VARCHAR), '_NULL_')
     )
 
  as provider_key,
@@ -234,12 +234,12 @@ final as (
         hm.last_performance_period
 
     from providers d
-    left join hours_metrics      hm  on d.driver_id = hm.driver_id
-    left join shift_availability sa  on d.driver_id = sa.driver_id
-    left join peak_hour_shifts   phs on d.driver_id = phs.driver_id
-    left join peak_encounter_hour pdh on d.driver_id = pdh.driver_id
-    left join weekly_consistency wc  on d.driver_id = wc.driver_id
-    left join recent_availability ra on d.driver_id = ra.driver_id
+    left join hours_metrics      hm  on d.provider_id = hm.provider_id
+    left join shift_availability sa  on d.provider_id = sa.provider_id
+    left join peak_hour_shifts   phs on d.provider_id = phs.provider_id
+    left join peak_encounter_hour pdh on d.provider_id = pdh.provider_id
+    left join weekly_consistency wc  on d.provider_id = wc.provider_id
+    left join recent_availability ra on d.provider_id = ra.provider_id
 )
 
 select * from final

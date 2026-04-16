@@ -16,9 +16,9 @@ encounters as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['oi.order_item_id']) }} as encounter_item_sk,
-        oi.order_item_id,
-        oi.menu_item_id,
+        {{ dbt_utils.generate_surrogate_key(['oi.claim_line_id']) }} as encounter_item_sk,
+        oi.claim_id,
+        oi.claim_line_id,
         oi.cpt_code,
         oi.cpt_description,
         oi.service_date,
@@ -29,12 +29,12 @@ final as (
         oi.restriction_type,
         oi.denial_reason,
 
-        -- Patient / encounter context via customer_id
+        -- Patient / encounter context via patient_id
         o.appointment_id,
-        o.customer_id,
         o.patient_id,
-        o.restaurant_id,
-        o.driver_id,
+        o.patient_id,
+        o.facility_id,
+        o.provider_id,
         o.status         as encounter_status,
         o.encounter_type,
         o.appointment_at,
@@ -57,7 +57,7 @@ final as (
 
     from encounter_items oi
     left join encounters o
-        on oi.customer_id = o.customer_id               -- fixed: no order_id in claim_line_items
+        on oi.patient_id = o.patient_id               -- fixed: no appointment_id in claim_line_items
 )
 
 select * from final

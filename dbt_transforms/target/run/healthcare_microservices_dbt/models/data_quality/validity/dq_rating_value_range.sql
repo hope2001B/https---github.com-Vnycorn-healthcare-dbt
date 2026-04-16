@@ -11,7 +11,7 @@ select
     'rating_value_range' as check_name,
     'ERROR' as severity,
     'hospital' as entity_type,
-    cast(restaurant_id as varchar) as entity_id,
+    cast(facility_id as varchar) as entity_id,
     'out_of_range' as issue_type,
     'hospital cast(null as numeric) as avg_rating_null is out of valid range (0-5): ' || cast(cast(null as numeric) as varchar)
     as issue_details,

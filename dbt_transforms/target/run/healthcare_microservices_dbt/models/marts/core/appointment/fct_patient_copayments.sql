@@ -25,18 +25,18 @@ encounters as (
 
 final as (
     select
-        md5(cast(coalesce(cast(t.order_item_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT))  as tip_sk,
-        t.order_item_id,
-        t.menu_item_id,
+        md5(cast(coalesce(cast(t.claim_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT))  as tip_sk,
+        t.claim_id,
+        t.claim_line_id,
         t.cpt_code,
 
-        -- Foreign keys via customer_id
-        md5(cast(coalesce(cast(t.customer_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT))    as patient_sk,
-        t.customer_id,
-        md5(cast(coalesce(cast(o.restaurant_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT))  as facility_sk,
-        o.restaurant_id,
-        md5(cast(coalesce(cast(o.driver_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT))      as provider_sk,
-        o.driver_id,
+        -- Foreign keys via patient_id
+        md5(cast(coalesce(cast(t.patient_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT))    as patient_sk,
+        t.patient_id,
+        md5(cast(coalesce(cast(o.facility_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT))  as facility_sk,
+        o.facility_id,
+        md5(cast(coalesce(cast(o.provider_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT))      as provider_sk,
+        o.provider_id,
         o.appointment_id,
 
         -- Date/Time keys
@@ -93,7 +93,7 @@ final as (
 
     from claim_items t
     left join encounters o
-        on t.customer_id = o.customer_id               -- fixed: no order_id/driver_id in claim_line_items
+        on t.patient_id = o.patient_id               -- fixed: no appointment_id/provider_id in claim_line_items
 )
 
 select * from final

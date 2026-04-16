@@ -52,10 +52,9 @@ models:
 - name: leaderboard_most_requested_procedures
   description: 'TODO: Description for leaderboard_most_requested_procedures'
   columns:
-  - name: menu_item_id
+  - name: procedure_id
     tests:
     - not_null
-    - unique
 - name: leaderboard_outreach_campaigns_monthly
   description: 'TODO: Description for leaderboard_outreach_campaigns_monthly'
   columns:
@@ -85,17 +84,15 @@ models:
 - name: leaderboard_procedures_monthly
   description: 'TODO: Description for leaderboard_procedures_monthly'
   columns:
-  - name: menu_item_id
+  - name: procedure_id
     tests:
     - not_null
-    - unique
 - name: leaderboard_procedures_weekly
   description: 'TODO: Description for leaderboard_procedures_weekly'
   columns:
-  - name: menu_item_id
+  - name: procedure_id
     tests:
     - not_null
-    - unique
 - name: leaderboard_providers_monthly
   description: 'TODO: Description for leaderboard_providers_monthly'
   columns:

@@ -39,8 +39,8 @@ category_daily as (
         -- Volume
         count(*) as total_tickets,
         count(case when t.resolved_at is not null then 1 end) as resolved_tickets,
-        count(distinct t.customer_id) as unique_patients,
-        count(distinct t.order_id) as unique_encounters_affected,
+        count(distinct t.patient_id) as unique_patients,
+        count(distinct t.appointment_id) as unique_encounters_affected,
 
         -- Channel breakdown within category
         count(distinct t.channel) as channel_count,

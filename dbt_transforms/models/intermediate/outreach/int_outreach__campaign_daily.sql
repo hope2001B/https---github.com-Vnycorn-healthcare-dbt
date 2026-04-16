@@ -28,7 +28,7 @@ daily_impressions as (
         date(i.timestamp) as activity_date,
         count(*) as impressions,
         sum(i.impression_cost) as impression_cost,
-        count(distinct i.customer_id) as unique_users_reached
+        count(distinct i.patient_id) as unique_users_reached
     from {{ ref('stg_outreach__campaign_impressions') }} i
     inner join {{ ref('stg_outreach__campaign_creatives') }} cr
         on i.creative_id = cr.creative_id
@@ -43,7 +43,7 @@ daily_clicks as (
         date(cl.timestamp) as activity_date,
         count(*) as clicks,
         sum(cl.click_cost) as click_cost,
-        count(distinct cl.customer_id) as unique_clickers
+        count(distinct cl.patient_id) as unique_clickers
     from {{ ref('stg_outreach__campaign_clicks') }} cl
     inner join {{ ref('stg_outreach__campaign_impressions') }} i
         on cl.impression_id = i.impression_id
@@ -60,8 +60,8 @@ daily_conversions as (
         date(timestamp) as activity_date,
         count(*) as conversions,
         sum(conversion_value) as conversion_value,
-        count(distinct customer_id) as unique_converters,
-        count(distinct order_id) as attributed_orders
+        count(distinct patient_id) as unique_converters,
+        count(distinct appointment_id) as attributed_orders
     from {{ ref('stg_outreach__campaign_conversions') }}
     group by attributed_to_campaign, date(timestamp)
 ),

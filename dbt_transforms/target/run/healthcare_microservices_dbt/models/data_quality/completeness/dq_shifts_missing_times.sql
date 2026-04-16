@@ -15,7 +15,7 @@ select
     'Shift is missing time data - '
         || case when scheduled_start is null then 'scheduled_start ' else '' end
         || case when scheduled_end is null then 'scheduled_end ' else '' end
-        || '(driver_id: ' || coalesce(cast(driver_id as varchar), 'N/A') || ')'
+        || '(provider_id: ' || coalesce(cast(provider_id as varchar), 'N/A') || ')'
     as issue_details,
     current_timestamp as checked_at
 

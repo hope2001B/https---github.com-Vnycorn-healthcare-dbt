@@ -22,10 +22,10 @@ final as (
     select
         -- identifiers
         o.appointment_id,
-        o.order_id,
-        o.driver_id,
-        o.customer_id,
-        o.restaurant_id,
+        o.appointment_id,
+        o.provider_id,
+        o.patient_id,
+        o.facility_id,
 
         -- attempt details (mapped from appointment fields)
         1                           as attempt_number,       -- fixed: was da.cast(null as integer) — broken syntax
@@ -69,7 +69,7 @@ final as (
         o.created_at                as encounter_created_at
 
     from encounters o
-    left join providers dr on o.driver_id = dr.driver_id
+    left join providers dr on o.provider_id = dr.provider_id
 )
 
 select * from final

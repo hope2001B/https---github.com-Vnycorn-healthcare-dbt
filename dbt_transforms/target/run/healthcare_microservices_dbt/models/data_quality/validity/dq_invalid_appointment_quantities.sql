@@ -5,7 +5,7 @@
 
 with encounter_items as (
     select
-        order_item_id,
+        claim_id,
         cpt_code,                                   -- fixed: was procedure_id
         cpt_description,                            -- fixed: was item_name
         units_of_service,
@@ -17,7 +17,7 @@ with encounter_items as (
 
 invalid_quantities as (
     select
-        order_item_id,
+        claim_id,
         cpt_code,
         cpt_description,
         units_of_service,
@@ -40,7 +40,7 @@ select
         when issue_type = 'VERY_HIGH' then 'WARNING'
         else 'INFO'
     end as severity,
-    order_item_id,
+    claim_id,
     cpt_code,
     cpt_description,
     units_of_service,

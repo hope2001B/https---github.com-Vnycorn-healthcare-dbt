@@ -2,9 +2,9 @@
 with source as (select * from {{ source('raw_provider', 'provider_ratings') }}),
 renamed as (
     select
-        rating_id, driver_id,
-        null::varchar as customer_id,
-        order_id, overall_rating,
+        rating_id, driver_id as provider_id,
+        null::varchar as patient_id,
+        order_id as appointment_id, overall_rating,
         null::numeric as professionalism_rating,
         timeliness_rating,
         null::numeric as service_rating,

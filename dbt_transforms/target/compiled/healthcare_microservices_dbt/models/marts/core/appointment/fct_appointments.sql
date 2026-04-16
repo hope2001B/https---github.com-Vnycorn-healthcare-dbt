@@ -26,17 +26,17 @@ payments as (
 
 encounter_aggregates as (
     select
-        customer_id,                                -- best available grouping key linking to appointments
+        patient_id,                                -- best available grouping key linking to appointments
         count(*) as item_count,
         sum(units_of_service) as total_quantity,
         sum(line_billed_amount) as items_subtotal   -- fixed: total_price → line_billed_amount
     from encounter_items
-    group by customer_id
+    group by patient_id
 ),
 
 encounter_status_metrics as (
     select
-        order_id,
+        appointment_id,
         min(case when new_status = 'scheduled'  then event_timestamp end) as scheduled_at,
         min(case when new_status = 'confirmed'  then event_timestamp end) as confirmed_at,
         min(case when new_status = 'preparing'  then event_timestamp end) as preparing_at,
@@ -45,7 +45,7 @@ encounter_status_metrics as (
         min(case when new_status = 'completed'  then event_timestamp end) as completed_at,
         min(case when new_status = 'cancelled'  then event_timestamp end) as cancelled_at
     from encounter_status
-    group by order_id
+    group by appointment_id
 ),
 
 final as (
@@ -53,16 +53,16 @@ final as (
         -- Primary key
         md5(cast(coalesce(cast(o.appointment_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT)) as encounter_sk,
         o.appointment_id,
-        o.order_id,
+        o.appointment_id,
 
         -- Foreign keys
-        md5(cast(coalesce(cast(o.customer_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT)) as patient_sk,
-        o.customer_id,
+        md5(cast(coalesce(cast(o.patient_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT)) as patient_sk,
         o.patient_id,
-        md5(cast(coalesce(cast(o.restaurant_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT)) as facility_sk,
-        o.restaurant_id,
-        md5(cast(coalesce(cast(o.driver_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT)) as provider_sk,
-        o.driver_id,
+        o.patient_id,
+        md5(cast(coalesce(cast(o.facility_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT)) as facility_sk,
+        o.facility_id,
+        md5(cast(coalesce(cast(o.provider_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT)) as provider_sk,
+        o.provider_id,
 
         -- Date/Time keys
         date(o.appointment_at) as encounter_date,
@@ -137,11 +137,11 @@ final as (
 
     from encounters o
     left join encounter_aggregates oa
-        on o.customer_id = oa.customer_id           -- fixed: no shared order key; joining on customer_id
+        on o.patient_id = oa.patient_id           -- fixed: no shared order key; joining on patient_id
     left join encounter_status_metrics os
-        on o.order_id = os.order_id                 -- fixed: join on order_id (exists in both)
+        on o.appointment_id = os.appointment_id                 -- fixed: join on appointment_id (exists in both)
     left join payments p
-        on o.order_id = p.order_id
+        on o.appointment_id = p.claim_id
 )
 
 select * from final

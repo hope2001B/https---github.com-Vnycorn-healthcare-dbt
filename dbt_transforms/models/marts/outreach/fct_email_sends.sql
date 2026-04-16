@@ -50,7 +50,7 @@ final as (
 
         s.send_id,
         s.campaign_id,
-        s.customer_id,
+        s.patient_id,
 
         -- Campaign context
         c.name,

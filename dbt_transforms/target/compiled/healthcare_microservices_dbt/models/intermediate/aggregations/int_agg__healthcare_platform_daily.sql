@@ -38,12 +38,12 @@ support_tickets as (
 daily_encounters as (
     select
         date(created_at) as kpi_date,
-        count(distinct order_id) as total_orders,
-        count(distinct case when status = 'completed' then order_id end) as completed_encounters,
-        count(distinct case when status = 'cancelled' then order_id end) as cancelled_encounters,
-        count(distinct customer_id) as encountering_patients,
-        count(distinct restaurant_id) as active_facilities,
-        count(distinct driver_id) as utilized_providers,
+        count(distinct appointment_id) as total_orders,
+        count(distinct case when status = 'completed' then appointment_id end) as completed_encounters,
+        count(distinct case when status = 'cancelled' then appointment_id end) as cancelled_encounters,
+        count(distinct patient_id) as encountering_patients,
+        count(distinct facility_id) as active_facilities,
+        count(distinct provider_id) as utilized_providers,
         coalesce(sum(total_amount), 0) as gross_merchandise_value,
         coalesce(sum(adjustment_amount), 0) as total_food_subtotal,
         coalesce(sum(total_amount), 0) as total_encounter_fees,
@@ -60,9 +60,9 @@ daily_encounters as (
 daily_encounter_metrics as (
     select
         date(created_at) as kpi_date,
-        count(distinct order_id) as total_orders,
-        count(distinct case when status = 'completed' then order_id end) as completed_encounters,
-        count(distinct driver_id) as active_providers,
+        count(distinct appointment_id) as total_orders,
+        count(distinct case when status = 'completed' then appointment_id end) as completed_encounters,
+        count(distinct provider_id) as active_providers,
         avg(case when status = 'completed' then actual_duration_minutes end) as avg_wait_time_minutes,
         percentile_cont(0.5) within group (order by case when status = 'completed' then actual_duration_minutes end) as median_wait_time_minutes,
         percentile_cont(0.9) within group (order by case when status = 'completed' then actual_duration_minutes end) as p90_wait_time_minutes,
@@ -71,7 +71,7 @@ daily_encounter_metrics as (
         count(distinct case
             when status = 'completed'
                 and actual_duration_minutes <= estimated_duration_minutes
-            then order_id
+            then appointment_id
         end) as on_time_encounters
     from encounters
     group by date(created_at)
@@ -81,7 +81,7 @@ daily_encounter_metrics as (
 daily_signups as (
     select
         date(created_at) as kpi_date,
-        count(distinct customer_id) as new_patient_signups
+        count(distinct patient_id) as new_patient_signups
     from patients
     group by date(created_at)
 ),
@@ -90,7 +90,7 @@ daily_signups as (
 daily_provider_signups as (
     select
         date(created_at) as kpi_date,
-        count(distinct driver_id) as new_provider_signups
+        count(distinct provider_id) as new_provider_signups
     from providers
     group by date(created_at)
 ),
@@ -99,9 +99,9 @@ daily_provider_signups as (
 daily_payments as (
     select
         date(created_at) as kpi_date,
-        count(distinct order_item_id) as total_payments,
-        count(distinct case when claim_status = 'paid' then order_item_id end) as successful_payments,
-        count(distinct case when claim_status = 'denied' then order_item_id end) as failed_payments,
+        count(distinct claim_id) as total_payments,
+        count(distinct case when claim_status = 'paid' then claim_id end) as successful_payments,
+        count(distinct case when claim_status = 'denied' then claim_id end) as failed_payments,
         coalesce(sum(case when claim_status = 'paid' then billed_amount end), 0) as total_payment_volume
     from payments
     group by date(created_at)

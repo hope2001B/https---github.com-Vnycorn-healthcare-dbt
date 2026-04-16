@@ -36,7 +36,7 @@ channel_daily as (
         count(*) as total_tickets,
         count(case when t.resolved_at is not null then 1 end) as resolved_tickets,
         count(case when t.first_response_at is not null then 1 end) as responded_tickets,
-        count(distinct t.customer_id) as unique_patients,
+        count(distinct t.patient_id) as unique_patients,
 
         -- Priority mix
         count(case when lower(p.name) in ('urgent', 'high') then 1 end) as high_urgency_tickets,

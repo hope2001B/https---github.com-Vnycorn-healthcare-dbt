@@ -15,7 +15,7 @@ with claims as (
 
 line_items as (
     select
-        order_item_id,
+        claim_id,
         count(*) as total_line_items,
         string_agg(distinct restriction_type, ', ') as icd_codes,
         string_agg(distinct cpt_code, ', ') as cpt_codes,
@@ -23,17 +23,17 @@ line_items as (
         sum(line_insurance_paid) as total_line_insurance_paid,
         sum(case when line_status = 'denied' then 1 else 0 end) as denied_line_items
     from "healthcare"."dev_staging"."stg_claims__claim_line_items"
-    group by order_item_id
+    group by claim_id
 ),
 
 final as (
     select
         -- Keys
-        c.order_item_id,
-        c.customer_id,
-        c.customer_id,
-        c.restaurant_id,
-        c.order_id,
+        c.claim_id,
+        c.patient_id,
+        c.patient_id,
+        c.facility_id,
+        c.claim_id,
         c.plan_id,
 
         -- Claim details
@@ -101,7 +101,7 @@ final as (
         c.updated_at
 
     from claims c
-    left join line_items l on c.order_item_id = l.order_item_id
+    left join line_items l on c.claim_id = l.claim_id
 )
 
 select * from final

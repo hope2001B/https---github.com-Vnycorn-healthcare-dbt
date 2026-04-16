@@ -12,7 +12,7 @@ with duplicates as (
     select
         lower(email) as email_lower,
         count(*) as duplicate_count,
-        string_agg(cast(customer_id as varchar), ', ') as patient_ids
+        string_agg(cast(patient_id as varchar), ', ') as patient_ids
     from {{ ref('stg_patient__patients') }}
     where email is not null
     group by lower(email)

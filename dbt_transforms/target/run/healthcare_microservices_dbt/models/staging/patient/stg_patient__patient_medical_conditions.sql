@@ -8,7 +8,7 @@ with source as (
 renamed as (
     select
         restriction_id,
-        customer_id,
+        customer_id as patient_id,
         restriction_type,
         restriction_name,
         null::varchar           as body_system,

@@ -10,7 +10,7 @@ with source as (
 renamed as (
     select
         address_id,
-        customer_id,
+        customer_id as patient_id,
         null::varchar           as address_type,
         street_address          as event_data,
         null::varchar           as language_preference,

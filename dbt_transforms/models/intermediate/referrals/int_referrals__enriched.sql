@@ -37,10 +37,10 @@ enriched as (
     select
         -- encounter identifiers
         o.appointment_id,
-        o.order_id,
-        o.driver_id,
-        o.customer_id,
-        o.restaurant_id,
+        o.appointment_id,
+        o.provider_id,
+        o.patient_id,
+        o.facility_id,
         o.encounter_number,
 
         -- distance and duration
@@ -124,13 +124,13 @@ enriched as (
 
     from encounters o
     left join providers dr
-        on o.driver_id = dr.driver_id
+        on o.provider_id = dr.provider_id
     left join encounter_ratings rt
-        on o.order_id = rt.order_id
+        on o.appointment_id = rt.appointment_id
     left join facility_locations rl
-        on o.restaurant_id = rl.restaurant_id
+        on o.facility_id = rl.facility_id
     left join patient_addresses ca
-        on o.customer_id = ca.customer_id
+        on o.patient_id = ca.patient_id
 )
 
 select * from enriched

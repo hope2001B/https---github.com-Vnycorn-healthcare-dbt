@@ -8,7 +8,7 @@ with source as (
 renamed as (
     select
         customer_id         as patient_id,
-        customer_id,
+        customer_id as patient_id,
         first_name,
         last_name,
         first_name || ' ' || last_name as full_name,

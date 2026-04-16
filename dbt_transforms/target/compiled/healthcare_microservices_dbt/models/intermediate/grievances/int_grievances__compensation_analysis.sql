@@ -53,8 +53,8 @@ final as (
         cr.reason as compensation_reason,
 
         -- Ticket context
-        t.customer_id,
-        t.order_id,
+        t.patient_id,
+        t.appointment_id,
         t.category_id,
         cat.name as category_name,
         t.channel,

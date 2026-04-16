@@ -19,22 +19,22 @@ providers as (
 
 assignment_counts as (
     select
-        order_id,
+        appointment_id,
         count(*) as total_assignments,
-        count(distinct driver_id) as unique_providers_assigned
+        count(distinct provider_id) as unique_providers_assigned
     from encounter_assignments
-    group by order_id
+    group by appointment_id
 ),
 
 first_assignment as (
     select
-        order_id,
-        driver_id as original_provider_id,
+        appointment_id,
+        provider_id as original_provider_id,
         event_timestamp as first_assigned_at,           -- fixed: was created_at (doesn't exist)
         case when accepted = true then 'accepted' else 'declined' end as first_assignment_status
     from (
         select *,
-            row_number() over (partition by order_id order by event_timestamp) as rn
+            row_number() over (partition by appointment_id order by event_timestamp) as rn
         from encounter_assignments
     ) ranked
     where rn = 1
@@ -42,14 +42,14 @@ first_assignment as (
 
 last_assignment as (
     select
-        order_id,
-        driver_id as current_provider_id,
+        appointment_id,
+        provider_id as current_provider_id,
         event_timestamp as last_assigned_at,            -- fixed: was created_at (doesn't exist)
         case when accepted = true then 'accepted' else 'declined' end as last_assignment_status,
         decline_reason as last_assignment_reason        -- fixed: was declined_reason
     from (
         select *,
-            row_number() over (partition by order_id order by event_timestamp desc) as rn
+            row_number() over (partition by appointment_id order by event_timestamp desc) as rn
         from encounter_assignments
     ) ranked
     where rn = 1
@@ -58,10 +58,10 @@ last_assignment as (
 final as (
     select
         o.appointment_id,
-        o.order_id,
-        o.driver_id                                     as delivering_provider_id,
-        o.customer_id,
-        o.restaurant_id,
+        o.appointment_id,
+        o.provider_id                                     as delivering_provider_id,
+        o.patient_id,
+        o.facility_id,
 
         coalesce(ac.total_assignments, 0)               as total_assignments,
         coalesce(ac.unique_providers_assigned, 0)       as unique_providers_assigned,
@@ -116,11 +116,11 @@ final as (
         o.created_at        as encounter_created_at
 
     from encounters o
-    left join assignment_counts ac  on o.order_id = ac.order_id
-    left join first_assignment fa   on o.order_id = fa.order_id
-    left join last_assignment la    on o.order_id = la.order_id
-    left join providers dr_orig     on fa.original_provider_id = dr_orig.driver_id
-    left join providers dr_curr     on la.current_provider_id  = dr_curr.driver_id
+    left join assignment_counts ac  on o.appointment_id = ac.appointment_id
+    left join first_assignment fa   on o.appointment_id = fa.appointment_id
+    left join last_assignment la    on o.appointment_id = la.appointment_id
+    left join providers dr_orig     on fa.original_provider_id = dr_orig.provider_id
+    left join providers dr_curr     on la.current_provider_id  = dr_curr.provider_id
 )
 
 select * from final

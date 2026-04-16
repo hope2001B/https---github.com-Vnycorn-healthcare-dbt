@@ -26,7 +26,7 @@ channel_impression_spend as (
         date(timestamp) as spend_date,
         sum(impression_cost) as impression_spend,
         count(*) as impressions,
-        count(distinct customer_id) as unique_users
+        count(distinct patient_id) as unique_users
     from {{ ref('stg_outreach__campaign_impressions') }}
     group by channel, date(timestamp)
 ),
@@ -38,7 +38,7 @@ channel_click_spend as (
         date(cl.timestamp) as spend_date,
         sum(cl.click_cost) as click_spend,
         count(*) as clicks,
-        count(distinct cl.customer_id) as unique_clickers
+        count(distinct cl.patient_id) as unique_clickers
     from {{ ref('stg_outreach__campaign_clicks') }} cl
     inner join {{ ref('stg_outreach__campaign_impressions') }} i
         on cl.impression_id = i.impression_id
@@ -65,7 +65,7 @@ channel_conversion_revenue as (
         date(conv.timestamp) as spend_date,
         sum(conv.conversion_value) as conversion_revenue,
         count(*) as conversions,
-        count(distinct conv.customer_id) as unique_converters
+        count(distinct conv.patient_id) as unique_converters
     from {{ ref('stg_outreach__campaign_conversions') }} conv
     inner join {{ ref('stg_outreach__campaign_clicks') }} cl
         on conv.click_id = cl.click_id

@@ -9,7 +9,7 @@ select
     'refund' as entity_type,
     cast(refund_id as varchar) as entity_id,
     'missing_required_field' as issue_type,
-    'Refund is missing amount (order_id: ' || coalesce(cast(order_id as varchar), 'N/A')
+    'Refund is missing amount (appointment_id: ' || coalesce(cast(appointment_id as varchar), 'N/A')
         || ', amount: ' || coalesce(cast(amount as varchar), 'N/A') || ')' as issue_details,
     current_timestamp as checked_at
 

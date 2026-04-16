@@ -22,18 +22,18 @@ encounters as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['t.order_item_id']) }}  as tip_sk,
-        t.order_item_id,
-        t.menu_item_id,
+        {{ dbt_utils.generate_surrogate_key(['t.claim_line_id']) }}  as tip_sk,
+        t.claim_id,
+        t.claim_line_id,
         t.cpt_code,
 
-        -- Foreign keys via customer_id
-        {{ dbt_utils.generate_surrogate_key(['t.customer_id']) }}    as patient_sk,
-        t.customer_id,
-        {{ dbt_utils.generate_surrogate_key(['o.restaurant_id']) }}  as facility_sk,
-        o.restaurant_id,
-        {{ dbt_utils.generate_surrogate_key(['o.driver_id']) }}      as provider_sk,
-        o.driver_id,
+        -- Foreign keys via patient_id
+        {{ dbt_utils.generate_surrogate_key(['t.patient_id']) }}    as patient_sk,
+        t.patient_id,
+        {{ dbt_utils.generate_surrogate_key(['o.facility_id']) }}  as facility_sk,
+        o.facility_id,
+        {{ dbt_utils.generate_surrogate_key(['o.provider_id']) }}      as provider_sk,
+        o.provider_id,
         o.appointment_id,
 
         -- Date/Time keys
@@ -81,7 +81,7 @@ final as (
 
     from claim_items t
     left join encounters o
-        on t.customer_id = o.customer_id               -- fixed: no order_id/driver_id in claim_line_items
+        on t.patient_id = o.patient_id               -- fixed: no appointment_id/provider_id in claim_line_items
 )
 
 select * from final

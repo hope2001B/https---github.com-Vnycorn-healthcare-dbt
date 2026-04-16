@@ -45,7 +45,7 @@ daily_tickets as (
 
         -- Channel breakdown
         count(distinct t.channel) as unique_channels,
-        count(distinct t.customer_id) as unique_patients,
+        count(distinct t.patient_id) as unique_patients,
 
         -- Time metrics (only for resolved tickets)
         avg(case

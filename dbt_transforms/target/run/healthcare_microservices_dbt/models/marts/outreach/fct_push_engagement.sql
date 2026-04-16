@@ -47,7 +47,7 @@ final as (
 
         s.send_id,
         s.notification_id,
-        s.customer_id,
+        s.patient_id,
 
         -- Notification context
         n.title as notification_title,

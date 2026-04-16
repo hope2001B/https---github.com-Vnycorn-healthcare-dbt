@@ -19,7 +19,7 @@ select
         when earnings < 0 then 'Shift has negative earnings: $' || cast(earnings as varchar)
         when earnings > 1000 then 'Shift earnings exceed $1,000: $' || cast(earnings as varchar)
     end
-        || ' (driver_id: ' || coalesce(cast(driver_id as varchar), 'N/A')
+        || ' (provider_id: ' || coalesce(cast(provider_id as varchar), 'N/A')
         || ', encounters: ' || coalesce(cast(deliveries_completed as varchar), 'N/A') || ')'
     as issue_details,
     current_timestamp as checked_at

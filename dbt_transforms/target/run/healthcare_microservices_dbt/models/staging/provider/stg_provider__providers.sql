@@ -5,7 +5,7 @@
 with source as (select * from "healthcare"."RAW_DRIVER"."drivers"),
 renamed as (
     select
-        driver_id, first_name, last_name,
+        driver_id as provider_id, first_name, last_name,
         first_name || ' ' || last_name as full_name,
         email, phone, ssn_last_four,
         null::date as license_expiry_date,
@@ -13,7 +13,7 @@ renamed as (
         null::varchar as specialty,
         null::varchar as sub_specialty,
         null::boolean as board_certified,
-        null::varchar as restaurant_id,
+        null::varchar as facility_id,
         null::varchar as department,
         null::varchar as employment_type,
         first_delivery_date as hire_date,

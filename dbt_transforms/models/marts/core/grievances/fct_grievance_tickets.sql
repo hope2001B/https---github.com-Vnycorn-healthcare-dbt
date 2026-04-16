@@ -51,8 +51,8 @@ final as (
         st.ticket_id,
         
         -- Foreign keys
-        {{ dbt_utils.generate_surrogate_key(['st.customer_id']) }} as patient_sk,
-        st.customer_id,
+        {{ dbt_utils.generate_surrogate_key(['st.patient_id']) }} as patient_sk,
+        st.patient_id,
         {{ dbt_utils.generate_surrogate_key(['st.ticket_id']) }} as encounter_sk,
         st.ticket_id,
         {{ dbt_utils.generate_surrogate_key(['st.category_id']) }} as category_sk,

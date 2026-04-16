@@ -23,7 +23,7 @@ ad_channel_impressions as (
         i.channel,
         count(*) as total_impressions,
         sum(i.impression_cost) as total_impression_cost,
-        count(distinct i.customer_id) as unique_users_reached
+        count(distinct i.patient_id) as unique_users_reached
     from "healthcare"."dev_staging"."stg_outreach__campaign_impressions" i
     group by i.channel
 ),
@@ -34,7 +34,7 @@ ad_channel_clicks as (
         i.channel,
         count(*) as total_clicks,
         sum(cl.click_cost) as total_click_cost,
-        count(distinct cl.customer_id) as unique_clickers
+        count(distinct cl.patient_id) as unique_clickers
     from "healthcare"."dev_staging"."stg_outreach__campaign_clicks" cl
     inner join "healthcare"."dev_staging"."stg_outreach__campaign_impressions" i
         on cl.impression_id = i.impression_id

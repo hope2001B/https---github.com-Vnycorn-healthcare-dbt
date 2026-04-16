@@ -19,7 +19,7 @@ select
             when earnings = 0 then 'zero'
             else cast(earnings as varchar)
            end
-        || ' earnings (driver_id: ' || coalesce(cast(driver_id as varchar), 'N/A') || ')'
+        || ' earnings (provider_id: ' || coalesce(cast(provider_id as varchar), 'N/A') || ')'
     as issue_details,
     current_timestamp as checked_at
 

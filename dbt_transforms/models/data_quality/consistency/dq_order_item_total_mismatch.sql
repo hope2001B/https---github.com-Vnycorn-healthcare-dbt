@@ -10,11 +10,11 @@
 
 with appointment_item_sums as (
     select
-        customer_id,                                    -- fixed: no order_id in claim_line_items
+        patient_id,                                    -- fixed: no appointment_id in claim_line_items
         sum(line_billed_amount) as calculated_subtotal, -- fixed: was total_price
         count(*) as item_count
     from {{ ref('stg_claims__claim_line_items') }}
-    group by customer_id
+    group by patient_id
 )
 
 select
@@ -33,6 +33,6 @@ select
 
 from {{ ref('stg_appointments__appointments') }} o
 inner join appointment_item_sums ois
-    on o.customer_id = ois.customer_id              -- fixed: join on customer_id
+    on o.patient_id = ois.patient_id              -- fixed: join on patient_id
 where o.adjustment_amount is not null
   and abs(o.adjustment_amount - ois.calculated_subtotal) > 0.01

@@ -29,8 +29,8 @@ final as (
         -- Foreign keys
         md5(cast(coalesce(cast(cs.ticket_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT)) as ticket_sk,
         cs.ticket_id,
-        md5(cast(coalesce(cast(cs.customer_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT)) as patient_sk,
-        cs.customer_id,
+        md5(cast(coalesce(cast(cs.patient_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT)) as patient_sk,
+        cs.patient_id,
         md5(cast(coalesce(cast(st.ticket_id as TEXT), '_dbt_utils_surrogate_key_null_') as TEXT)) as encounter_sk,
         st.ticket_id,
 

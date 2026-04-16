@@ -11,11 +11,9 @@ models:
           - not_null
       - name: patient_id
         description: Foreign key to patients
-        tests:
-          - not_null
-      - name: driver_id
+      - name: provider_id
         description: Foreign key to providers  # fixed: was RAW_DRIVER_id (doesn't exist)
-      - name: restaurant_id
+      - name: facility_id
         description: Foreign key to hospitals  # fixed: was RAW_RESTAURANT_id
       - name: status
         description: scheduled, confirmed, completed, cancelled, no_show

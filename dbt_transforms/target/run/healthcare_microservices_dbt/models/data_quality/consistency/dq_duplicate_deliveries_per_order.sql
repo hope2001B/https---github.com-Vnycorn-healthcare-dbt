@@ -8,12 +8,12 @@
 
 with active_encounter_counts as (
     select
-        order_id,
+        appointment_id,
         count(*) as active_encounter_count,
-        string_agg(cast(order_id as varchar), ', ') as encounter_ids
+        string_agg(cast(appointment_id as varchar), ', ') as encounter_ids
     from "healthcare"."dev_staging"."stg_appointments__appointments"
     where 1=1 -- status filter removed
-    group by order_id
+    group by appointment_id
     having count(*) > 1
 )
 
@@ -21,7 +21,7 @@ select
     'duplicate_encounters_per_appointment' as check_name,
     'ERROR' as severity,
     'appointment' as entity_type,
-    cast(order_id as varchar) as entity_id,
+    cast(appointment_id as varchar) as entity_id,
     'duplicate_active_records' as issue_type,
     'appointment has ' || cast(active_encounter_count as varchar)
         || ' active encounters (encounter_ids: ' || encounter_ids || ')'

@@ -20,7 +20,7 @@ promo_usage as (
     select
         promo_code_id,
         count(*) as total_redemptions,
-        count(distinct customer_id) as unique_patients,
+        count(distinct patient_id) as unique_patients,
         sum(discount_amount) as total_discount_value,
         avg(discount_amount) as avg_discount_per_use
     from "healthcare"."dev_staging"."stg_insurance_plans__plan_code_usage"

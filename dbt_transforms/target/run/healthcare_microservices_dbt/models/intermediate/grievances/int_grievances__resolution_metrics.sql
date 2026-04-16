@@ -61,8 +61,8 @@ final as (
         r.notes as resolution_notes,
 
         -- Ticket context
-        t.customer_id,
-        t.order_id,
+        t.patient_id,
+        t.appointment_id,
         t.category_id,
         cat.name as category_name,
         t.priority_id,

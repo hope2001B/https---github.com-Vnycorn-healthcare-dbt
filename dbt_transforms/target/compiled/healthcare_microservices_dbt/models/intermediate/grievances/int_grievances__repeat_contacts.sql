@@ -28,8 +28,8 @@ priorities as (
 tickets_with_sequence as (
     select
         t.ticket_id,
-        t.customer_id,
-        t.order_id,
+        t.patient_id,
+        t.appointment_id,
         t.category_id,
         cat.name as category_name,
         t.priority_id,
@@ -40,38 +40,38 @@ tickets_with_sequence as (
 
         -- Ticket sequence per patient
         row_number() over (
-            partition by t.customer_id order by t.created_at
+            partition by t.patient_id order by t.created_at
         ) as patient_ticket_sequence,
 
         -- Total tickets per patient
         count(*) over (
-            partition by t.customer_id
+            partition by t.patient_id
         ) as patient_total_tickets,
 
         -- Previous ticket info
         lag(t.ticket_id) over (
-            partition by t.customer_id order by t.created_at
+            partition by t.patient_id order by t.created_at
         ) as previous_ticket_id,
 
         lag(t.category_id) over (
-            partition by t.customer_id order by t.created_at
+            partition by t.patient_id order by t.created_at
         ) as previous_category_id,
 
         lag(t.created_at) over (
-            partition by t.customer_id order by t.created_at
+            partition by t.patient_id order by t.created_at
         ) as previous_ticket_created_at,
 
         lag(t.resolved_at) over (
-            partition by t.customer_id order by t.created_at
+            partition by t.patient_id order by t.created_at
         ) as previous_ticket_resolved_at,
 
         -- encounter-specific repeat contacts
         row_number() over (
-            partition by t.customer_id, t.order_id order by t.created_at
+            partition by t.patient_id, t.appointment_id order by t.created_at
         ) as encounter_ticket_sequence,
 
         count(*) over (
-            partition by t.customer_id, t.order_id
+            partition by t.patient_id, t.appointment_id
         ) as encounter_total_tickets
 
     from tickets t
@@ -90,8 +90,8 @@ final as (
     )
 
  as repeat_contact_key,
-        customer_id,
-        order_id,
+        patient_id,
+        appointment_id,
         category_id,
         category_name,
         priority_id,

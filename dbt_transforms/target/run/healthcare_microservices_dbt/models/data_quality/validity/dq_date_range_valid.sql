@@ -11,7 +11,7 @@ select
     'date_range_valid' as check_name,
     'ERROR' as severity,
     'appointment' as entity_type,
-    cast(order_id as varchar) as entity_id,
+    cast(appointment_id as varchar) as entity_id,
     'out_of_range' as issue_type,
     case
         when created_at < '2020-01-01'::timestamp

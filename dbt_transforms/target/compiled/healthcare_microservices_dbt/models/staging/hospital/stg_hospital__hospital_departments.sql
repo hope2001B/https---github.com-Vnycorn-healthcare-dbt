@@ -5,7 +5,7 @@ with source as (
 renamed as (
     select
         category_id,
-        restaurant_id,
+        restaurant_id as facility_id,
         category_name,
         null::varchar       as description,
         null::integer       as sort_order,

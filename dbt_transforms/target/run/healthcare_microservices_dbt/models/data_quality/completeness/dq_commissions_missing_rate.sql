@@ -15,7 +15,7 @@ select
     'reimbursement_rate is missing rate or amount - '
         || case when commission_rate is null then 'commission_rate ' else '' end
         || case when commission_amount is null then 'commission_amount ' else '' end
-        || '(restaurant_id: ' || coalesce(cast(restaurant_id as varchar), 'N/A') || ')'
+        || '(facility_id: ' || coalesce(cast(facility_id as varchar), 'N/A') || ')'
     as issue_details,
     current_timestamp as checked_at
 

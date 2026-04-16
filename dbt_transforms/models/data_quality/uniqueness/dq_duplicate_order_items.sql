@@ -10,14 +10,14 @@
 
 with duplicates as (
     select
-        order_item_id,
+        claim_id,
         cpt_code,                                       -- fixed: was procedure_id (doesn't exist)
         cpt_description,                                -- fixed: was item_name (doesn't exist)
         count(*) as duplicate_count,
-        string_agg(cast(order_item_id as varchar), ', ') as appointment_item_ids
+        string_agg(cast(cpt_code as varchar), ', ') as appointment_item_ids
     from {{ ref('stg_claims__claim_line_items') }}
-    where order_item_id is not null
-    group by order_item_id, cpt_code, cpt_description
+    where claim_id is not null
+    group by claim_id, cpt_code, cpt_description
     having count(*) > 1
 )
 
@@ -25,7 +25,7 @@ select
     'duplicate_appointment_items' as check_name,
     'WARNING' as severity,
     'appointment' as entity_type,
-    cast(order_item_id as varchar) as entity_id,
+    cast(cpt_code as varchar) as entity_id,
     'duplicate_line_items' as issue_type,
     'appointment has ' || cast(duplicate_count as varchar)
         || ' duplicate entries for item "' || coalesce(cpt_description, 'N/A')

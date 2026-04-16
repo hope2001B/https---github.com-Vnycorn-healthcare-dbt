@@ -20,7 +20,7 @@ sends_agg as (
     select
         notification_id,
         count(*) as total_sends,
-        count(distinct customer_id) as unique_recipients,
+        count(distinct patient_id) as unique_recipients,
         min(sent_at) as first_send_at,
         max(sent_at) as last_send_at
     from "healthcare"."dev_staging"."stg_outreach__push_sends"
@@ -31,7 +31,7 @@ opens_agg as (
     select
         ps.notification_id,
         count(*) as total_opens,
-        count(distinct po.customer_id) as unique_openers,
+        count(distinct po.patient_id) as unique_openers,
         min(po.opened_at) as first_open_at,
         max(po.opened_at) as last_open_at,
         -- Average time from send to open

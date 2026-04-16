@@ -13,7 +13,7 @@ select
     'encounter_distance_range' as check_name,
     'ERROR' as severity,
     'encounter' as entity_type,
-    cast(order_id as varchar) as entity_id,
+    cast(appointment_id as varchar) as entity_id,
     'out_of_range' as issue_type,
     case
         when distance_miles <= 0 then 'encounter distance is non-positive: ' || cast(distance_miles as varchar) || ' miles'

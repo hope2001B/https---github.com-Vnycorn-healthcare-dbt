@@ -7,8 +7,8 @@
 
 with encounter_items as (
     select
-        order_item_id,
-        menu_item_id,
+        claim_id,
+        claim_line_id,
         cpt_code,
         cpt_description,
         units_of_service,
@@ -19,12 +19,12 @@ with encounter_items as (
 ),
 
 customers as (
-    select distinct customer_id from {{ ref('stg_appointments__appointments') }}
+    select distinct patient_id from {{ ref('stg_appointments__appointments') }}
 ),
 
 orphaned_by_customer as (
     select
-        oi.order_item_id,
+        oi.claim_id,
         oi.cpt_code,
         oi.cpt_description,
         oi.units_of_service,
@@ -33,15 +33,15 @@ orphaned_by_customer as (
         oi.created_at,
         'missing_encounter' as orphan_type
     from encounter_items oi
-    left join {{ ref('stg_claims__claim_line_items') }} cli on oi.order_item_id = cli.order_item_id
-    left join customers o on cli.customer_id = o.customer_id
-    where o.customer_id is null
+    left join {{ ref('stg_claims__claim_line_items') }} cli on oi.claim_id = cli.claim_id
+    left join customers o on cli.patient_id = o.patient_id
+    where o.patient_id is null
 )
 
 select
     'dq_orphaned_appointment_items' as check_name,
     'ERROR' as severity,
-    order_item_id,
+    claim_id,
     cpt_code,
     cpt_description,
     units_of_service,

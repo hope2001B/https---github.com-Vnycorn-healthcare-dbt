@@ -29,10 +29,10 @@ weekly_specialty as (
         count(*) as encounter_count,
         sum(o.total_amount) as total_revenue,
         avg(o.total_amount) as avg_encounter_value,
-        count(distinct o.customer_id) as unique_patients,
-        count(distinct o.restaurant_id) as active_facilities
+        count(distinct o.patient_id) as unique_patients,
+        count(distinct o.facility_id) as active_facilities
     from encounters o
-    inner join facilities r on o.restaurant_id = r.restaurant_id
+    inner join facilities r on o.facility_id = r.facility_id
     group by cast(null as varchar), date_trunc('week', o.appointment_at)
 ),
 

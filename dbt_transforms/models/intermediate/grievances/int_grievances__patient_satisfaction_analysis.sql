@@ -59,7 +59,7 @@ final as (
         s.survey_id,
         {{ surrogate_key(['s.survey_id']) }} as survey_key,
         s.ticket_id,
-        s.customer_id,
+        s.patient_id,
 
         -- Ratings
         s.rating,

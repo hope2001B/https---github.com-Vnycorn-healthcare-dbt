@@ -10,10 +10,10 @@ select
     'cancelled_appointments_with_encounter' as check_name,
     'ERROR' as severity,
     'appointment' as entity_type,
-    cast(o.order_id as varchar) as entity_id,
+    cast(o.appointment_id as varchar) as entity_id,
     'status_mismatch' as issue_type,
-    'Cancelled appointment has an active/completed encounter (order_id: '
-        || cast(d.order_id as varchar)
+    'Cancelled appointment has an active/completed encounter (appointment_id: '
+        || cast(d.appointment_id as varchar)
         || ', encounter_status: ' || d.status || ')'
     as issue_details,
     current_timestamp as checked_at

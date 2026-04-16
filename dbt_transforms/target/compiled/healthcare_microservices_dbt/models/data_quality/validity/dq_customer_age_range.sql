@@ -7,7 +7,7 @@ select
     'patient_age_range' as check_name,
     'ERROR' as severity,
     'patient' as entity_type,
-    cast(customer_id as varchar) as entity_id,
+    cast(patient_id as varchar) as entity_id,
     'out_of_range' as issue_type,
     'patient age is out of valid range (13-120): '
         || cast(extract(year from age(current_date, date_of_birth)) as integer)

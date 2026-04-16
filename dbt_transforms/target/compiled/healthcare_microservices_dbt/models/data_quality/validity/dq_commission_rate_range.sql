@@ -10,8 +10,8 @@ select
     cast(commission_id as varchar) as entity_id,
     'out_of_range' as issue_type,
     'reimbursement_rate rate is outside valid range (0-1): ' || cast(commission_rate as varchar)
-        || ' (restaurant_id: ' || coalesce(cast(restaurant_id as varchar), 'N/A')
-        || ', order_id: ' || coalesce(cast(order_id as varchar), 'N/A') || ')'
+        || ' (facility_id: ' || coalesce(cast(facility_id as varchar), 'N/A')
+        || ', appointment_id: ' || coalesce(cast(appointment_id as varchar), 'N/A') || ')'
     as issue_details,
     current_timestamp as checked_at
 

@@ -12,7 +12,7 @@ select
     'fee_percentage_range' as check_name,
     'WARNING' as severity,
     'appointment' as entity_type,
-    cast(order_id as varchar) as entity_id,
+    cast(appointment_id as varchar) as entity_id,
     'out_of_range' as issue_type,
     case
         when total_amount > adjustment_amount * 0.5

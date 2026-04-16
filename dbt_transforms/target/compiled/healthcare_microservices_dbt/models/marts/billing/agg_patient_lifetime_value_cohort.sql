@@ -10,15 +10,15 @@
 
 with patients as (
     select
-        customer_id,
+        patient_id,
         created_at as registration_date
     from "healthcare"."dev_staging"."stg_patient__patients"
 ),
 
 encounters as (
     select
-        o.order_id,
-        o.customer_id,
+        o.appointment_id,
+        o.patient_id,
         o.total_amount,
         o.adjustment_amount,
         o.discount_amount,
@@ -33,7 +33,7 @@ encounters as (
 cohort_sizes as (
     select
         date_trunc('month', registration_date) as cohort_month,
-        count(distinct customer_id) as cohort_size
+        count(distinct patient_id) as cohort_size
     from patients
     group by date_trunc('month', registration_date)
 ),
@@ -42,7 +42,7 @@ cohort_activity as (
     select
         cohort_month,
         months_since_acquisition,
-        count(distinct customer_id) as active_patients,
+        count(distinct patient_id) as active_patients,
         count(*) as total_orders,
         sum(total_amount) as total_revenue,
         sum(coalesce(discount_amount, 0)) as total_discounts,
@@ -51,9 +51,9 @@ cohort_activity as (
 
 
     CASE
-        WHEN count(distinct customer_id) IS NULL OR count(distinct customer_id) = 0
+        WHEN count(distinct patient_id) IS NULL OR count(distinct patient_id) = 0
         THEN 0
-        ELSE CAST(sum(total_amount) AS DOUBLE) / CAST(count(distinct customer_id) AS DOUBLE)
+        ELSE CAST(sum(total_amount) AS DOUBLE) / CAST(count(distinct patient_id) AS DOUBLE)
     END
 
  as revenue_per_patient,
@@ -61,9 +61,9 @@ cohort_activity as (
 
 
     CASE
-        WHEN count(distinct customer_id) IS NULL OR count(distinct customer_id) = 0
+        WHEN count(distinct patient_id) IS NULL OR count(distinct patient_id) = 0
         THEN 0
-        ELSE CAST(count(*) AS DOUBLE) / CAST(count(distinct customer_id) AS DOUBLE)
+        ELSE CAST(count(*) AS DOUBLE) / CAST(count(distinct patient_id) AS DOUBLE)
     END
 
  as encounters_per_patient,

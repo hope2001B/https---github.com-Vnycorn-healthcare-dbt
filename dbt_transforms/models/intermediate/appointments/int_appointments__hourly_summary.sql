@@ -21,11 +21,11 @@ with encounters as (
 
 encounter_items_agg as (
     select
-        customer_id,                                    -- fixed: no order_id in claim_line_items
+        patient_id,                                    -- fixed: no appointment_id in claim_line_items
         count(*) as item_count,
         sum(units_of_service) as total_quantity
     from {{ ref('stg_claims__claim_line_items') }}
-    group by customer_id
+    group by patient_id
 ),
 
 hourly_encounters as (
@@ -48,9 +48,9 @@ hourly_encounters as (
 
         {{ safe_divide('sum(o.total_amount)', 'count(*)') }} as avg_encounter_value,
 
-        count(distinct o.customer_id)               as unique_patients,
-        count(distinct o.restaurant_id)             as active_facilities,
-        count(distinct o.driver_id)                 as active_providers,
+        count(distinct o.patient_id)               as unique_patients,
+        count(distinct o.facility_id)             as active_facilities,
+        count(distinct o.provider_id)                 as active_providers,
 
         avg(oi.item_count)                          as avg_items_per_encounter,
         avg(o.actual_duration_minutes)              as avg_wait_time_minutes,
@@ -67,7 +67,7 @@ hourly_encounters as (
         count(case when o.discount_amount > 0 then 1 end) as encounters_with_discount
 
     from encounters o
-    left join encounter_items_agg oi on o.customer_id = oi.customer_id     -- fixed: join on customer_id
+    left join encounter_items_agg oi on o.patient_id = oi.patient_id     -- fixed: join on patient_id
     group by
         date_trunc('hour', o.appointment_at),
         date(o.appointment_at),

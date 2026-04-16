@@ -15,15 +15,15 @@ encounters as (
 
 item_stats as (
     select
-        oi.menu_item_id,
+        oi.claim_line_id,
         oi.cpt_code,
         oi.cpt_description,
         count(*)                                        as total_encounter_lines,
         sum(oi.units_of_service)                        as total_quantity_sold,
         sum(oi.line_billed_amount)                      as total_revenue,    -- fixed: was billed_amount
         avg(oi.line_billed_amount)                      as avg_unit_price,   -- fixed: was billed_amount
-        count(distinct oi.customer_id)                  as unique_patients,
-        count(distinct o.restaurant_id)                 as available_at_facilities,
+        count(distinct oi.patient_id)                  as unique_patients,
+        count(distinct o.facility_id)                 as available_at_facilities,
         count(distinct date(oi.created_at))             as days_with_sales,
         min(oi.created_at)                              as first_sold_at,
         max(oi.created_at)                              as last_sold_at,
@@ -32,13 +32,13 @@ item_stats as (
         sum(case when oi.created_at >= current_timestamp - interval '7' day
             then oi.units_of_service else 0 end)        as quantity_last_7d
     from encounter_items oi
-    left join encounters o on oi.customer_id = o.customer_id  -- fixed: join on customer_id
-    group by oi.menu_item_id, oi.cpt_code, oi.cpt_description
+    left join encounters o on oi.patient_id = o.patient_id  -- fixed: join on patient_id
+    group by oi.claim_line_id, oi.cpt_code, oi.cpt_description
 ),
 
 final as (
     select
-        menu_item_id,
+        claim_line_id,
         cpt_code                                        as procedure_id,   -- fixed: was procedure_id (doesn't exist)
         cpt_description                                 as item_name,      -- fixed: was item_name (doesn't exist)
         total_encounter_lines,

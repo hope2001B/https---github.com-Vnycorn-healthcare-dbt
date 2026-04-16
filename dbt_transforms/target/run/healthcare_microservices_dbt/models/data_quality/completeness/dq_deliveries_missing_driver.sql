@@ -3,18 +3,18 @@
   create view "healthcare"."dev"."dq_deliveries_missing_driver__dbt_tmp" as (
     
 
--- encounters without a driver_id cannot be assigned or tracked
+-- encounters without a provider_id cannot be assigned or tracked
 -- Severity: CRITICAL - a encounter must be assigned to a provider
 
 select
     'encounters_missing_provider' as check_name,
     'CRITICAL' as severity,
     'encounter' as entity_type,
-    cast(order_id as varchar) as entity_id,
+    cast(appointment_id as varchar) as entity_id,
     'missing_required_field' as issue_type,
-    'encounter is missing driver_id (order_id: ' || coalesce(cast(order_id as varchar), 'N/A') || ')' as issue_details,
+    'encounter is missing provider_id (appointment_id: ' || coalesce(cast(appointment_id as varchar), 'N/A') || ')' as issue_details,
     current_timestamp as checked_at
 
 from "healthcare"."dev_staging"."stg_appointments__appointments"
-where driver_id is null
+where provider_id is null
   );

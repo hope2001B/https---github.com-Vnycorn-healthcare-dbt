@@ -10,10 +10,10 @@
 
 with duplicates as (
     select
-        order_item_id,
+        claim_id,
         count(*) as duplicate_count
     from {{ ref('stg_claims__claims') }}
-    group by order_item_id
+    group by claim_id
     having count(*) > 1
 )
 
@@ -21,7 +21,7 @@ select
     'duplicate_payments' as check_name,
     'CRITICAL' as severity,
     'payment' as entity_type,
-    cast(d.order_item_id as varchar) as entity_id,
+    cast(d.claim_id as varchar) as entity_id,
     'duplicate_primary_key' as issue_type,
     'Payment ID appears ' || cast(d.duplicate_count as varchar) || ' times in payments table'
     as issue_details,

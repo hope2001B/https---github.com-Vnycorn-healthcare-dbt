@@ -33,7 +33,7 @@ final as (
         sum(open_count) as total_opens,
 
         -- Unique recipients
-        count(distinct customer_id) as unique_recipients,
+        count(distinct patient_id) as unique_recipients,
 
         -- Rates
         {{ safe_divide_pct("count(case when is_completed then 1 end)", "count(*)") }} as encounter_rate,

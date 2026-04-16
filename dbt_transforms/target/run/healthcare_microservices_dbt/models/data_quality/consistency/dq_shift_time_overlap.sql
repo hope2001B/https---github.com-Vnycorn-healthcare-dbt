@@ -13,7 +13,7 @@ select
     cast(s1.shift_id as varchar) as entity_id,
     'temporal_overlap' as issue_type,
     'Shift overlaps with shift_id ' || cast(s2.shift_id as varchar)
-        || ' for driver_id ' || cast(s1.driver_id as varchar)
+        || ' for provider_id ' || cast(s1.provider_id as varchar)
         || '. Shift 1: ' || cast(s1.scheduled_start as varchar) || ' - ' || cast(s1.scheduled_end as varchar)
         || ', Shift 2: ' || cast(s2.scheduled_start as varchar) || ' - ' || cast(s2.scheduled_end as varchar)
     as issue_details,
@@ -21,7 +21,7 @@ select
 
 from "healthcare"."dev_staging"."stg_provider__provider_work_schedules" s1
 inner join "healthcare"."dev_staging"."stg_provider__provider_work_schedules" s2
-    on s1.driver_id = s2.driver_id
+    on s1.provider_id = s2.provider_id
     and s1.shift_id < s2.shift_id
     and s1.scheduled_start < s2.scheduled_end
     and s1.scheduled_end > s2.scheduled_start

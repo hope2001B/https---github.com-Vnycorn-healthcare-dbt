@@ -10,9 +10,9 @@ with source as (
 renamed as (
     select
         event_id            as ticket_id,
-        customer_id,
-        null::varchar       as restaurant_id,
-        order_id,
+        customer_id as patient_id,
+        null::varchar       as facility_id,
+        order_id as appointment_id,
         null::varchar       as grievance_type,
         null::varchar       as grievance_category,
         null::varchar       as subject,

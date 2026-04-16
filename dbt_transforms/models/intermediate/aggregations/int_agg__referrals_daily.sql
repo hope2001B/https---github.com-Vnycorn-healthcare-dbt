@@ -24,15 +24,15 @@ daily_encounters as (
         date(created_at) as encounter_date,
 
         -- Volume metrics
-        count(distinct order_id) as total_orders,
-        count(distinct driver_id) as unique_providers,
-        count(distinct order_id) as unique_encounters,
+        count(distinct appointment_id) as total_orders,
+        count(distinct provider_id) as unique_providers,
+        count(distinct appointment_id) as unique_encounters,
 
         -- Status breakdown
-        count(distinct case when status = 'completed' then order_id end) as completed_encounters,
-        count(distinct case when status = 'cancelled' then order_id end) as cancelled_encounters,
-        count(distinct case when status = 'in_transit' then order_id end) as in_transit_encounters,
-        count(distinct case when status = 'assigned' then order_id end) as assigned_encounters,
+        count(distinct case when status = 'completed' then appointment_id end) as completed_encounters,
+        count(distinct case when status = 'cancelled' then appointment_id end) as cancelled_encounters,
+        count(distinct case when status = 'in_transit' then appointment_id end) as in_transit_encounters,
+        count(distinct case when status = 'assigned' then appointment_id end) as assigned_encounters,
 
         -- Duration metrics (completed encounters only)
         avg(case when status = 'completed' then actual_duration_minutes end) as avg_actual_duration_minutes,
@@ -64,33 +64,33 @@ daily_encounters as (
         count(distinct case
             when status = 'completed'
                 and actual_duration_minutes <= estimated_duration_minutes
-            then order_id
+            then appointment_id
         end) as on_time_encounters,
         count(distinct case
             when status = 'completed'
                 and actual_duration_minutes <= estimated_duration_minutes + 5
-            then order_id
+            then appointment_id
         end) as on_time_with_buffer_encounters,
         count(distinct case
             when status = 'completed'
                 and actual_duration_minutes > estimated_duration_minutes + 15
-            then order_id
+            then appointment_id
         end) as severely_late_encounters,
 
         -- On-time rates
         {{ safe_divide_pct(
-            'count(distinct case when status = \'completed\' and actual_duration_minutes <= estimated_duration_minutes then order_id end)',
-            'count(distinct case when status = \'completed\' then order_id end)'
+            'count(distinct case when status = \'completed\' and actual_duration_minutes <= estimated_duration_minutes then appointment_id end)',
+            'count(distinct case when status = \'completed\' then appointment_id end)'
         ) }} as on_time_rate_pct,
         {{ safe_divide_pct(
-            'count(distinct case when status = \'completed\' and actual_duration_minutes <= estimated_duration_minutes + 5 then order_id end)',
-            'count(distinct case when status = \'completed\' then order_id end)'
+            'count(distinct case when status = \'completed\' and actual_duration_minutes <= estimated_duration_minutes + 5 then appointment_id end)',
+            'count(distinct case when status = \'completed\' then appointment_id end)'
         ) }} as on_time_with_buffer_rate_pct,
 
         -- Completion rate
         {{ safe_divide_pct(
-            'count(distinct case when status = \'completed\' then order_id end)',
-            'count(distinct order_id)'
+            'count(distinct case when status = \'completed\' then appointment_id end)',
+            'count(distinct appointment_id)'
         ) }} as completion_rate_pct,
 
         -- Transit time analysis (pickup to dropoff)

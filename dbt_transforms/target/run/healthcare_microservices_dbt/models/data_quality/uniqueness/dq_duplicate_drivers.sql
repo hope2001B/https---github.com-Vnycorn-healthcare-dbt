@@ -10,7 +10,7 @@ with duplicates as (
     select
         lower(email) as email_lower,
         count(*) as duplicate_count,
-        string_agg(cast(driver_id as varchar), ', ') as provider_ids
+        string_agg(cast(provider_id as varchar), ', ') as provider_ids
     from "healthcare"."dev_staging"."stg_provider__providers"
     where email is not null
     group by lower(email)
